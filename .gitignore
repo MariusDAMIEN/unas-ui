@@ -10,3 +10,5 @@ coverage/
 examples/**/dist/
 examples/**/node_modules/
 storybook-static/
+__pycache__/
+*.pyc

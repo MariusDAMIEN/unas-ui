@@ -2,6 +2,8 @@
 
 **Open source. Timeless design.**
 
+**Documentation:** [unas-ui.damien.pw](https://unas-ui.damien.pw) — interactive Storybook covering foundations, components, PrimeVue controls and patterns.
+
 Unas UI is a small, durable design system for Vue 3 applications, built on PrimeVue 4.5.5 and TypeScript.
 It provides the **Soft Glass** visual language: warm ivory and stone surfaces, graphite ink, sage accents and
 sand attention marks, with translucent materials, restrained motion and careful accessibility defaults.
@@ -24,6 +26,7 @@ controls, and a set of accessible Vue components.
 - [Public exports](#public-exports)
 - [Compatibility](#compatibility)
 - [Examples](#examples)
+- [Storybook](#storybook)
 - [Development](#development)
 - [Contributing and license](#contributing-and-license)
 
@@ -272,6 +275,17 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 
 - [`examples/vite-vue`](examples/vite-vue): a minimal Vite + Vue 3 application using the host runtime, tokens,
   components and a token override. It is installed from the packed tarball and built by `npm run smoke` in CI.
+
+## Storybook
+
+The public Storybook is deployed at [unas-ui.damien.pw](https://unas-ui.damien.pw). It is built from `stories/` and `.storybook/` with Storybook 11 and the official Vue 3 + Vite integration; Storybook is a development-only dependency and is excluded from the published package.
+
+```bash
+npm run storybook        # local development server on port 6006
+npm run build-storybook  # static production build in storybook-static/
+```
+
+A multi-stage `Dockerfile` builds the static site and serves it with unprivileged Nginx (read-only filesystem, compression, immutable asset caching, security headers and `/healthz`). CI validates the library, Storybook build and Docker image on every pull request; pushes to `main` publish a SHA-tagged image to GHCR and deploy to the VPS through a restricted SSH receiver. See [deploy/README.md](deploy/README.md) for the deployment and rollback procedure.
 
 ## Development
 
