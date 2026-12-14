@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SplitButton.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue SplitButton
+
+PrimeVue `SplitButton` pairs a primary action with an overflow menu dressed by the preset.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import SplitButton from 'primevue/splitbutton'
+
+const items = [{ label: 'Publish and notify' }, { label: 'Schedule publication' }]
+</script>
+
+<template>
+  <SplitButton label="Publish" severity="secondary" :model="items" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property   | Type       | Description             |
+| ---------- | ---------- | ----------------------- | ------ | ------------ |
+| `label`    | string     | Primary action label.   |
+| `model`    | MenuItem[] | Overflow menu items.    |
+| `severity` | 'primary'  | 'secondary'             | 'warn' | Action tone. |
+| `disabled` | boolean    | Disables both triggers. |
+
+## Accessibility and best practices
+
+- Give the primary action and the menu trigger distinct accessible names (PrimeVue does this by default).
+- Keep menu items short and ordered by frequency.

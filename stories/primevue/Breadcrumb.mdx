@@ -1,0 +1,41 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Breadcrumb.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Breadcrumb
+
+PrimeVue `Breadcrumb` with tokenized item and separator colours and an accessible navigation landmark.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Breadcrumb from 'primevue/breadcrumb'
+
+const home = { label: 'Home', url: '#/' }
+const model = [{ label: 'Projects', url: '#/projects' }, { label: 'Atlas' }]
+</script>
+
+<template>
+  <Breadcrumb :home="home" :model="model" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property | Type       | Description                                        |
+| -------- | ---------- | -------------------------------------------------- |
+| `home`   | MenuItem   | Root item.                                         |
+| `model`  | MenuItem[] | Ancestry items; the last item is the current page. |
+
+## Accessibility and best practices
+
+- Render inside the page header and omit the breadcrumb on top-level pages.
+- The current page item should not be a link.

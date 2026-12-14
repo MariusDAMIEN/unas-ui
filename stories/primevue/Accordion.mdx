@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Accordion.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Accordion
+
+PrimeVue `Accordion` with hairline dividers, readable content spacing and tokenized header typography.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Accordion from 'primevue/accordion'
+import AccordionPanel from 'primevue/accordionpanel'
+import AccordionHeader from 'primevue/accordionheader'
+import AccordionContent from 'primevue/accordioncontent'
+
+const open = ref(['0'])
+</script>
+
+<template>
+  <Accordion v-model:value="open">
+    <AccordionPanel value="0">
+      <AccordionHeader>What is Unas UI?</AccordionHeader>
+      <AccordionContent>A Vue 3 design system built on PrimeVue.</AccordionContent>
+    </AccordionPanel>
+  </Accordion>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Multiple} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property   | Type    | Description                       |
+| ---------- | ------- | --------------------------------- | -------------------------------------- |
+| `value`    | string  | string[]                          | Open panel value(s) via v-model:value. |
+| `multiple` | boolean | Allows several panels to be open. |
+
+## Accessibility and best practices
+
+- Headers are real buttons with `aria-expanded`; keep each header concise.
+- Do not hide critical information inside a collapsed panel on first use.

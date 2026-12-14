@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Timeline.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Timeline
+
+PrimeVue `Timeline` using tokenized connector, marker and content colours. Use `SgTimeline` for native Unas UI styling with tones and status text.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Timeline from 'primevue/timeline'
+
+const events = [
+  { status: 'Deployed', date: '14 Dec 2026, 09:42' },
+  { status: 'Verified', date: '14 Dec 2026, 08:15' },
+]
+</script>
+
+<template>
+  <Timeline :value="events" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property | Type       | Description                                               |
+| -------- | ---------- | --------------------------------------------------------- | ------------ |
+| `value`  | array      | Events with `status`, `date` and optional `icon`/`color`. |
+| `layout` | 'vertical' | 'horizontal'                                              | Orientation. |
+
+## Accessibility and best practices
+
+- Include textual status and dates for every event; colour is supplementary.
+- For controlled tones and icons, prefer `SgTimeline`.

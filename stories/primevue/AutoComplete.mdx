@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './AutoComplete.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue AutoComplete
+
+PrimeVue `AutoComplete` dressed with Unas UI field tokens and glass overlay. Suggestions come from the application; no data fetching is built in.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import AutoComplete from 'primevue/autocomplete'
+
+const query = ref('')
+const suggestions = ref(['Atlas', 'Boreal', 'Cinder'])
+</script>
+
+<template>
+  <AutoComplete
+    v-model="query"
+    :suggestions="suggestions"
+    dropdown
+    placeholder="Search a workspace"
+  />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NoDropdown} />
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property             | Type    | Description                     |
+| -------------------- | ------- | ------------------------------- |
+| `suggestions`        | array   | Items offered while typing.     |
+| `dropdown`           | boolean | Shows the dropdown trigger.     |
+| `invalid / disabled` | boolean | Validation and disabled states. |
+
+## Accessibility and best practices
+
+- Combine with `SgField` composite wiring for a programmatic label.
+- Announce result counts in application code when suggestions update asynchronously.

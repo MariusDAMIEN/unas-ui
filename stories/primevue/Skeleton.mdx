@@ -1,0 +1,42 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Skeleton.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Skeleton
+
+PrimeVue `Skeleton` for loading placeholders, using well surfaces and the pulse animation that respects reduced motion.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Skeleton from 'primevue/skeleton'
+</script>
+
+<template>
+  <Skeleton width="16rem" height="1rem" />
+  <Skeleton shape="circle" width="3rem" height="3rem" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Circle} />
+<Canvas of={Stories.Wave} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property         | Type        | Description     |
+| ---------------- | ----------- | --------------- | ------------------------- | ---------------- |
+| `shape`          | 'rectangle' | 'circle'        | Shape of the placeholder. |
+| `width / height` | string      | CSS dimensions. |
+| `animation`      | 'pulse'     | 'wave'          | 'none'                    | Animation style. |
+
+## Accessibility and best practices
+
+- Mark a loading region with `aria-busy="true"` and provide a text status for screen readers.
+- Keep placeholders close to the final layout to avoid reflow.

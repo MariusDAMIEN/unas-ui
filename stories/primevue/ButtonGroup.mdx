@@ -1,0 +1,41 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './ButtonGroup.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue ButtonGroup
+
+PrimeVue `ButtonGroup` joins dressed buttons into a segmented bar with shared inner radii and borders.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import ButtonGroup from 'primevue/buttongroup'
+</script>
+
+<template>
+  <ButtonGroup>
+    <Button label="Day" />
+    <Button label="Week" severity="secondary" />
+    <Button label="Month" severity="secondary" />
+  </ButtonGroup>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property  | Type | Description                                  |
+| --------- | ---- | -------------------------------------------- |
+| `(slots)` | —    | Place Button components in the default slot. |
+
+## Accessibility and best practices
+
+- Use ButtonGroup for related actions; for mutually exclusive choices where one must be selected, prefer SelectButton or ToggleButton with aria-pressed.

@@ -1,0 +1,49 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './RadioButton.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue RadioButton
+
+PrimeVue `RadioButton` dressed by the preset: high-contrast field borders, an ink checked state and a tokenized focus ring. Use one shared `v-model` per group.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import RadioButton from 'primevue/radiobutton'
+
+const frequency = ref('weekly')
+</script>
+
+<template>
+  <fieldset>
+    <legend>Digest frequency</legend>
+    <label><RadioButton v-model="frequency" value="daily" name="frequency" /> Daily</label>
+    <label><RadioButton v-model="frequency" value="weekly" name="frequency" /> Weekly</label>
+  </fieldset>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.Invalid} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property             | Type    | Description                             |
+| -------------------- | ------- | --------------------------------------- |
+| `modelValue`         | any     | Selected value of the group.            |
+| `value`              | any     | Value represented by this radio button. |
+| `name`               | string  | Shared group name.                      |
+| `invalid / disabled` | boolean | Validation and disabled states.         |
+
+## Accessibility and best practices
+
+- Wrap each radio and label in a `<label>` or bind `inputId` to a `<label for>`.
+- Group related radios in a `<fieldset>` with a `<legend>`.

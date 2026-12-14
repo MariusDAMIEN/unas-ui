@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './DataTable.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue DataTable
+
+PrimeVue `DataTable` dressed by UnasSoftGlass: hairline rules, quiet header typography, hover tint and token-aware paginator. Use it for dense data management screens.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+
+const rows = [{ id: 1, name: 'Atlas', domain: 'Design' }]
+</script>
+
+<template>
+  <DataTable :value="rows" data-key="id" selection-mode="multiple" paginator :rows="5">
+    <Column field="name" header="Project" />
+    <Column field="domain" header="Domain" />
+  </DataTable>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.SingleSelection} />
+<Canvas of={Stories.WithoutPagination} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property           | Type             | Description             |
+| ------------------ | ---------------- | ----------------------- | ------------------- |
+| `value`            | array            | Rows to display.        |
+| `dataKey`          | string           | Unique row key.         |
+| `selectionMode`    | 'single'         | 'multiple'              | Row selection mode. |
+| `paginator / rows` | boolean / number | Client-side pagination. |
+| `stripedRows`      | boolean          | Alternating row tint.   |
+| `size`             | 'small'          | 'large'                 | Density preset.     |
+
+## Accessibility and best practices
+
+- Provide column headers (`header` on Column) so table semantics are announced.
+- On narrow screens wrap the table in an overflow container or hide secondary columns; test at 320 px.
+- Pair selection with a toolbar announcing the selected count.
