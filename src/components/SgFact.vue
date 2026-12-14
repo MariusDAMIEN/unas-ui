@@ -209,16 +209,16 @@ function blur() {
   z-index: 20;
   width: max-content;
   max-width: min(20rem, calc(100vw - 16px));
-  padding: 0.5rem 0.75rem;
-  border-radius: 10px;
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-s);
   background: var(--sg-tooltip-background);
-  color: #f8f7f3;
-  box-shadow: 0 8px 24px -8px rgba(20, 26, 22, 0.35);
-  font-size: 0.8125rem;
+  color: var(--sg-tooltip-text);
+  box-shadow: var(--sg-tooltip-shadow);
+  font-size: var(--t-s);
   font-style: normal;
-  font-weight: 400;
+  font-weight: var(--w-regular);
   letter-spacing: 0;
-  line-height: 1.4;
+  line-height: var(--lh-ui);
   white-space: normal;
   overflow-wrap: anywhere;
   cursor: text;
@@ -246,9 +246,5 @@ function blur() {
 
 .tip.below::before {
   inset: -8px 0 100%;
-}
-
-:global(.unas-dark) .tip {
-  color: #1d2621;
 }
 </style>

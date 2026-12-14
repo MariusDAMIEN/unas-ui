@@ -83,6 +83,7 @@ describe('SgField', () => {
     expect(input.attributes('aria-describedby')).toBe(`${id}-hint ${id}-error`)
     expect(input.attributes('aria-invalid')).toBe('true')
     expect(wrapper.text()).toContain('(required)')
+    expect(wrapper.find('.sg-field-error').attributes('role')).toBe('alert')
   })
 })
 

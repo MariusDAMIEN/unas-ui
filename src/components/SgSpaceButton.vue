@@ -34,12 +34,12 @@ defineProps<{ name: string; initials: string; detail: string; expanded?: boolean
 .sg-space {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--s3);
   width: 100%;
-  margin-bottom: 14px;
-  padding: 10px 12px;
+  margin-bottom: var(--s4);
+  padding: var(--s2) var(--s3);
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--r-l);
   background: var(--sg-well);
   color: var(--ink);
   text-align: left;
@@ -75,21 +75,26 @@ defineProps<{ name: string; initials: string; detail: string; expanded?: boolean
 }
 
 .has-control:has(:focus-visible) {
-  outline: 2px solid var(--now);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .av {
   display: grid;
   flex: none;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: var(--sg-avatar-size, 36px);
+  height: var(--sg-avatar-size, 36px);
   border-radius: 50%;
-  background: radial-gradient(120% 120% at 30% 20%, #8ca196 0%, #56705f 55%, #3e4c43 100%);
+  background: radial-gradient(
+    120% 120% at 30% 20%,
+    var(--sage-400) 0%,
+    var(--sage-700) 55%,
+    var(--sage-900) 100%
+  );
   color: var(--ivory);
-  font-size: 12px;
-  font-weight: 650;
+  font-size: var(--t-xs);
+  font-weight: var(--w-bold);
   letter-spacing: 0.02em;
 }
 
@@ -104,7 +109,7 @@ defineProps<{ name: string; initials: string; detail: string; expanded?: boolean
   display: -webkit-box;
   overflow: hidden;
   font-size: var(--t-m);
-  font-weight: 600;
+  font-weight: var(--w-semibold);
   line-height: 1.25;
   text-wrap: balance;
   -webkit-box-orient: vertical;
@@ -115,7 +120,7 @@ defineProps<{ name: string; initials: string; detail: string; expanded?: boolean
 .detail {
   overflow: hidden;
   color: var(--ink-2);
-  font-size: 12px;
+  font-size: var(--t-xs);
   white-space: nowrap;
   text-overflow: ellipsis;
 }

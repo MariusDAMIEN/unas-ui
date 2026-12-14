@@ -36,7 +36,7 @@ const describedby = computed(
     </label>
     <slot :id="id" :label-id="labelId" :describedby="describedby" :invalid="!!error" />
     <p v-if="hint" :id="hintId" class="sg-field-hint">{{ hint }}</p>
-    <p v-if="error" :id="errorId" class="sg-field-error">{{ error }}</p>
+    <p v-if="error" :id="errorId" class="sg-field-error" role="alert">{{ error }}</p>
   </div>
 </template>
 
@@ -44,13 +44,14 @@ const describedby = computed(
 .sg-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--sg-field-gap, 6px);
   min-width: 0;
 }
 
 .sg-field-label {
   font-size: var(--t-s);
-  font-weight: 550;
+  font-weight: var(--w-label);
+  line-height: var(--lh-ui);
 }
 
 .req {
@@ -64,7 +65,7 @@ const describedby = computed(
 
 .sg-field-error {
   font-size: var(--t-s);
-  font-weight: 550;
+  font-weight: var(--w-label);
   color: var(--fault);
 }
 </style>

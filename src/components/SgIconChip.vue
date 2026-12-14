@@ -9,19 +9,12 @@ withDefaults(
   }>(),
   { size: 28, tone: 'neutral', round: false },
 )
-
-// Radii for each chip size.
-const RADIUS = { 28: 9, 30: 9, 32: 10, 42: 13 } as const
 </script>
 
 <template>
   <span
     :class="['sg-chip', `sg-chip--${tone}`, { 'sg-chip--round': round }]"
-    :style="{
-      width: `${size}px`,
-      height: `${size}px`,
-      borderRadius: round ? '50%' : `${RADIUS[size]}px`,
-    }"
+    :style="{ '--chip-size': `${size}px` }"
     aria-hidden="true"
   >
     <slot />
@@ -33,6 +26,9 @@ const RADIUS = { 28: 9, 30: 9, 32: 10, 42: 13 } as const
   display: inline-grid;
   flex: none;
   place-items: center;
+  width: var(--chip-size, var(--sg-chip-size));
+  height: var(--chip-size, var(--sg-chip-size));
+  border-radius: calc(var(--chip-size, var(--sg-chip-size)) * 0.31);
   color: var(--ink-2);
   background: var(--chip);
   transition:
@@ -40,9 +36,13 @@ const RADIUS = { 28: 9, 30: 9, 32: 10, 42: 13 } as const
     color var(--m-fast) var(--ease);
 }
 
+.sg-chip--round {
+  border-radius: 50%;
+}
+
 .sg-chip--strong {
   background: var(--chip-strong);
-  box-shadow: 0 0.5px 1px #29342e14;
+  box-shadow: 0 1px 2px var(--rule-soft);
 }
 
 .sg-chip--ink {
@@ -52,6 +52,6 @@ const RADIUS = { 28: 9, 30: 9, 32: 10, 42: 13 } as const
 
 .sg-chip--attn {
   background: var(--attn-mark);
-  color: #fff;
+  color: var(--on-attn-mark);
 }
 </style>

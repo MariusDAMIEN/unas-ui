@@ -66,7 +66,7 @@ canvas {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.7s var(--ease);
+  transition: opacity var(--m-ambient, 0.7s) var(--ease);
 }
 
 canvas.on {

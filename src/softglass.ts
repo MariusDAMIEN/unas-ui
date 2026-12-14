@@ -23,11 +23,14 @@ import { mergeLabels, UNAS_LABELS, type UnasLabelOverrides, type UnasLabels } fr
 export type ThemeMode = 'light' | 'dark' | 'system'
 /** `system` follows the host preference; `reduce` and `full` force a mode. */
 export type PreferenceMode = 'system' | 'reduce' | 'full'
+/** Control density. `standard` is the default; compact tightens rows and controls, comfortable enlarges them. */
+export type DensityMode = 'compact' | 'standard' | 'comfortable'
 
 export interface SoftGlassChoices {
   theme: ThemeMode
   motion: PreferenceMode
   transparency: PreferenceMode
+  density: DensityMode
 }
 
 /**
@@ -65,10 +68,12 @@ export interface SoftGlassOptions {
 export const THEME_STORAGE_KEY = 'unas.theme'
 export const MOTION_STORAGE_KEY = 'unas.motion'
 export const TRANSPARENCY_STORAGE_KEY = 'unas.transparency'
+export const DENSITY_STORAGE_KEY = 'unas.density'
 export const SOFT_GLASS: InjectionKey<SoftGlassView> = Symbol('unas-soft-glass')
 
 const THEMES: readonly ThemeMode[] = ['light', 'dark', 'system']
 const PREFERENCES: readonly PreferenceMode[] = ['system', 'reduce', 'full']
+const DENSITIES: readonly DensityMode[] = ['compact', 'standard', 'comfortable']
 
 function readChoice<T extends string>(
   storage: SoftGlassOptions['storage'],
@@ -100,6 +105,7 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
   const themeKey = `${prefix}.theme`
   const motionKey = `${prefix}.motion`
   const transparencyKey = `${prefix}.transparency`
+  const densityKey = `${prefix}.density`
   const labels = mergeLabels(options.labels)
   const choices = reactive<SoftGlassChoices>({
     theme: options.initial?.theme ?? readChoice(storage, themeKey, THEMES) ?? 'system',
@@ -108,6 +114,7 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       options.initial?.transparency ??
       readChoice(storage, transparencyKey, PREFERENCES) ??
       'system',
+    density: options.initial?.density ?? readChoice(storage, densityKey, DENSITIES) ?? 'standard',
   })
 
   const scope = effectScope(true)
@@ -145,12 +152,15 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       root.classList.toggle('unas-dark', dark.value)
       root.classList.toggle('sg-reduce-motion', reduceMotion.value)
       root.classList.toggle('sg-reduce-transparency', reduceTransparency.value)
+      root.classList.toggle('sg-density-compact', choices.density === 'compact')
+      root.classList.toggle('sg-density-comfortable', choices.density === 'comfortable')
     })
     watchEffect(() => {
       try {
         storage?.setItem(themeKey, choices.theme)
         storage?.setItem(motionKey, choices.motion)
         storage?.setItem(transparencyKey, choices.transparency)
+        storage?.setItem(densityKey, choices.density)
       } catch {
         // Storage unavailable (private navigation, quota): choices remain valid for the session.
       }
@@ -197,7 +207,13 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
     dispose() {
       scope.stop()
       stops.splice(0).forEach((stop) => stop())
-      root.classList.remove('unas-dark', 'sg-reduce-motion', 'sg-reduce-transparency')
+      root.classList.remove(
+        'unas-dark',
+        'sg-reduce-motion',
+        'sg-reduce-transparency',
+        'sg-density-compact',
+        'sg-density-comfortable',
+      )
     },
   }
   return softGlass
