@@ -27,3 +27,29 @@ export interface NavGroup {
 
 export type FactStatus = 'verified' | 'toverify' | 'hypothesis'
 export type MarkKind = 'done' | 'attn' | 'hyp' | 'fault' | 'off'
+
+export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info'
+
+export interface TimelineItem {
+  id: string
+  title: string
+  description?: string
+  time?: string
+  /** Machine-readable timestamp for the `<time datetime>` attribute. */
+  datetime?: string
+  /** Short textual status paired with the tone (never rely on colour alone). */
+  status?: string
+  tone?: TimelineTone
+  icon?: Component
+}
+
+export interface DescriptionItem {
+  id?: string
+  term: string
+  description: string
+  /** Render the value with the monospace stack and tabular figures. */
+  mono?: boolean
+}
+
+export type AlertTone = 'info' | 'success' | 'warning' | 'danger'
+export type DeltaTone = 'positive' | 'negative' | 'neutral'

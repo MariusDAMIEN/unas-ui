@@ -1,0 +1,58 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgStat.stories'
+
+<Meta of={Stories} />
+
+# SgStat
+
+`SgStat` displays one key metric with its label, unit, optional delta and contextual hint. Compose several inside an `SgSurface` for a dashboard summary row.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgStat } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgStat
+    label="Monthly consumption"
+    value="5,900"
+    unit="kWh"
+    delta="4.2%"
+    delta-tone="negative"
+    delta-label="compared with last month"
+  />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithDelta} />
+<Canvas of={Stories.Positive} />
+<Canvas of={Stories.WithIcon} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property     | Type                                    | Default     | Description                                   |
+| ------------ | --------------------------------------- | ----------- | --------------------------------------------- |
+| `label`      | `string`                                | —           | Metric label.                                 |
+| `value`      | `string \| number`                      | —           | Primary value, rendered with tabular figures. |
+| `unit`       | `string`                                | —           | Optional unit.                                |
+| `hint`       | `string`                                | —           | Contextual hint.                              |
+| `delta`      | `string`                                | —           | Change text.                                  |
+| `deltaTone`  | `'positive' \| 'negative' \| 'neutral'` | `'neutral'` | Tone of the delta.                            |
+| `deltaLabel` | `string`                                | —           | Spoken context appended after the delta.      |
+
+## Slots
+
+- `icon` — decorative icon shown beside the label.
+- Default slot — additional footnote content.
+
+## Accessibility and best practices
+
+- Always pass `deltaLabel` when the delta only makes sense with a comparison window.
+- Positive/negative meaning is also carried by the ▲/▼ glyph; colour is never the only cue.
+- Do not place interactive controls inside `SgStat`; wrap it in a link or button in the application if needed.

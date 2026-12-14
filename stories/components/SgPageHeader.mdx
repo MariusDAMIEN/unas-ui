@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgPageHeader.stories'
+
+<Meta of={Stories} />
+
+# SgPageHeader
+
+`SgPageHeader` gives every page the same editorial structure: an optional eyebrow, a serif title, a lead description and action/meta slots.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import { SgPageHeader } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgPageHeader
+    eyebrow="Workspace · overview"
+    title="Workspace overview"
+    description="Monitor usage and review pending decisions."
+  >
+    <template #actions>
+      <Button label="New project" rounded />
+    </template>
+  </SgPageHeader>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithActions} />
+<Canvas of={Stories.Compact} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property      | Type          | Default | Description                  |
+| ------------- | ------------- | ------- | ---------------------------- |
+| `title`       | `string`      | —       | Page title.                  |
+| `eyebrow`     | `string`      | —       | Small label above the title. |
+| `description` | `string`      | —       | Lead paragraph.              |
+| `level`       | `1 \| 2 \| 3` | `1`     | Heading level.               |
+
+## Slots
+
+- Default slot — supporting content under the description.
+- `actions` — primary actions, aligned right on desktop and left on mobile.
+- `meta` — secondary metadata or shortcuts below the actions.
+
+## Accessibility and best practices
+
+- Keep a single `h1` per page (`level="1"`); use `SgSectionHeader` for inner sections.
+- Put the primary action first in the `actions` slot; limit the slot to one or two controls.

@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgSectionHeader.stories'
+
+<Meta of={Stories} />
+
+# SgSectionHeader
+
+`SgSectionHeader` introduces a section inside a card or page while keeping metadata and actions aligned on the right.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgSectionHeader } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgSectionHeader title="Team members" description="People with access to this workspace.">
+    <template #actions>
+      <Button label="Invite" size="small" severity="secondary" rounded />
+    </template>
+  </SgSectionHeader>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithAction} />
+<Canvas of={Stories.WithEyebrow} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property      | Type          | Default | Description        |
+| ------------- | ------------- | ------- | ------------------ |
+| `title`       | `string`      | —       | Section heading.   |
+| `eyebrow`     | `string`      | —       | Small label above. |
+| `description` | `string`      | —       | Supporting text.   |
+| `level`       | `2 \| 3 \| 4` | `2`     | Heading level.     |
+
+## Slots
+
+- `meta` — count or secondary information beside the actions.
+- `actions` — section-level controls.
+
+## Accessibility and best practices
+
+- Choose `level` so heading order never skips (for example `3` inside a card that follows an `h2`).
+- Use the actions slot for one or two secondary controls; destructive actions belong in a menu.

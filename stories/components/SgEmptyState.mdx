@@ -1,0 +1,54 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgEmptyState.stories'
+
+<Meta of={Stories} />
+
+# SgEmptyState
+
+`SgEmptyState` explains why a list or panel is empty and offers the next action.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import { Inbox } from 'lucide-vue-next'
+import { SgEmptyState, SgSurface } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgSurface material="solid">
+    <SgEmptyState title="No projects yet" description="Create your first project to get started.">
+      <template #icon><Inbox :size="20" aria-hidden="true" /></template>
+      <template #actions><Button label="Create project" rounded /></template>
+    </SgEmptyState>
+  </SgSurface>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithAction} />
+<Canvas of={Stories.NoResults} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property      | Type          | Default | Description             |
+| ------------- | ------------- | ------- | ----------------------- |
+| `title`       | `string`      | —       | Heading.                |
+| `description` | `string`      | —       | Supporting explanation. |
+| `level`       | `2 \| 3 \| 4` | `3`     | Heading level.          |
+
+## Slots
+
+- `icon` — decorative icon in the surface tile (`aria-hidden`).
+- Default slot — secondary content or a help link.
+- `actions` — next steps, centered and wrapped.
+
+## Accessibility and best practices
+
+- Explain the cause when possible ("No matching documents" rather than "Empty").
+- Offer at most one primary and one secondary action.
+- Keep headings ordered relative to the surrounding page.
