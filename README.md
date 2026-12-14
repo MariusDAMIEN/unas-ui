@@ -12,8 +12,9 @@ The package `@unas-ui/core` is framework-native to Vue 3 (it is not a multi-fram
 a host runtime for theme and accessibility preferences, self-hosted fonts, a dress-up preset for PrimeVue
 controls, and a set of accessible Vue components.
 
-> **Status: 0.1.0 (early public release).** The API is usable and tested but may evolve before 1.0.0.
-> Minor releases before 1.0.0 may contain breaking changes documented in the [changelog](CHANGELOG.md).
+> **Status: 0.2.0 (next minor release, prepared on this branch).** The API is usable and tested but
+> may evolve before 1.0.0. Minor releases before 1.0.0 may contain breaking changes documented in the
+> [changelog](CHANGELOG.md). The latest published GitHub release remains 0.1.0 until 0.2.0 is tagged.
 
 ## Contents
 
@@ -124,36 +125,48 @@ The complete, tested version of this example lives in [`examples/vite-vue`](exam
 Components are prefixed `Sg` (Soft Glass) and contain presentation and accessibility behavior only — no
 application routing, API calls, authentication or business rules.
 
-| Component        | Role                                                                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `SgAmbientLight` | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                          |
-| `SgAppFrame`     | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer. |
-| `SgBrand`        | Generic brand mark with a `label` prop.                                                                                                 |
-| `SgFact`         | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.     |
-| `SgField`        | Binds label, hint, error and required state to native (`for`/`id`) or composite controls (`aria-labelledby`).                           |
-| `SgIconChip`     | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                             |
-| `SgKbd`          | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                     |
-| `SgMark`         | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                           |
-| `SgNavRail`      | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot and drawer close button.                  |
-| `SgSpaceButton`  | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                  |
-| `SgSurface`      | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                 |
+| Component           | Role                                                                                                                                    |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.          |
+| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                          |
+| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer. |
+| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                 |
+| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                       |
+| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                         |
+| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.     |
+| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                          |
+| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                             |
+| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                     |
+| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                           |
+| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot and drawer close button.                  |
+| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                          |
+| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                          |
+| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                  |
+| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                 |
+| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                 |
+| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                        |
 
-Buttons, inputs, checkboxes, dialogs, drawers, menus, popovers, selects, segmented controls, switches, toasts
-and tooltips are PrimeVue controls dressed by the preset (see [PrimeVue controls](#primevue-controls-and-content-security-policy)).
+Dressed PrimeVue controls in the public catalog: accordion, autocomplete, avatar, breadcrumb, button,
+buttongroup, checkbox, datatable, datepicker, dialog, drawer, fileupload, iconfield, inputicon, inputnumber,
+inputotp, inputtext, menu, message, multiselect, paginator, password, popover, progressbar, radiobutton,
+select, selectbutton, skeleton, slider, splitbutton, tabs, tag, textarea, timeline, toast, togglebutton,
+toggleswitch, tooltip and the `v-tooltip` directive (see
+[PrimeVue controls](#primevue-controls-and-content-security-policy)).
 
 ## Runtime, themes and preferences
 
 The host installs exactly one runtime instance with `createSoftGlass(options)` from `@unas-ui/core/host`. It
-sets classes on `<html>` (`unas-dark`, `sg-reduce-transparency`, `sg-reduce-motion`), installs PrimeVue with
-`theme: 'none'`, Toast and Tooltip, and disposes itself when the Vue application unmounts.
+sets classes on `<html>` (`unas-dark`, `sg-reduce-transparency`, `sg-reduce-motion`, and optionally
+`sg-density-compact` / `sg-density-comfortable`), installs PrimeVue with `theme: 'none'`, Toast and Tooltip,
+and disposes itself when the Vue application unmounts.
 
 ```ts
 import { createSoftGlass } from '@unas-ui/core/host'
 
 app.use(
   createSoftGlass({
-    storagePrefix: 'my-app', // default: 'unas' → my-app.theme, my-app.motion, my-app.transparency
-    initial: { theme: 'system' },
+    storagePrefix: 'my-app', // default: 'unas' → .theme, .motion, .transparency, .density
+    initial: { theme: 'system', density: 'standard' },
     labels: { skipToContent: 'Aller au contenu' },
   }),
 )
@@ -168,6 +181,7 @@ const { choices, dark, reduceMotion, reduceTransparency, labels } = useSoftGlass
 choices.theme = 'dark' // 'light' | 'dark' | 'system'
 choices.motion = 'reduce' // 'system' | 'reduce' | 'full'
 choices.transparency = 'full' // 'system' | 'reduce' | 'full'
+choices.density = 'compact' // 'compact' | 'standard' | 'comfortable'
 ```
 
 - **Theme**: `light`, `dark` or `system`. In `system` mode, a `data-theme="dark"` or `data-theme="light"`
@@ -176,6 +190,8 @@ choices.transparency = 'full' // 'system' | 'reduce' | 'full'
   transitions/animations (including PrimeVue).
 - **Reduced transparency**: `system` follows `prefers-reduced-transparency`; `reduce` makes every surface,
   control and tooltip opaque (alpha 1) and removes backdrop filters.
+- **Density**: `compact`, `standard` or `comfortable`; scales control padding, navigation rows and table rows
+  through tokens without changing typography.
 - **Storage**: choices are persisted in `localStorage` with protected reads/writes; set `storage: null` to
   disable persistence.
 - **Labels**: all visible component strings have English defaults (`DEFAULT_LABELS`) and can be overridden
@@ -209,15 +225,16 @@ on `:root.unas-dark`:
 }
 ```
 
-Token groups: brand constants (`--ivory`, `--stone`, `--graphite`, `--sage`, `--sand`), semantic roles
-(`--ink`, `--ink-2`, `--ink-3`, `--now`, `--attn`, `--fault`, surfaces), materials (`--sg-glass`,
-`--sg-glass-strong`, `--sg-solid`, `--sg-well`, blur/saturation), elevation (`--sg-rim`, `--sg-lift`,
-`--sg-float`, `--sg-press`), radii (`--r-*`), typography (`--f-text`, `--f-mono`, `--f-serif`, `--t-*`),
-spacing (`--s1`…`--s8`, `--row`, `--plan-w`) and motion (`--m-*`, `--ease`, `--spring`).
+Token groups: primitive palettes (`--graphite-*`, `--stone-*`, `--sage-*`, `--sand-*`), semantic roles
+(`--ink`, `--ink-2`, `--ink-3`, `--now`, `--attn`, `--fault`, `--success`, `--info`, surfaces, `--chart-*`),
+materials (`--sg-glass`, `--sg-glass-strong`, `--sg-solid`, `--sg-well`, blur/saturation), field and focus
+tokens (`--sg-field*`, `--focus-ring*`), elevation (`--sg-rim`, `--sg-lift`, `--sg-float`, `--sg-press`,
+`--elevation-*`), radii (`--r-*`), typography (`--f-*`, `--t-*`, `--w-*`, `--lh-*`), spacing and density
+(`--s1`…`--s8`, `--row`, `--sg-control-*`, `--sg-nav-item-h`) and motion (`--m-*`, `--ease*`, `--spring`).
 
 Base utility classes (`sg-glass`, `sg-glass-strong`, `sg-solid`, `sg-well`, `sg-display`, `sg-title`,
-`sg-heading`, `sg-eyebrow`, `sg-lead`, `sg-meta`, `sg-mono`, `sg-link`, `sg-visually-hidden`, `sg-skip`) live
-in `base.css`.
+`sg-heading`, `sg-eyebrow`, `sg-label`, `sg-caption`, `sg-lead`, `sg-meta`, `sg-mono`, `sg-numeric`,
+`sg-link`, `sg-stack`, `sg-cluster`, `sg-divider`, `sg-visually-hidden`, `sg-skip`) live in `base.css`.
 
 Fonts (Geist, Geist Mono, Instrument Serif) are self-hosted and bundled with the package; no external font
 service is contacted.

@@ -4,6 +4,48 @@ All notable changes to Unas UI are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Components: `SgAlert`, `SgDescriptionList`, `SgEmptyState`, `SgPageHeader`, `SgSectionHeader`,
+  `SgStat`, `SgTimeline`.
+- Runtime density preference: `choices.density` (`compact`, `standard`, `comfortable`) with
+  `sg-density-compact` / `sg-density-comfortable` classes and `DENSITY_STORAGE_KEY`.
+- Token foundations: primitive palette scales, semantic status tokens (`--success`, `--info`,
+  washes, `--on-attn-mark`), chart tokens (`--chart-1`…`--chart-6`), field tokens (`--sg-field`,
+  `--sg-field-border`), focus tokens, radius tokens (`--r-xs`, `--r-control`, `--r-pill`),
+  typography weights/tracking, elevation aliases, `--m-ambient` and density tokens.
+- 24 PrimeVue controls added to the catalog and theme (accordion, autocomplete, avatar, breadcrumb,
+  buttongroup, datatable, datepicker, fileupload, inputnumber, inputotp, message, multiselect,
+  paginator, password, progressbar, radiobutton, skeleton, slider, splitbutton, tabs, tag,
+  textarea, timeline, togglebutton), with stories and documentation.
+- Reference patterns: Data Management, Settings, Authentication, Monitoring, Complex States and a
+  rebuilt Dashboard (stats, chart, filters, notifications, activity table).
+- Documentation: Design Principles, Migration Guide, Changelog and Roadmap pages; refreshed
+  foundation docs and component docs.
+- Tests: component tests for new primitives, token/palette/contrast guardrails, density tests,
+  Playwright end-to-end tests for responsive overflow, themes, density, keyboard focus and axe-core
+  accessibility checks.
+
+### Changed
+
+- Solid surface (`.sg-solid`) is near-opaque and no longer applies backdrop blur.
+- Focus ring no longer forces `border-radius` on focused elements, so pills and circles keep shape.
+- PrimeVue form fields use the 3:1 `--sg-field-border` token; controls, overlays and focus rings
+  reference design tokens for radius and colour.
+- Storybook theme and density toolbars replace the intermittent decorator; sidebar order now uses
+  `options.storySort`.
+
+### Fixed
+
+- `SgKbd` contrast (4.35:1 at 11 px) raised to AA with 12 px `--ink-2` text.
+- `SgIconChip` attention tone dark-mode contrast uses `--on-attn-mark`.
+- Forms pattern no longer overflows at 320 px.
+- Storybook preview no longer depends on the operating-system colour scheme for explicit themes.
+
+[0.2.0]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.0
+
 ## [0.1.0] - 2026-12-14
 
 ### Added
