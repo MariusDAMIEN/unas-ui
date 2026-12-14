@@ -7,19 +7,36 @@ import * as Stories from './Spacing.stories'
 
 Spacing tokens form a compact 4 px-based scale used for padding, gaps and layout rhythm.
 
-| Token         | Value  | Typical use                             |
-| ------------- | ------ | --------------------------------------- |
-| `--s1`        | 4 px   | Hairline gaps, icon nudges.             |
-| `--s2`        | 8 px   | Gaps between tightly related items.     |
-| `--s3`        | 12 px  | Icon-to-label spacing, compact padding. |
-| `--s4`        | 16 px  | Default padding and card gutters.       |
-| `--s5`        | 24 px  | Card spacing and page sections.         |
-| `--s6`        | 32 px  | Larger section padding.                 |
-| `--s7`        | 44 px  | Generous vertical rhythm.               |
-| `--s8`        | 64 px  | Page-level sections.                    |
-| `--row`       | 44 px  | Standard list and table row height.     |
-| `--row-dense` | 36 px  | Dense rows.                             |
-| `--plan-w`    | 264 px | Navigation rail width.                  |
+| Token            | Value  | Typical use                              |
+| ---------------- | ------ | ---------------------------------------- |
+| `--s1`           | 4 px   | Hairline gaps, icon nudges.              |
+| `--s2`           | 8 px   | Gaps between tightly related items.      |
+| `--s3`           | 12 px  | Icon-to-label spacing, compact padding.  |
+| `--s4`           | 16 px  | Default padding and card gutters.        |
+| `--s5`           | 24 px  | Card spacing and page sections.          |
+| `--s6`           | 32 px  | Larger section padding.                  |
+| `--s7`           | 44 px  | Generous vertical rhythm.                |
+| `--s8`           | 64 px  | Page-level sections.                     |
+| `--row`          | 44 px  | Standard list and table row height.      |
+| `--row-dense`    | 36 px  | Dense rows.                              |
+| `--plan-w`       | 264 px | Navigation rail width.                   |
+| `--control-h`    | 40 px  | Standard control height.                 |
+| `--control-h-sm` | 32 px  | Compact icon buttons and small controls. |
+| `--control-h-lg` | 48 px  | Touch-first controls.                    |
+
+## Density tokens
+
+| Token             | Standard  | Compact  | Comfortable |
+| ----------------- | --------- | -------- | ----------- |
+| `--sg-control-py` | 0.55 rem  | 0.38 rem | 0.70 rem    |
+| `--sg-control-px` | 0.875 rem | 0.75 rem | 1 rem       |
+| `--sg-button-py`  | 0.55 rem  | 0.38 rem | 0.70 rem    |
+| `--sg-nav-item-h` | 40 px     | 34 px    | 46 px       |
+| `--row`           | 44 px     | 36 px    | 52 px       |
+
+Set density globally with `createSoftGlass({ initial: { density: 'compact' } })` or at runtime
+through `useSoftGlass().choices.density = 'comfortable'`. Density changes padding, row heights and
+control heights — never font sizes. PrimeVue fields and buttons read the same tokens.
 
 ## Live spacing scale
 

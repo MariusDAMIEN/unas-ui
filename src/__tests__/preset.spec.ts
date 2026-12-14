@@ -23,13 +23,41 @@ describe('UnasSoftGlass preset', () => {
     expect(checkbox.match(/"focusBorderColor":"var\(--sg-control-border\)"/g)).toHaveLength(2)
   })
 
-  it('lightens focus rings in dark mode', () => {
+  it('uses theme-aware CSS tokens for focus rings', () => {
     type Ring = { focusRing: { color: string } }
-    const dark = (
-      UnasSoftGlass as { semantic: { colorScheme: { dark: Ring & { formField: Ring } } } }
-    ).semantic.colorScheme.dark
-    expect(dark.focusRing.color).toBe('{sage.300}')
-    expect(dark.formField.focusRing.color).toBe('{sage.300}')
+    const preset = UnasSoftGlass as {
+      semantic: Ring & {
+        formField: Ring
+        colorScheme: { light: Ring & { formField: Ring }; dark: Ring & { formField: Ring } }
+      }
+    }
+    expect(preset.semantic.focusRing.color).toBe('var(--focus-ring)')
+    expect(preset.semantic.formField.focusRing.color).toBe('var(--focus-ring)')
+    expect(preset.semantic.colorScheme.dark.formField.focusRing.color).toBe('var(--focus-ring)')
+  })
+
+  it('maps form field borders and radii to design tokens', () => {
+    expect(serialized).toContain('"borderColor":"var(--sg-field-border)"')
+    expect(serialized).toContain('"hoverBorderColor":"var(--sg-field-border-hover)"')
+    expect(serialized).toContain('"borderRadius":"var(--r-control)"')
+    expect(serialized).toContain('"borderRadius":"var(--r-l)"')
+  })
+
+  it('styles the expanded PrimeVue catalog with semantic tokens', () => {
+    const components = (
+      UnasSoftGlass as {
+        components: {
+          message: { colorScheme: { light: { info: unknown } } }
+          tag: { colorScheme: { light: { success: unknown } } }
+          tag_root: unknown
+        }
+      }
+    ).components
+    expect(JSON.stringify(components.message.colorScheme.light.info)).toContain(
+      'color-mix(in srgb, var(--info) 10%, var(--sg-solid))',
+    )
+    expect(JSON.stringify(components.tag.colorScheme.light.success)).toContain('var(--success)')
+    expect(serialized).toContain('"roundedBorderRadius":"var(--r-pill)"')
   })
 
   it('applies glass through component css keys, without a global rule', () => {

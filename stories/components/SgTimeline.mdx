@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgTimeline.stories'
+
+<Meta of={Stories} />
+
+# SgTimeline
+
+`SgTimeline` renders an ordered list of events: incident updates, deployments, audit trails or release history.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgTimeline, type TimelineItem } from '@unas-ui/core'
+
+const items: TimelineItem[] = [
+  {
+    id: 'deploy',
+    title: 'Deployment completed',
+    time: '09:42',
+    datetime: '2026-12-14T09:42:00Z',
+    status: 'Resolved',
+    tone: 'success',
+  },
+]
+</script>
+
+<template>
+  <SgTimeline :items="items" label="Recent activity" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Minimal} />
+<Controls of={Stories.Default} />
+
+## Item properties
+
+| Property      | Type                                                        | Description                                          |
+| ------------- | ----------------------------------------------------------- | ---------------------------------------------------- |
+| `id`          | `string`                                                    | Stable key.                                          |
+| `title`       | `string`                                                    | Event title.                                         |
+| `description` | `string`                                                    | Optional supporting text.                            |
+| `time`        | `string`                                                    | Displayed time.                                      |
+| `datetime`    | `string`                                                    | Machine-readable timestamp for `<time>`.             |
+| `status`      | `string`                                                    | Short textual status paired with the tone.           |
+| `tone`        | `'neutral' \| 'success' \| 'warning' \| 'danger' \| 'info'` | Marker tone.                                         |
+| `icon`        | `Component`                                                 | Optional icon replacing the marker dot (decorative). |
+
+## Accessibility and best practices
+
+- Pass `label` when the timeline is a standalone region so screen readers announce the list.
+- Keep `status` text alongside tones; never rely on marker colour alone.
+- Use ordered events (newest first or oldest first) consistently within one timeline.

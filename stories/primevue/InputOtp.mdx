@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './InputOtp.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue InputOtp
+
+PrimeVue `InputOtp` for one-time codes. Inputs inherit Unas UI field styling, radius, border contrast and focus ring.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import InputOtp from 'primevue/inputotp'
+import { SgField } from '@unas-ui/core'
+
+const code = ref('')
+</script>
+
+<template>
+  <SgField v-slot="{ id }" label="Verification code">
+    <InputOtp :id="id" v-model="code" :length="6" />
+  </SgField>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Filled} />
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property             | Type    | Description                     |
+| -------------------- | ------- | ------------------------------- |
+| `length`             | number  | Number of code characters.      |
+| `modelValue`         | string  | Entered code.                   |
+| `invalid / disabled` | boolean | Validation and disabled states. |
+
+## Accessibility and best practices
+
+- Use `autocomplete="one-time-code"` on the first input in production forms where supported.
+- Explain the code length and where it was sent.
+- PrimeVue InputOtp has no label prop: provide an accessible name with `:pt="{ pcInputText: { root: { 'aria-label': 'Verification code digit' } } }"` or a scoped slot.

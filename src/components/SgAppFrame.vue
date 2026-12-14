@@ -167,7 +167,7 @@ defineExpose({ contentId: props.contentId })
   display: flex;
   align-items: center;
   gap: var(--s4);
-  padding: 14px 32px 10px 12px;
+  padding: var(--s3) var(--s6) var(--s2) var(--s3);
   transition:
     background var(--m-base) var(--ease),
     box-shadow var(--m-base) var(--ease);
@@ -183,15 +183,15 @@ defineExpose({ contentId: props.contentId })
 .frame-toggle {
   display: none !important;
   flex: none;
-  width: 38px;
-  height: 38px;
+  width: var(--control-h);
+  height: var(--control-h);
   padding: 0 !important;
 }
 
 .frame-page {
   flex: 1;
   min-width: 0;
-  padding: 6px 32px 72px 12px;
+  padding: var(--s2) var(--s6) calc(var(--s8) + var(--s2)) var(--s3);
   outline: none;
 }
 
@@ -238,13 +238,13 @@ defineExpose({ contentId: props.contentId })
   .frame-bar {
     flex-wrap: wrap;
     gap: var(--s2) var(--s3);
-    padding: 12px max(16px, env(safe-area-inset-right, 0px)) 8px
-      max(16px, env(safe-area-inset-left, 0px));
+    padding: var(--s3) max(var(--s4), env(safe-area-inset-right, 0px)) var(--s2)
+      max(var(--s4), env(safe-area-inset-left, 0px));
   }
 
   .frame-page {
-    padding: 4px max(16px, env(safe-area-inset-right, 0px)) 64px
-      max(16px, env(safe-area-inset-left, 0px));
+    padding: var(--s1) max(var(--s4), env(safe-area-inset-right, 0px)) var(--s8)
+      max(var(--s4), env(safe-area-inset-left, 0px));
   }
 }
 </style>

@@ -8,6 +8,7 @@ export default mergeConfig(
     test: {
       environment: 'jsdom',
       setupFiles: ['src/__tests__/setup.ts'],
+      include: ['src/**/*.spec.ts'],
       root: fileURLToPath(new URL('./', import.meta.url)),
       css: false,
     },

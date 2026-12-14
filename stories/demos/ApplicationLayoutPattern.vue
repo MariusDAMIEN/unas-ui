@@ -5,6 +5,7 @@ import {
   SgAmbientLight,
   SgAppFrame,
   SgBrand,
+  SgDescriptionList,
   SgFact,
   SgIconChip,
   SgNavRail,
@@ -84,6 +85,17 @@ const active = ref('overview')
           <h2 class="sg-heading">Recessed areas</h2>
           <p class="sg-meta">Fields, chips and compact summary blocks.</p>
         </SgSurface>
+        <SgSurface material="solid" class="layout-card layout-panel">
+          <p class="sg-eyebrow">Secondary panel</p>
+          <h2 class="sg-heading">Selected project</h2>
+          <SgDescriptionList
+            :items="[
+              { term: 'Project', description: 'Atlas' },
+              { term: 'Status', description: 'Design review' },
+              { term: 'Updated', description: '12 min ago', mono: true },
+            ]"
+          />
+        </SgSurface>
       </div>
     </div>
   </SgAppFrame>
@@ -93,45 +105,49 @@ const active = ref('overview')
 .layout-bar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--s2);
   margin-left: auto;
 }
 
 .layout-page {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: 8px 0 40px;
+  gap: var(--s5);
+  padding: var(--s2) 0 calc(var(--s6) + var(--s2));
 }
 
 .layout-head {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--s3);
 }
 
 .layout-title {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--s3);
 }
 
 .layout-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: var(--s4);
 }
 
 .layout-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--s2);
   min-height: 150px;
-  padding: 20px 22px;
+  padding: var(--s5);
   border-radius: var(--r-l);
 }
 
 .layout-card .sg-meta {
   color: var(--ink-2);
+}
+
+.layout-panel {
+  gap: var(--s3);
 }
 </style>

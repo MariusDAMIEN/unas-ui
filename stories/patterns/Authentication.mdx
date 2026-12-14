@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Authentication.stories'
+
+<Meta of={Stories} />
+
+# Authentication
+
+Sign in, sign up, password reset and two-factor verification screens sharing one card layout, validation patterns and live status alerts.
+
+<Canvas of={Stories.Default} />
+
+## Composition notes
+
+- Validation errors are announced with `SgAlert live` and fields keep visible labels.
+- Password fields enable toggle-mask; the OTP field uses PrimeVue InputOtp with numeric input.
+- The demo state switcher sits outside the card so the form itself stays production-realistic.
+
+## Design principles applied
+
+- Uses only Unas UI components, the UnasSoftGlass PrimeVue preset and design tokens.
+- Fictional data only; no routing, API calls or business logic lives in the library.
+- Optimised for light and dark themes, reduced motion, reduced transparency and compact density.

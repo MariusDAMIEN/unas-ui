@@ -1,112 +1,394 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, ref } from 'vue'
 import Button from 'primevue/button'
-import Checkbox from 'primevue/checkbox'
+import Column from 'primevue/column'
+import DataTable from 'primevue/datatable'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import InputText from 'primevue/inputtext'
+import Popover from 'primevue/popover'
+import Select from 'primevue/select'
 import SelectButton from 'primevue/selectbutton'
-import { FileText, Hammer, Wallet } from 'lucide-vue-next'
-import { SgFact, SgIconChip, SgKbd, SgMark, SgSurface } from '@unas-ui/core'
+import { Bell, ListChecks, Plus, Search, Thermometer, Users, Zap } from 'lucide-vue-next'
+import {
+  SgEmptyState,
+  SgFact,
+  SgIconChip,
+  SgMark,
+  SgPageHeader,
+  SgSectionHeader,
+  SgStat,
+  SgSurface,
+  type MarkKind,
+} from '@unas-ui/core'
 
 const range = ref('Week')
-const tasks = reactive([
+const ranges = ['Day', 'Week', 'Month']
+
+const charts: Record<string, { label: string; value: number }[]> = {
+  Day: [
+    { label: '00', value: 120 },
+    { label: '04', value: 96 },
+    { label: '08', value: 280 },
+    { label: '12', value: 410 },
+    { label: '16', value: 360 },
+    { label: '20', value: 215 },
+  ],
+  Week: [
+    { label: 'Mon', value: 640 },
+    { label: 'Tue', value: 720 },
+    { label: 'Wed', value: 680 },
+    { label: 'Thu', value: 810 },
+    { label: 'Fri', value: 760 },
+    { label: 'Sat', value: 420 },
+    { label: 'Sun', value: 390 },
+  ],
+  Month: [
+    { label: 'W1', value: 2840 },
+    { label: 'W2', value: 3120 },
+    { label: 'W3', value: 2960 },
+    { label: 'W4', value: 3410 },
+  ],
+}
+
+const chart = computed(() => charts[range.value] ?? charts.Week!)
+const chartMax = computed(() => Math.max(...chart.value.map((point) => point.value)))
+const chartTotal = computed(() => chart.value.reduce((sum, point) => sum + point.value, 0))
+const chartSummary = computed(
+  () =>
+    `Consumption for ${range.value.toLowerCase()}: ${chart.value
+      .map((point) => `${point.label} ${point.value.toLocaleString('en-US')} kWh`)
+      .join(', ')}.`,
+)
+
+interface Activity {
+  id: number
+  project: string
+  domain: string
+  action: string
+  owner: string
+  updated: string
+}
+
+const activities: Activity[] = [
   {
-    id: 't1',
-    title: 'Review the quarterly budget',
-    meta: 'Finance · due today',
-    done: false,
-    icon: Wallet,
-    late: false,
+    id: 1,
+    project: 'Atlas',
+    domain: 'Design',
+    action: 'Design tokens updated',
+    owner: 'Maya Lin',
+    updated: '12 min ago',
   },
   {
-    id: 't2',
-    title: 'Approve the updated floor plan',
-    meta: 'Projects · due in 2 days',
-    done: false,
-    icon: Hammer,
-    late: false,
+    id: 2,
+    project: 'Boreal',
+    domain: 'Engineering',
+    action: 'Export completed',
+    owner: 'Noah Berger',
+    updated: '38 min ago',
   },
   {
-    id: 't3',
-    title: 'Verify the supplier invoice',
-    meta: 'Documents · 2 days late',
-    done: false,
-    icon: FileText,
-    late: true,
+    id: 3,
+    project: 'Cinder',
+    domain: 'Operations',
+    action: 'Approval requested',
+    owner: 'Ines Roux',
+    updated: '1 h ago',
   },
-])
-const doneCount = computed(() => tasks.filter((task) => task.done).length)
-const pending = computed(() => tasks.length - doneCount.value)
+  {
+    id: 4,
+    project: 'Delta',
+    domain: 'Research',
+    action: 'Interview notes added',
+    owner: 'Liam Chen',
+    updated: '2 h ago',
+  },
+  {
+    id: 5,
+    project: 'Fjord',
+    domain: 'Design',
+    action: 'Playbook published',
+    owner: 'Maya Lin',
+    updated: 'Yesterday',
+  },
+]
+
+const search = ref('')
+const domain = ref<string | null>(null)
+const domains = ['Design', 'Engineering', 'Operations', 'Research']
+
+const filteredActivity = computed(() =>
+  activities.filter((row) => {
+    const term = search.value.trim().toLowerCase()
+    const matchesTerm =
+      !term || `${row.project} ${row.action} ${row.owner}`.toLowerCase().includes(term)
+    const matchesDomain = !domain.value || row.domain === domain.value
+    return matchesTerm && matchesDomain
+  }),
+)
+
+const statusKind = (action: string): MarkKind =>
+  action.includes('requested')
+    ? 'attn'
+    : action.includes('completed') || action.includes('published')
+      ? 'done'
+      : 'hyp'
+
+const notifications = [
+  {
+    id: 'n1',
+    title: 'Approval requested on Cinder',
+    time: '1 h ago',
+    status: 'Action needed',
+    tone: 'warning' as const,
+  },
+  {
+    id: 'n2',
+    title: 'Export finished for Boreal',
+    time: '38 min ago',
+    status: 'Completed',
+    tone: 'success' as const,
+  },
+  {
+    id: 'n3',
+    title: 'Atlas tokens were published',
+    time: '12 min ago',
+    status: 'Updated',
+    tone: 'info' as const,
+  },
+]
+
+const notificationsOpen = ref(false)
+const notificationsRef = ref<InstanceType<typeof Popover> | null>(null)
+
+function toggleNotifications(event: Event) {
+  notificationsOpen.value = !notificationsOpen.value
+  notificationsRef.value?.toggle(event)
+}
+
+function clearFilters() {
+  search.value = ''
+  domain.value = null
+}
 </script>
 
 <template>
   <div class="pattern-page">
-    <header class="pattern-head">
-      <p class="sg-eyebrow">Patterns · dashboard</p>
-      <h1 class="sg-title">Dashboards</h1>
-      <p class="sg-lead">
-        A calm overview composition: facts with provenance, shape-coded status marks, a small task
-        queue and quiet navigation. Every value can be inspected for its source.
-      </p>
-      <div class="pattern-tools">
+    <SgPageHeader
+      eyebrow="Patterns · dashboard"
+      title="Overview"
+      description="A calm operations dashboard: key figures, consumption trend, provenance-aware facts and a filterable activity table."
+    >
+      <template #actions>
+        <Button
+          severity="secondary"
+          rounded
+          size="small"
+          :aria-label="`Notifications, ${notifications.length} unread`"
+          :aria-expanded="notificationsOpen"
+          @click="toggleNotifications"
+        >
+          <template #icon><Bell :size="15" :stroke-width="1.6" aria-hidden="true" /></template>
+        </Button>
+        <Button label="New project" rounded size="small">
+          <template #icon><Plus :size="15" :stroke-width="1.6" aria-hidden="true" /></template>
+        </Button>
+      </template>
+      <template #meta>
         <SelectButton
           v-model="range"
-          :options="['Day', 'Week', 'Month']"
+          :options="ranges"
           :allow-empty="false"
           aria-label="Time range"
         />
-        <span class="sg-meta">
-          {{ pending }} pending · {{ doneCount }} done · press <SgKbd keys="mod+K" /> to search
-        </span>
+      </template>
+    </SgPageHeader>
+
+    <Popover ref="notificationsRef" :dismissable="true">
+      <div class="notif-panel">
+        <h2 class="notif-title">Notifications</h2>
+        <ul class="notif-list">
+          <li v-for="item in notifications" :key="item.id" class="notif-item">
+            <span class="notif-dot" :data-tone="item.tone" aria-hidden="true" />
+            <div class="notif-copy">
+              <span class="notif-text">{{ item.title }}</span>
+              <span class="sg-caption">{{ item.status }} · {{ item.time }}</span>
+            </div>
+          </li>
+        </ul>
+        <Button label="Mark all as read" severity="secondary" text size="small" fluid />
       </div>
-    </header>
+    </Popover>
+
+    <SgSurface material="solid" as="section" class="figures-card" aria-label="Key figures">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <SgIconChip :size="32" tone="strong"
+            ><Thermometer :size="15" :stroke-width="1.6"
+          /></SgIconChip>
+          <SgStat
+            label="Average temperature"
+            value="21.4"
+            unit="°C"
+            delta="0.6°C"
+            delta-tone="positive"
+            delta-label="compared with last week"
+            hint="Verified by Sensor A"
+          />
+        </div>
+        <div class="stat-item">
+          <SgIconChip :size="32" tone="strong"><Zap :size="15" :stroke-width="1.6" /></SgIconChip>
+          <SgStat
+            label="Monthly consumption"
+            :value="chartTotal.toLocaleString('en-US')"
+            unit="kWh"
+            delta="4.2%"
+            delta-tone="negative"
+            delta-label="compared with the previous period"
+            hint="Based on manual readings"
+          />
+        </div>
+        <div class="stat-item">
+          <SgIconChip :size="32" tone="strong"
+            ><ListChecks :size="15" :stroke-width="1.6"
+          /></SgIconChip>
+          <SgStat
+            label="Open tasks"
+            value="3"
+            hint="1 task is late"
+            delta="1 resolved"
+            delta-tone="positive"
+            delta-label="since yesterday"
+          />
+        </div>
+        <div class="stat-item">
+          <SgIconChip :size="32" tone="strong"><Users :size="15" :stroke-width="1.6" /></SgIconChip>
+          <SgStat
+            label="Active members"
+            value="8"
+            hint="Across 2 workspaces"
+            delta="No change"
+            delta-tone="neutral"
+          />
+        </div>
+      </div>
+    </SgSurface>
 
     <div class="dash-grid">
-      <SgSurface material="solid" class="dash-card dash-figures">
-        <h2 class="sg-heading">Key figures</h2>
-        <div class="figure">
-          <span class="sg-meta">Average temperature</span>
-          <SgFact value="21.4" unit="°C" status="verified" source="Sensor A" size="l" />
-        </div>
-        <div class="figure">
-          <span class="sg-meta">Monthly consumption</span>
-          <SgFact value="5900" unit="kWh" status="toverify" source="Manual entry" size="l" />
-        </div>
-        <div class="figure">
-          <span class="sg-meta">Projected saving</span>
-          <SgFact value="45" unit="k€" status="hypothesis" source="Projection model" size="l" />
-        </div>
+      <SgSurface material="solid" as="section" class="card chart-card">
+        <SgSectionHeader
+          :level="2"
+          title="Consumption"
+          :description="`${chartTotal.toLocaleString('en-US')} kWh over the selected ${range.toLowerCase()}`"
+        />
+        <figure class="chart-figure">
+          <div class="chart" role="img" :aria-label="chartSummary">
+            <div v-for="point in chart" :key="point.label" class="bar-col">
+              <span class="bar-value sg-numeric">{{ point.value }}</span>
+              <span
+                class="bar"
+                :style="{ height: `${Math.max(6, Math.round((point.value / chartMax) * 100))}%` }"
+              />
+              <span class="bar-label">{{ point.label }}</span>
+            </div>
+          </div>
+          <figcaption class="sg-caption chart-caption">
+            Values in kWh. Data is illustrative; the chart exposes a text summary to assistive
+            technologies.
+          </figcaption>
+        </figure>
       </SgSurface>
 
-      <SgSurface material="solid" class="dash-card">
-        <h2 class="sg-heading">Health</h2>
-        <div class="dash-marks">
+      <SgSurface material="solid" as="section" class="card">
+        <SgSectionHeader
+          :level="2"
+          title="Health & provenance"
+          description="Status marks and facts that always show their source."
+        />
+        <div class="marks">
           <SgMark kind="done">Backups up to date</SgMark>
           <SgMark kind="attn">Two approvals waiting</SgMark>
           <SgMark kind="hyp">Capacity is estimated</SgMark>
           <SgMark kind="fault">One export failed</SgMark>
           <SgMark kind="off">Legacy connector disabled</SgMark>
         </div>
-      </SgSurface>
-
-      <SgSurface material="solid" class="dash-card dash-tasks">
-        <div class="dash-card-head">
-          <h2 class="sg-heading">To do</h2>
-          <Button label="Add task" size="small" severity="secondary" rounded />
+        <hr class="sg-divider" />
+        <div class="facts">
+          <div class="fact-row">
+            <span class="sg-meta">Average temperature</span>
+            <SgFact value="21.4" unit="°C" status="verified" source="Sensor A" size="l" />
+          </div>
+          <div class="fact-row">
+            <span class="sg-meta">Monthly consumption</span>
+            <SgFact value="5900" unit="kWh" status="toverify" source="Manual entry" size="l" />
+          </div>
+          <div class="fact-row">
+            <span class="sg-meta">Projected saving</span>
+            <SgFact value="45" unit="k€" status="hypothesis" source="Projection model" size="l" />
+          </div>
         </div>
-        <ul class="task-list">
-          <li v-for="task in tasks" :key="task.id" class="task-row" :class="{ done: task.done }">
-            <Checkbox v-model="task.done" binary :input-id="`dash-${task.id}`" />
-            <SgIconChip :size="28" :tone="task.done ? 'neutral' : 'ink'">
-              <component :is="task.icon" :size="15" :stroke-width="1.6" />
-            </SgIconChip>
-            <label :for="`dash-${task.id}`" class="task-main">
-              <span class="task-title">{{ task.title }}</span>
-              <span class="task-meta">{{ task.meta }}</span>
-            </label>
-            <span v-if="task.late && !task.done" class="task-late">Late</span>
-          </li>
-        </ul>
       </SgSurface>
     </div>
+
+    <SgSurface material="solid" as="section" class="card">
+      <SgSectionHeader
+        :level="2"
+        title="Recent activity"
+        description="Search and filter the latest changes across projects."
+      >
+        <template #actions>
+          <IconField class="activity-search">
+            <InputIcon>
+              <Search :size="14" :stroke-width="1.7" aria-hidden="true" />
+            </InputIcon>
+            <InputText
+              v-model="search"
+              placeholder="Search activity"
+              aria-label="Search activity"
+            />
+          </IconField>
+          <Select
+            v-model="domain"
+            :options="domains"
+            placeholder="All domains"
+            show-clear
+            aria-label="Filter activity by domain"
+            class="activity-select"
+          />
+        </template>
+      </SgSectionHeader>
+
+      <div v-if="filteredActivity.length" class="table-wrap">
+        <DataTable :value="filteredActivity" data-key="id" size="small" class="activity-table">
+          <Column field="project" header="Project" />
+          <Column field="action" header="Action">
+            <template #body="{ data }">
+              <div class="action-cell">
+                <SgMark :kind="statusKind(data.action)">{{ data.action }}</SgMark>
+              </div>
+            </template>
+          </Column>
+          <Column field="domain" header="Domain" />
+          <Column field="owner" header="Owner" />
+          <Column field="updated" header="Updated" />
+        </DataTable>
+      </div>
+      <SgEmptyState
+        v-else
+        title="No activity matches"
+        description="Try another search term or clear the domain filter."
+      >
+        <template #actions>
+          <Button
+            label="Clear filters"
+            severity="secondary"
+            rounded
+            size="small"
+            @click="clearFilters"
+          />
+        </template>
+      </SgEmptyState>
+    </SgSurface>
   </div>
 </template>
 
@@ -114,122 +396,246 @@ const pending = computed(() => tasks.length - doneCount.value)
 .pattern-page {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--s4);
   max-width: 1180px;
 }
 
-.pattern-head {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.figures-card {
+  padding: var(--s4);
 }
 
-.pattern-tools {
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s4);
+}
+
+.stat-item {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin-top: 4px;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  padding: 0 var(--s4);
+  border-left: 1px solid var(--rule-soft);
+}
+
+.stat-item:first-child {
+  padding-left: 0;
+  border-left: 0;
 }
 
 .dash-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: start;
 }
 
-.dash-card {
+.card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px 22px;
+  gap: var(--s4);
+  padding: var(--s5);
 }
 
-.dash-card-head {
+.chart-figure {
   display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+}
+
+.chart {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: end;
+  gap: var(--s2);
+  height: 200px;
+  padding-top: var(--s5);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: flex-end;
+  gap: var(--s1);
+  height: 100%;
+  min-width: 0;
+}
+
+.bar-value {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.bar {
+  width: min(100%, 38px);
+  min-height: 6px;
+  border-radius: var(--r-s) var(--r-s) 4px 4px;
+  background: var(--chart-1);
+  transition: height var(--m-slow) var(--ease);
+}
+
+.bar-label {
+  color: var(--ink-3);
+  font-size: var(--t-xs);
+}
+
+.chart-caption {
+  margin-top: var(--s1);
+}
+
+.marks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.fact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--s2);
 }
 
-.figure {
+.notif-panel {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule-soft);
+  gap: var(--s3);
+  width: min(320px, calc(100vw - 48px));
 }
 
-.figure:first-of-type {
-  border-top: 0;
-  padding-top: 0;
+.notif-title {
+  font-size: var(--t-m);
+  font-weight: var(--w-semibold);
+  color: var(--ink);
 }
 
-.dash-marks {
+.notif-list {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.dash-tasks {
-  grid-column: span 2;
-}
-
-.task-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  gap: var(--s3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.task-row {
+.notif-item {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 8px;
-  border-radius: 12px;
+  align-items: flex-start;
+  gap: var(--s2);
 }
 
-.task-row:hover {
-  background: var(--sg-well);
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
 }
 
-.task-row.done .task-title {
-  color: var(--ink-3);
-  text-decoration: line-through;
+.notif-dot[data-tone='warning'] {
+  background: var(--attn-mark);
 }
 
-.task-main {
+.notif-dot[data-tone='success'] {
+  background: var(--success);
+}
+
+.notif-dot[data-tone='info'] {
+  background: var(--info);
+}
+
+.notif-copy {
   display: flex;
-  flex: 1;
   flex-direction: column;
+  gap: 2px;
   min-width: 0;
-  cursor: pointer;
 }
 
-.task-title {
-  font-size: var(--t-m);
-  font-weight: 550;
+.notif-text {
+  color: var(--ink);
+  font-size: var(--t-s);
+  font-weight: var(--w-label);
 }
 
-.task-meta {
-  color: var(--ink-3);
-  font-size: 12px;
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule-soft);
+  border-radius: var(--r-m);
 }
 
-.task-late {
-  margin-left: auto;
-  color: var(--attn);
-  font-size: 12px;
-  font-weight: 600;
+.activity-search {
+  width: 190px;
 }
 
-@media (width <= 760px) {
-  .dash-tasks {
-    grid-column: auto;
+.activity-select {
+  width: 170px;
+}
+
+.activity-table {
+  min-width: 620px;
+}
+
+.action-cell {
+  display: inline-flex;
+}
+
+@media (width <= 1000px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-item:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .stat-item:nth-child(n + 3) {
+    padding-top: var(--s4);
+    border-top: 1px solid var(--rule-soft);
+  }
+}
+
+@media (width <= 860px) {
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 640px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stat-item,
+  .stat-item:nth-child(3) {
+    padding: var(--s4) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .stat-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .card {
+    padding: var(--s4);
+  }
+
+  .activity-search,
+  .activity-select {
+    width: 100%;
   }
 }
 </style>

@@ -1,0 +1,41 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './FileUpload.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue FileUpload
+
+PrimeVue `FileUpload` in basic mode, styled with well surface, hairline borders and token spacing. Upload logic stays in the application.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import FileUpload from 'primevue/fileupload'
+</script>
+
+<template>
+  <FileUpload mode="basic" choose-label="Choose file" :auto="false" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Multiple} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property      | Type    | Description                                                    |
+| ------------- | ------- | -------------------------------------------------------------- |
+| `auto`        | boolean | Uploads immediately when true; keep false for custom handlers. |
+| `multiple`    | boolean | Allows multiple files.                                         |
+| `chooseLabel` | string  | Button label.                                                  |
+| `disabled`    | boolean | Disables interaction.                                          |
+
+## Accessibility and best practices
+
+- State accepted file types and size limits beside the control.
+- Announce upload progress and errors with the application status region.

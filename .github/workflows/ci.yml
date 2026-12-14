@@ -33,6 +33,8 @@ jobs:
       - run: npm run build
       - run: npm run smoke
       - run: npm run build-storybook
+      - name: Run end-to-end and accessibility tests
+        run: npm run test:e2e
       - name: Pack distributable tarball
         run: npm pack --pack-destination "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4

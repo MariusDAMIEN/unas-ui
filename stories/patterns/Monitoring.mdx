@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Monitoring.stories'
+
+<Meta of={Stories} />
+
+# Monitoring
+
+Supervision dashboard with simulated live metrics, service status, endpoint latency table and an operational event timeline.
+
+<Canvas of={Stories.Default} />
+
+## Composition notes
+
+- Metrics update every four seconds with simulated data; `aria-live="off"` prevents screen-reader spam.
+- Degraded status is shown with text and shape marks, not colour alone.
+- Tables scroll inside their container on mobile while stat cards reflow to a single column.
+
+## Design principles applied
+
+- Uses only Unas UI components, the UnasSoftGlass PrimeVue preset and design tokens.
+- Fictional data only; no routing, API calls or business logic lives in the library.
+- Optimised for light and dark themes, reduced motion, reduced transparency and compact density.

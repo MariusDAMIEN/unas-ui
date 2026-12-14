@@ -1,0 +1,44 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Tag.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Tag
+
+PrimeVue `Tag` using Soft Glass semantic tints (success, attention, danger, info) that meet AA text contrast in both themes.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Tag from 'primevue/tag'
+</script>
+
+<template>
+  <Tag value="Active" severity="success" rounded />
+  <Tag value="Needs review" severity="warn" rounded />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Warning} />
+<Canvas of={Stories.Danger} />
+<Canvas of={Stories.Info} />
+<Canvas of={Stories.Secondary} />
+<Controls of={Stories.Success} />
+
+## Key properties
+
+| Property   | Type      | Description |
+| ---------- | --------- | ----------- | --------- | ------ | ------ | -------- | ---------- | -------------- |
+| `value`    | string    | Tag text.   |
+| `severity` | 'primary' | 'secondary' | 'success' | 'info' | 'warn' | 'danger' | 'contrast' | Semantic tone. |
+| `rounded`  | boolean   | Pill shape. |
+
+## Accessibility and best practices
+
+- Tag text must describe the status; never use colour alone.
+- For provenance or interactive status use `SgMark` or `SgFact`.

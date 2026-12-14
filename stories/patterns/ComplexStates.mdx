@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './ComplexStates.stories'
+
+<Meta of={Stories} />
+
+# Complex States
+
+Loading, empty, error, permission-denied and confirmation states designed as one family with consistent spacing and recovery actions.
+
+<Canvas of={Stories.Default} />
+
+## Composition notes
+
+- Loading uses skeletons plus a status announcement; reduced motion disables shimmer animations.
+- Error and permission states always offer a next step (retry, request access, switch workspace).
+- Confirmation dialogs restate the consequence and keep the destructive action visually distinct.
+
+## Design principles applied
+
+- Uses only Unas UI components, the UnasSoftGlass PrimeVue preset and design tokens.
+- Fictional data only; no routing, API calls or business logic lives in the library.
+- Optimised for light and dark themes, reduced motion, reduced transparency and compact density.

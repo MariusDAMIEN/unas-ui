@@ -8,13 +8,18 @@ import * as Stories from './Elevation.stories'
 Depth comes from light rather than heavy drop shadows. Each level combines a fine inset rim, a
 soft near shadow and a wider ambient shadow.
 
-| Token               | Level         | Typical usage                                             |
-| ------------------- | ------------- | --------------------------------------------------------- |
-| `--sg-rim`          | Rim highlight | Inset light line included in glass and floating surfaces. |
-| `--sg-lift`         | Lifted        | Glass navigation, tiles and cards.                        |
-| `--sg-float`        | Floating      | Dialog, drawer, menu, popover, select list and toast.     |
-| `--sg-press`        | Pressed pill  | Active navigation pill and selected segments.             |
-| `--sg-solid-shadow` | Solid surface | Dense reading panels with a hairline outline.             |
+| Token                  | Level         | Typical usage                                             |
+| ---------------------- | ------------- | --------------------------------------------------------- |
+| `--sg-rim`             | Rim highlight | Inset light line included in glass and floating surfaces. |
+| `--sg-lift`            | Lifted        | Glass navigation, tiles and cards.                        |
+| `--sg-float`           | Floating      | Dialog, drawer, menu, popover, select list and toast.     |
+| `--sg-press`           | Pressed pill  | Active navigation pill and selected segments.             |
+| `--sg-solid-shadow`    | Solid surface | Dense reading panels with a hairline outline.             |
+| `--elevation-raised`   | Alias         | `--sg-rim, --sg-lift` used by `.sg-glass`.                |
+| `--elevation-floating` | Alias         | `--sg-rim, --sg-float` used by strong glass and overlays. |
+
+Use the semantic aliases `--elevation-raised` and `--elevation-floating` in new styles; they follow
+theme changes automatically.
 
 ## Live specimens
 

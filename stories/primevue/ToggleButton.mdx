@@ -1,0 +1,44 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './ToggleButton.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue ToggleButton
+
+PrimeVue `ToggleButton` (also used internally by SelectButton) with tokenized radii, density-aware sizing and a keyboard-operable pressed state.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import ToggleButton from 'primevue/togglebutton'
+
+const pinned = ref(false)
+</script>
+
+<template>
+  <ToggleButton v-model="pinned" on-label="Pinned" off-label="Pin" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Checked} />
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property             | Type    | Description            |
+| -------------------- | ------- | ---------------------- |
+| `modelValue`         | boolean | Pressed state.         |
+| `onLabel / offLabel` | string  | Labels for each state. |
+| `disabled`           | boolean | Disables interaction.  |
+
+## Accessibility and best practices
+
+- Use ToggleButton for independent on/off actions and SelectButton for choosing one option from a group.
+- The button exposes `aria-pressed`, so visible labels should describe the state clearly.

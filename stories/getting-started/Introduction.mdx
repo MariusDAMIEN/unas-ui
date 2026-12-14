@@ -8,40 +8,51 @@ import { Meta, Source } from '@storybook/addon-docs/blocks'
 
 Unas UI is a compact, durable design system for Vue 3 applications, built on PrimeVue 4.5.5 and
 TypeScript. It provides the **Soft Glass** visual language: warm ivory and stone surfaces,
-graphite ink, sage accents and sand attention marks, with translucent materials, restrained motion
-and careful accessibility defaults.
+graphite ink, sage accents and sand attention marks, with intentional translucency, restrained
+motion and accessible defaults.
 
 <Source language="ts" code={`import { UNAS_UI_VERSION } from '@unas-ui/core'
 
-console.log(UNAS_UI_VERSION) // '0.1.0'`} />
+console.log(UNAS_UI_VERSION) // '0.2.0'`} />
 
 ## What is included
 
-| Layer              | Description                                                                                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| Unas UI components | Eleven `Sg*` Vue components for application frames, navigation, fields, facts, status marks and surfaces.                    |
-| Host runtime       | `createSoftGlass()` installs PrimeVue, Toast and Tooltip, manages theme and accessibility preferences, and persists choices. |
-| Design tokens      | CSS custom properties for colors, materials, elevation, radii, typography, spacing and motion, with light and dark themes.   |
-| Self-hosted fonts  | Geist Variable, Geist Mono Variable and Instrument Serif bundled with the package. No external font service is contacted.    |
-| PrimeVue preset    | `UnasSoftGlass` dresses a documented catalog of PrimeVue controls with build-time generated CSS.                             |
-| Utilities          | WCAG contrast helpers, label overrides and the public component catalog.                                                     |
+| Layer              | Description                                                                                                                           |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Unas UI components | Eighteen `Sg*` Vue components for frames, navigation, page structure, feedback, metrics, fields, facts, status marks and surfaces.    |
+| Host runtime       | `createSoftGlass()` installs PrimeVue, Toast and Tooltip, manages theme, density and accessibility preferences, and persists choices. |
+| Design tokens      | Primitives, semantic roles and component tokens for colors, materials, elevation, radii, typography, spacing, density and motion.     |
+| Self-hosted fonts  | Geist Variable, Geist Mono Variable and Instrument Serif bundled with the package. No external font service is contacted.             |
+| PrimeVue preset    | `UnasSoftGlass` dresses a documented catalog of 37 PrimeVue controls with build-time generated CSS.                                   |
+| Utilities          | WCAG contrast helpers, label overrides, token palette module and the public component catalog.                                        |
+
+## Component map
+
+- **Layout & structure:** `SgAppFrame`, `SgPageHeader`, `SgSectionHeader`, `SgSurface`, `SgAmbientLight`
+- **Navigation & identity:** `SgNavRail`, `SgBrand`, `SgSpaceButton`
+- **Feedback & status:** `SgAlert`, `SgEmptyState`, `SgMark`, `SgFact`, `SgTimeline`
+- **Data display:** `SgStat`, `SgDescriptionList`, `SgKbd`, `SgIconChip`
+- **Forms:** `SgField` (wired to native or PrimeVue controls)
+
+Buttons, form controls, overlays, tables, tabs and navigation widgets come from the dressed
+PrimeVue catalog (see **PrimeVue** in the sidebar).
 
 ## Status
 
-Version **0.1.0** is an early public release. The API is usable and tested but may evolve before
-1.0.0; breaking changes in minor releases are documented in the changelog.
-
-The `@unas-ui/core` package is **not yet published to npm**. Until the npm publication becomes
-effective, install it from the GitHub release tarball or directly from the repository tag (see
-**Installation**).
+Version **0.2.0** is prepared on this branch. The API is usable and tested but may evolve before
+1.0.0; changes are documented in the [changelog](https://github.com/MariusDAMIEN/unas-ui/blob/main/CHANGELOG.md)
+and the in-app **Migration Guide**.
 
 ## Core principles
 
 - **Timeless over trendy** — calm surfaces, generous radii and restrained motion.
-- **Shape as well as colour** — statuses, facts and marks never rely on colour alone.
-- **Accessible defaults** — focus rings, keyboard patterns, reduced motion and reduced transparency.
-- **Vue 3 native** — no multi-framework abstraction; tokens, runtime and components are built for Vue.
-- **Presentation only** — components contain no routing, API calls, authentication or business rules.
+- **Shape as well as colour** — statuses, facts, alerts and marks never rely on colour alone.
+- **Soft Glass, mastered** — translucency is reserved for floating surfaces; reading surfaces are
+  near-opaque and blur is used sparingly.
+- **Accessible defaults** — verified contrast, visible focus rings, keyboard patterns, reduced
+  motion and reduced transparency.
+- **Token-driven** — components and the PrimeVue preset consume the same semantic tokens.
+- **Vue 3 native** — presentation only; no routing, API calls, authentication or business rules.
 
 ## Repository
 

@@ -23,13 +23,15 @@ A complete form composition using `SgField` with PrimeVue `InputText`, `Select`,
 ## Validation
 
 Validate on blur or submit. In the pattern, submitting an empty project name sets an error that is
-linked through `aria-describedby` and sets `aria-invalid` on the input. Errors never rely on colour
-alone because the message text is visible.
+linked through `aria-describedby` and sets `aria-invalid` on the input. Error text is rendered with
+`role="alert"` by `SgField` and never relies on colour alone. Field borders meet 3:1 contrast in
+both themes.
 
 ## Responsive behavior
 
-Fields flow in a responsive grid (`repeat(auto-fit, minmax(260px, 1fr))`) and actions wrap on
-narrow screens. Buttons maintain 44 px target height.
+Fields flow in a responsive grid (`repeat(auto-fit, minmax(min(260px, 100%), 1fr))`) and actions
+wrap on narrow screens without overflowing at 320 px. Standard controls are 40 px tall and
+buttons meet the 24 × 24 px WCAG 2.2 AA target size.
 
 ## Accessibility
 

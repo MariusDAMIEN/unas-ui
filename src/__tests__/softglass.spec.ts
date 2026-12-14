@@ -2,6 +2,7 @@ import { createApp, defineComponent, nextTick } from 'vue'
 import { afterEach, describe, expect, it } from 'vitest'
 import {
   createSoftGlass,
+  DENSITY_STORAGE_KEY,
   MOTION_STORAGE_KEY,
   THEME_STORAGE_KEY,
   TRANSPARENCY_STORAGE_KEY,
@@ -82,6 +83,35 @@ describe('Soft Glass runtime', () => {
     await nextTick()
     expect(storage.data.get(TRANSPARENCY_STORAGE_KEY)).toBe('reduce')
     expect(root.classList.contains('sg-reduce-transparency')).toBe(true)
+  })
+
+  it('applies and persists the density choice', async () => {
+    const storage = memoryStorage({ [DENSITY_STORAGE_KEY]: 'compact' })
+    const root = document.createElement('div')
+    current = createSoftGlass({ root, storage })
+    expect(current.choices.density).toBe('compact')
+    await nextTick()
+    expect(root.classList.contains('sg-density-compact')).toBe(true)
+    expect(root.classList.contains('sg-density-comfortable')).toBe(false)
+
+    current.choices.density = 'comfortable'
+    await nextTick()
+    expect(root.classList.contains('sg-density-compact')).toBe(false)
+    expect(root.classList.contains('sg-density-comfortable')).toBe(true)
+    expect(storage.data.get(DENSITY_STORAGE_KEY)).toBe('comfortable')
+
+    current.choices.density = 'standard'
+    await nextTick()
+    expect(root.classList.contains('sg-density-compact')).toBe(false)
+    expect(root.classList.contains('sg-density-comfortable')).toBe(false)
+  })
+
+  it('ignores an unknown stored density value and defaults to standard', () => {
+    current = createSoftGlass({
+      root: document.createElement('div'),
+      storage: memoryStorage({ [DENSITY_STORAGE_KEY]: 'huge' }),
+    })
+    expect(current.choices.density).toBe('standard')
   })
 
   it('refuses a second installation in the same application', () => {

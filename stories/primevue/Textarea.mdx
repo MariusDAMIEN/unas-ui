@@ -1,0 +1,48 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Textarea.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Textarea
+
+PrimeVue `Textarea` is dressed by `UnasSoftGlass` with the shared field surface, a 3:1 border, control radius and density-aware padding. Pair it with `SgField` to wire labels, hints and errors.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Textarea from 'primevue/textarea'
+import { SgField } from '@unas-ui/core'
+
+const description = ref('')
+</script>
+
+<template>
+  <SgField v-slot="{ id, describedby }" label="Description" hint="Visible to the team.">
+    <Textarea :id="id" v-model="description" :aria-describedby="describedby" :rows="4" fluid />
+  </SgField>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Invalid} />
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property     | Type    | Description                  |
+| ------------ | ------- | ---------------------------- |
+| `rows`       | number  | Visible text rows.           |
+| `autoResize` | boolean | Grows with content.          |
+| `invalid`    | boolean | Applies error border colour. |
+| `disabled`   | boolean | Disables interaction.        |
+
+## Accessibility and best practices
+
+- Link the label and hint with `SgField`; never rely on the placeholder as a label.
+- Reserve the `invalid` state for validation errors and pair it with a message.

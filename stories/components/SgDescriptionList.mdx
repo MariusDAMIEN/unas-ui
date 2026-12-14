@@ -1,0 +1,50 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgDescriptionList.stories'
+
+<Meta of={Stories} />
+
+# SgDescriptionList
+
+`SgDescriptionList` renders semantic `<dl>` term/value pairs for detail panels, settings summaries and key-value views.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgDescriptionList } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgDescriptionList
+    :columns="2"
+    :items="[
+      { term: 'Environment', description: 'Production' },
+      { term: 'Release', description: '2.4.1', mono: true },
+    ]"
+  />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.TwoColumns} />
+<Canvas of={Stories.OneColumn} />
+<Canvas of={Stories.ThreeColumns} />
+<Controls of={Stories.TwoColumns} />
+
+## Properties
+
+| Property  | Type                | Default | Description              |
+| --------- | ------------------- | ------- | ------------------------ |
+| `items`   | `DescriptionItem[]` | —       | Term/value pairs.        |
+| `columns` | `1 \| 2 \| 3`       | `1`     | Responsive column count. |
+
+## Slots
+
+- `value` (scoped) — receives `{ item }`, replaces the default value text with custom content.
+
+## Accessibility and best practices
+
+- Use `mono: true` for identifiers, versions and numeric codes to improve scannability.
+- Values wrap anywhere so long paths and URLs do not overflow narrow screens.
+- Keep terms short and noun-based.

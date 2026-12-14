@@ -1,34 +1,66 @@
-import type { Preview } from '@storybook/vue3-vite'
-import { withThemeByDataAttribute } from '@storybook/addon-themes'
+import type { Decorator, Preview } from '@storybook/vue3-vite'
 import { setup } from '@storybook/vue3-vite'
-import { createSoftGlass } from '@unas-ui/core/host'
+import { createSoftGlass, type SoftGlass } from '@unas-ui/core/host'
 import '@unas-ui/core/style.css'
 import './preview.css'
 
+let runtime: SoftGlass | undefined
+
 // One host runtime per story application, using the real Unas UI runtime.
 setup((app) => {
-  app.use(
-    createSoftGlass({
-      storagePrefix: 'unas-storybook',
-      storage: null,
-      initial: { theme: 'system', motion: 'system', transparency: 'system' },
-    }),
-  )
+  runtime = createSoftGlass({
+    storagePrefix: 'unas-storybook',
+    storage: null,
+    initial: { theme: 'system', motion: 'system', transparency: 'system', density: 'standard' },
+  })
+  app.use(runtime)
 })
 
+// Deterministic theme + density decorator: applies attributes synchronously before the story mounts, so
+// previews no longer depend on the OS colour scheme or on hook timing in the preview iframe.
+const withUnasPreferences: Decorator = (storyFn, context) => {
+  const theme = String(context.globals.theme || 'light')
+  const density = String(context.globals.density || 'standard')
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', theme)
+  }
+  if (runtime && (density === 'compact' || density === 'standard' || density === 'comfortable')) {
+    runtime.choices.density = density
+  }
+  return storyFn()
+}
+
 const preview: Preview = {
-  decorators: [
-    withThemeByDataAttribute({
-      themes: {
-        Light: 'light',
-        Dark: 'dark',
-        System: 'system',
+  globalTypes: {
+    theme: {
+      description: 'Color theme (light, dark or system)',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+          { value: 'system', title: 'System' },
+        ],
+        dynamicTitle: true,
       },
-      defaultTheme: 'Light',
-      parentSelector: 'html',
-      attributeName: 'data-theme',
-    }),
-  ],
+    },
+    density: {
+      description: 'Control density',
+      toolbar: {
+        title: 'Density',
+        icon: 'grow',
+        items: [
+          { value: 'compact', title: 'Compact' },
+          { value: 'standard', title: 'Standard' },
+          { value: 'comfortable', title: 'Comfortable' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: 'light', density: 'standard' },
+  decorators: [withUnasPreferences],
   parameters: {
     layout: 'padded',
     controls: {

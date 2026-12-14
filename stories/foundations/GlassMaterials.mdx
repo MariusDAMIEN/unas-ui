@@ -12,34 +12,42 @@ saturation and shadow, so reduced transparency and theme changes propagate autom
 | ------------ | --------------------------------------------- | --------------------------------------------------------------------- | ------------------------------ |
 | Glass        | `sg-glass` / `material="glass"`               | Translucent ivory with 30 px blur and 175% saturation; lifted shadow. | Navigation, tiles, queues.     |
 | Strong glass | `sg-glass-strong` / `material="glass-strong"` | Denser translucent surface with floating shadow.                      | Menus and mobile drawer.       |
-| Solid        | `sg-solid` / `material="solid"`               | Mostly opaque reading surface with soft blur and hairline shadow.     | Dense content, tables, forms.  |
-| Well         | `sg-well` / `material="well"`                 | Recessed graphite wash without blur.                                  | Inputs, chips, compact blocks. |
+| Solid        | `sg-solid` / `material="solid"`               | Near-opaque reading surface (no backdrop blur); hairline shadow.      | Dense content, tables, forms.  |
+| Well         | `sg-well` / `material="well"`                 | Recessed ink wash without blur.                                       | Inputs, chips, compact blocks. |
 
 ## Key material tokens
 
-| Token               | Light       | Dark        |
-| ------------------- | ----------- | ----------- |
-| `--sg-glass`        | `#f8f7f38f` | `#22282585` |
-| `--sg-glass-strong` | `#f8f7f3bd` | `#1e2421bd` |
-| `--sg-solid`        | `#fcfbf8db` | `#1c221fd6` |
-| `--sg-well`         | `#29342e0e` | `#ffffff0f` |
-| `--sg-active`       | `#fffffff0` | `#ffffff26` |
-| `--sg-blur`         | `30px`      | `30px`      |
-| `--sg-saturate`     | `175%`      | `175%`      |
+| Token               | Light                    | Dark                     |
+| ------------------- | ------------------------ | ------------------------ |
+| `--sg-glass`        | `#f8f7f38f`              | `#22282585`              |
+| `--sg-glass-strong` | `#f8f7f3bd`              | `#1e2421bd`              |
+| `--sg-solid`        | `#fcfbf8f5`              | `#1c221ff2`              |
+| `--sg-well`         | `#29342e0e`              | `#ffffff0f`              |
+| `--sg-active`       | `#fffffff0`              | `#ffffff26`              |
+| `--sg-blur`         | `30px`                   | `30px`                   |
+| `--sg-saturate`     | `175%`                   | `175%`                   |
+| `--sg-solid-blur`   | `0px`                    | `0px`                    |
+| `--sg-field`        | `rgba(255,255,255,0.66)` | `rgba(255,255,255,0.07)` |
 
 ## Live materials
 
 <Canvas of={Stories.Live} />
 
+## Performance note: why solid has no blur
+
+`.sg-solid` is used for large reading panels, tables and forms. Backdrop blur on large, nearly
+opaque areas is expensive on mobile GPUs and barely visible. Solid surfaces are therefore
+near-opaque without `backdrop-filter`; glass retains blur because it floats over ambient light.
+
 ## Reduced transparency
 
-When the runtime resolves `reduceTransparency` to true, the `sg-reduce-transparency` class on
-`<html>` makes every surface, overlay, control and tooltip opaque and removes backdrop filters.
-The same preference applies to PrimeVue overlays.
+When the runtime resolves `reduceTransparency` to true, `sg-reduce-transparency` on `<html>` makes
+every surface, overlay, field and tooltip opaque and removes backdrop filters. The same preference
+applies to PrimeVue overlays.
 
 ## Best practices
 
 - Use glass for floating or navigational surfaces over ambient light; use solid for reading.
 - Do not place body text directly on busy backgrounds; place it on a solid surface or well.
-- Animations and overlays should use the shared `sg-fade` and `sg-rise` motion tokens.
-- Always test both transparency modes when introducing custom surfaces.
+- Avoid nesting glass surfaces; choose the lowest material that satisfies the hierarchy.
+- Test both light/dark themes and reduced transparency when introducing custom surfaces.

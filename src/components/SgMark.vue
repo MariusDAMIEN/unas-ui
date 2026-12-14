@@ -13,17 +13,18 @@ withDefaults(defineProps<{ kind?: MarkKind }>(), { kind: 'done' })
 .sg-mark {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sg-mark-gap, 6px);
   color: var(--ink-2);
   font-size: var(--t-s);
+  line-height: var(--lh-ui);
   white-space: nowrap;
 }
 
 .sg-mark::before {
   content: '';
   flex: none;
-  width: 8px;
-  height: 8px;
+  width: var(--sg-mark-size, 8px);
+  height: var(--sg-mark-size, 8px);
   border: 1.5px solid;
   border-radius: 50%;
 }
@@ -34,7 +35,7 @@ withDefaults(defineProps<{ kind?: MarkKind }>(), { kind: 'done' })
 
 .sg-mark--attn {
   color: var(--attn);
-  font-weight: 550;
+  font-weight: var(--w-label);
 }
 
 .sg-mark--attn::before {
@@ -52,7 +53,7 @@ withDefaults(defineProps<{ kind?: MarkKind }>(), { kind: 'done' })
 
 .sg-mark--fault {
   color: var(--fault);
-  font-weight: 550;
+  font-weight: var(--w-label);
 }
 
 .sg-mark--fault::before {

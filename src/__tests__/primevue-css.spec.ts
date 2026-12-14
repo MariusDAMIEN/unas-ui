@@ -67,6 +67,28 @@ describe('build-time generated PrimeVue stylesheet', () => {
     const specs = primeVueStyleSpecifiers()
     for (const name of PRIMEVUE_COMPONENTS) expect(specs).toContain(`primevue/${name}`)
     expect(specs).toEqual(expect.arrayContaining(['primevue/togglebutton', 'primevue/badge']))
+    for (const name of [
+      'accordion',
+      'autocomplete',
+      'datatable',
+      'datepicker',
+      'inputnumber',
+      'inputotp',
+      'message',
+      'multiselect',
+      'paginator',
+      'password',
+      'progressbar',
+      'radiobutton',
+      'skeleton',
+      'slider',
+      'tabs',
+      'tag',
+      'textarea',
+      'timeline',
+    ]) {
+      expect(specs).toContain(`primevue/${name}`)
+    }
   })
 
   afterEach(() => vi.unstubAllGlobals())

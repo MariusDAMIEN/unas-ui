@@ -19,6 +19,7 @@ export interface UnasLabels {
   restrictedAccess: string
   pendingSuffix: string
   required: string
+  dismiss: string
   commandKey: string
   controlKey: string
   factVerified: string
@@ -39,6 +40,7 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   restrictedAccess: '(restricted access)',
   pendingSuffix: ' pending',
   required: '(required)',
+  dismiss: 'Dismiss',
   commandKey: 'Command',
   controlKey: 'Control',
   factVerified: 'Verified',

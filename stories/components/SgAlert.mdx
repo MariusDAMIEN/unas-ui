@@ -1,0 +1,60 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgAlert.stories'
+
+<Meta of={Stories} />
+
+# SgAlert
+
+`SgAlert` presents inline feedback with a semantic tone. Use it for page-level notices, form summaries and result messages that belong to the content flow.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgAlert } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgAlert tone="warning" title="Unsaved changes">
+    Leaving this page will discard your edits.
+  </SgAlert>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Info} />
+
+### Tones
+
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Warning} />
+<Canvas of={Stories.Danger} />
+
+### Dismissible and title-less
+
+<Canvas of={Stories.Dismissible} />
+<Canvas of={Stories.NoTitle} />
+<Controls of={Stories.Info} />
+
+## Properties
+
+| Property      | Type                                           | Default  | Description                                       |
+| ------------- | ---------------------------------------------- | -------- | ------------------------------------------------- |
+| `tone`        | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic tone.                                    |
+| `title`       | `string`                                       | —        | Optional heading.                                 |
+| `dismissible` | `boolean`                                      | `false`  | Shows the close button.                           |
+| `live`        | `boolean`                                      | `false`  | Use `alert`/`status` roles for inserted messages. |
+
+## Events and slots
+
+- `@dismiss` — emitted when the dismiss button is activated.
+- Default slot — alert body.
+- `actions` slot — inline actions such as **Retry**.
+- `icon` slot — replaces the default tone icon (decorative, `aria-hidden`).
+
+## Accessibility and best practices
+
+- Use `live` only for alerts inserted after a user action or async result; static alerts use `role="note"` and stay in reading order.
+- Keep the title short and describe the next step in the body. Do not rely on colour: every tone also ships an icon.
+- Use `SgAlert` inside the page flow. For transient notifications, prefer PrimeVue Toast.

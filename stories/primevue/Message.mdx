@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Message.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Message
+
+PrimeVue `Message` with Soft Glass tone tokens. Colours are shared with `SgAlert` and the semantic status tokens.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Message from 'primevue/message'
+</script>
+
+<template>
+  <Message severity="success" :closable="true">Changes saved.</Message>
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Info} />
+<Canvas of={Stories.Info} />
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Warn} />
+<Canvas of={Stories.Error} />
+<Canvas of={Stories.Closable} />
+<Controls of={Stories.Info} />
+
+## Key properties
+
+| Property   | Type        | Description           |
+| ---------- | ----------- | --------------------- | ------------------ | ------ | ------- | ---------- | -------------- |
+| `severity` | 'secondary' | 'info'                | 'success'          | 'warn' | 'error' | 'contrast' | Semantic tone. |
+| `variant`  | 'outlined'  | 'simple'              | Surface treatment. |
+| `closable` | boolean     | Shows a close button. |
+
+## Accessibility and best practices
+
+- Use `severity="error"` with clear recovery text, not colour alone.
+- For inline Unas UI alerts with icons and actions, prefer `SgAlert`.

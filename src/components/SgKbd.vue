@@ -35,12 +35,14 @@ const parts = computed(() => {
 
 <style scoped>
 .sg-kbd {
-  padding: 3px 6px;
-  border-radius: 6px;
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
   background: var(--sg-well);
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-family: var(--f-mono);
-  font-size: 11px;
-  line-height: 1;
+  font-size: var(--t-xs);
+  line-height: 1.2;
+  box-shadow: inset 0 -1px 0 var(--rule-soft);
 }
 </style>

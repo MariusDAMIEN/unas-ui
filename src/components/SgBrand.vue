@@ -11,11 +11,11 @@ withDefaults(defineProps<{ label?: string }>(), { label: 'UNAS' })
 .sg-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--s2);
   color: var(--ink-2);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.18em;
+  font-size: var(--t-xs);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--tracking-wide);
 }
 
 .sg-brand-mark {

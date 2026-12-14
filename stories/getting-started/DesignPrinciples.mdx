@@ -1,0 +1,65 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Design Principles" />
+
+# Design Principles
+
+Unas UI is a **quiet, precise, Soft Glass** design system for professional applications. Every
+visual decision should serve legibility, orientation and calm.
+
+## 1. Calm surfaces, clear hierarchy
+
+| Do                                                     | Don't                                                        |
+| ------------------------------------------------------ | ------------------------------------------------------------ |
+| Use glass for floating or navigational surfaces.       | Stack translucent cards inside translucent cards.            |
+| Use solid surfaces for reading, forms and data tables. | Put body copy directly on busy ambient backgrounds.          |
+| Use one well/tinted block for recessed content.        | Add decorative borders, gradients and shadows to every card. |
+| Let typography and spacing carry hierarchy.            | Encode hierarchy through colour alone.                       |
+
+## 2. Soft Glass is intentional
+
+- Glass (`--sg-glass`) uses blur because it floats over ambient light.
+- Solid (`--sg-solid`) is near-opaque and **has no backdrop filter**; reading panels stay cheap to
+  render and high contrast.
+- Reduced transparency turns every material opaque and removes blur — layouts must remain
+  identical in structure.
+- Never use blur to compensate for low contrast. Text contrast is validated against the
+  composited surface.
+
+## 3. Shape, text and colour together
+
+Statuses use `SgMark` (dot shape), `SgFact` (roman/underline/italic), `SgAlert` (icon + text) and
+`SgTimeline` (status text). Colour is reinforcement, never the only signal.
+
+| Do                                                              | Don't                                               |
+| --------------------------------------------------------------- | --------------------------------------------------- |
+| Pair a status dot with a word ("Needs review").                 | Show a lone red dot with no label.                  |
+| Pair a delta with a ▲/▼ glyph and a comparison label.           | Use red/green numbers without direction or context. |
+| Use `--now` (sage) for presence/focus and `--fault` for errors. | Reuse the error colour for attention or decoration. |
+
+## 4. Typography is editorial and functional
+
+- **Instrument Serif** is reserved for display and page titles.
+- **Geist Variable** handles interface text, labels and body copy.
+- **Geist Mono Variable** handles code, shortcuts, identifiers and tabular data.
+- Use `.sg-numeric` for figures that align in columns; avoid forcing tabular figures on prose
+  where not needed.
+
+## 5. Motion is useful and optional
+
+Durations stay below 320 ms for UI transitions (700 ms only for the ambient light cross-fade).
+Every animation respects reduced motion through tokens and the runtime class. Never animate
+content that is required to understand an action, and never delay focus with motion.
+
+## 6. Density without changing identity
+
+Compact, Standard and Comfortable modes scale control padding, navigation rows and table rows —
+not font sizes or colour. Choose density per application or per workspace, not per component.
+
+## 7. Accessible by construction
+
+- Body text targets WCAG 2.2 AA 4.5:1; graphical elements and control borders target 3:1.
+- Focus rings use `--focus-ring` (defaults to `--now`) with a 2 px outline and 2 px offset,
+  following the element's own shape.
+- Interactive targets stay at least 24 × 24 px (WCAG 2.2 AA) and 40 px for standard controls.
+- Prefer native semantics and PrimeVue primitives over custom reimplementations.

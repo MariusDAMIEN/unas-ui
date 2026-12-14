@@ -8,16 +8,17 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 The host installs exactly one runtime instance with `createSoftGlass(options)` from
 `@unas-ui/core/host`. It applies classes on `<html>` (`unas-dark`, `sg-reduce-transparency`,
-`sg-reduce-motion`), installs PrimeVue with `theme: 'none'`, registers Toast and Tooltip, and
-disposes itself when the Vue application unmounts.
+`sg-reduce-motion`, and optionally `sg-density-compact` or `sg-density-comfortable`), installs
+PrimeVue with `theme: 'none'`, registers Toast and Tooltip, and disposes itself when the Vue
+application unmounts.
 
 ```ts
 import { createSoftGlass } from '@unas-ui/core/host'
 
 app.use(
   createSoftGlass({
-    storagePrefix: 'my-app', // default: 'unas' → my-app.theme, my-app.motion, my-app.transparency
-    initial: { theme: 'system' },
+    storagePrefix: 'my-app', // default: 'unas' → my-app.theme, .motion, .transparency, .density
+    initial: { theme: 'system', density: 'standard' },
     labels: { skipToContent: 'Aller au contenu' },
   }),
 )
@@ -25,13 +26,13 @@ app.use(
 
 ### Options
 
-| Option          | Type                                            | Default                     | Description                                                                    |
-| --------------- | ----------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
-| `root`          | `HTMLElement`                                   | `document.documentElement`  | Element that receives theme and preference classes.                            |
-| `storage`       | `Pick<Storage, 'getItem' \| 'setItem'> \| null` | `localStorage`              | Storage used to persist choices. Pass `null` to disable persistence.           |
-| `storagePrefix` | `string`                                        | `'unas'`                    | Prefix of the storage keys (`unas.theme`, `unas.motion`, `unas.transparency`). |
-| `labels`        | `UnasLabelOverrides`                            | English defaults            | Partial overrides of component labels, including PrimeVue strings.             |
-| `initial`       | `Partial<SoftGlassChoices>`                     | stored values or `'system'` | Initial theme, motion and transparency choices.                                |
+| Option          | Type                                            | Default                    | Description                                                            |
+| --------------- | ----------------------------------------------- | -------------------------- | ---------------------------------------------------------------------- |
+| `root`          | `HTMLElement`                                   | `document.documentElement` | Element that receives theme and preference classes.                    |
+| `storage`       | `Pick<Storage, 'getItem' \| 'setItem'> \| null` | `localStorage`             | Storage used to persist choices. Pass `null` to disable persistence.   |
+| `storagePrefix` | `string`                                        | `'unas'`                   | Prefix of storage keys (`theme`, `motion`, `transparency`, `density`). |
+| `labels`        | `UnasLabelOverrides`                            | English defaults           | Partial overrides of component labels, including PrimeVue strings.     |
+| `initial`       | `Partial<SoftGlassChoices>`                     | stored values or defaults  | Initial theme, motion, transparency and density choices.               |
 
 ## Using the runtime in components
 
@@ -45,10 +46,12 @@ const { choices, dark, reduceMotion, reduceTransparency, labels } = useSoftGlass
 choices.theme = 'dark' // 'light' | 'dark' | 'system'
 choices.motion = 'reduce' // 'system' | 'reduce' | 'full'
 choices.transparency = 'full' // 'system' | 'reduce' | 'full'
+choices.density = 'compact' // 'compact' | 'standard' | 'comfortable'
 ```
 
 - `choices` is mutable and applies to the whole application.
 - `dark`, `reduceMotion` and `reduceTransparency` are resolved read-only states.
+- `choices.density` defaults to `'standard'`; compact/comfortable scale controls, rows and nav items.
 - `labels` exposes the merged labels currently in use.
 
 ## Labels
@@ -68,6 +71,7 @@ app.use(
       restrictedAccess: '(restricted access)',
       pendingSuffix: ' pending',
       required: '(required)',
+      dismiss: 'Dismiss',
       commandKey: 'Command',
       controlKey: 'Control',
       factVerified: 'Verified',
@@ -97,8 +101,11 @@ Consequences for consumers:
 - Import `@unas-ui/core/style.css` once and do not configure PrimeVue with another theme preset.
 - Do not pass PrimeVue's `dt` or `breakpoints` props (they inject runtime `<style>` tags).
 - Import only the controls in the public catalog from `primevue/<name>`:
-  `button`, `checkbox`, `dialog`, `drawer`, `iconfield`, `inputicon`, `inputtext`, `menu`,
-  `popover`, `select`, `selectbutton`, `toast`, `toggleswitch`.
+  `accordion`, `autocomplete`, `avatar`, `breadcrumb`, `button`, `buttongroup`, `checkbox`,
+  `datatable`, `datepicker`, `dialog`, `drawer`, `fileupload`, `iconfield`, `inputicon`,
+  `inputnumber`, `inputotp`, `inputtext`, `menu`, `message`, `multiselect`, `paginator`, `password`,
+  `popover`, `progressbar`, `radiobutton`, `select`, `selectbutton`, `skeleton`, `slider`,
+  `splitbutton`, `tabs`, `tag`, `textarea`, `timeline`, `toast`, `togglebutton`, `toggleswitch`.
 - `v-tooltip` is registered globally by the runtime; never import the directive yourself.
 - The `toast` service is installed by the runtime. Prefer wrapping notifications in an
   application-level service so actions stay bound to their origin context.

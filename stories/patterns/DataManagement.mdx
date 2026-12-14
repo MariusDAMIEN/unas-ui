@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './DataManagement.stories'
+
+<Meta of={Stories} />
+
+# Data Management
+
+Project management screen with search, filters, multi-selection, bulk actions, a contextual detail dialog and an explicit empty state. All data is fictional and lives inside the story.
+
+<Canvas of={Stories.Default} />
+
+## Composition notes
+
+- Search and filters update the table immediately; pagination keeps the selection while filtering.
+- On narrow screens the table scrolls inside its own container instead of overflowing the page.
+- Bulk actions appear only when at least one row is selected and are announced as a region.
+
+## Design principles applied
+
+- Uses only Unas UI components, the UnasSoftGlass PrimeVue preset and design tokens.
+- Fictional data only; no routing, API calls or business logic lives in the library.
+- Optimised for light and dark themes, reduced motion, reduced transparency and compact density.

@@ -119,7 +119,7 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
   width: var(--plan-w);
   height: calc(100vh - 24px);
   margin: 12px 0 12px 12px;
-  padding: 14px 12px;
+  padding: var(--s3);
   border-radius: var(--r-xl);
   overflow: hidden auto;
 }
@@ -128,17 +128,17 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 32px;
-  margin-bottom: 12px;
-  padding: 0 8px;
+  height: var(--control-h-sm);
+  margin-bottom: var(--s3);
+  padding: 0 var(--s2);
 }
 
 .rail-close {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
   border: 0;
   border-radius: 50%;
   background: var(--sg-well);
@@ -166,7 +166,7 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
   top: 0;
   left: 0;
   right: 0;
-  border-radius: 12px;
+  border-radius: var(--r-control);
   background: var(--sg-active);
   box-shadow: var(--sg-press);
   opacity: 0;
@@ -182,10 +182,11 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
 }
 
 .grp {
-  padding: 16px 12px 6px;
+  padding: var(--s4) var(--s3) 6px;
   color: var(--ink-3);
-  font-size: 12px;
-  font-weight: 550;
+  font-size: var(--t-xs);
+  font-weight: var(--w-label);
+  line-height: var(--lh-ui);
 }
 
 .it {
@@ -193,12 +194,12 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: var(--s3);
   width: 100%;
-  min-height: 40px;
-  padding: 0 12px;
+  min-height: var(--sg-nav-item-h, 40px);
+  padding: 0 var(--s3);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--r-control);
   background: none;
   color: var(--ink-2);
   font-size: var(--t-m);
@@ -216,16 +217,16 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
 
 .it[data-active='true'] {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--w-semibold);
 }
 
 .it-ic {
   display: grid;
   flex: none;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 9px;
+  width: var(--sg-chip-size, 28px);
+  height: var(--sg-chip-size, 28px);
+  border-radius: calc(var(--sg-chip-size, 28px) * 0.32);
   background: var(--chip);
   color: var(--ink-2);
   transition:
@@ -252,32 +253,32 @@ watch([active, () => props.groups], () => nextTick(measure), { deep: true })
   min-width: 22px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--attn-wash);
   color: var(--attn);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--t-xs);
+  font-weight: var(--w-semibold);
 }
 
 .it-total,
 .it-lock {
   display: inline-flex;
   color: var(--ink-3);
-  font-size: 12px;
+  font-size: var(--t-xs);
 }
 
 .it-sm {
-  min-height: 34px;
-  padding-left: 14px;
+  min-height: var(--sg-nav-item-h-sm, 34px);
+  padding-left: var(--s4);
   font-size: var(--t-s);
 }
 
 .foot {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--s3);
   margin-top: auto;
-  padding: 16px 4px 0;
+  padding: var(--s4) var(--s1) 0;
 }
 
 @media (width <= 1000px) {
