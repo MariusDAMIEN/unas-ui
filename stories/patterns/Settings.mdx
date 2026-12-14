@@ -1,0 +1,22 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Settings.stories'
+
+<Meta of={Stories} />
+
+# Settings
+
+Complete settings page with workspace profile fields, live appearance and accessibility preferences powered by the Unas UI runtime, notification toggles, a danger zone and a confirmation dialog.
+
+<Canvas of={Stories.Default} />
+
+## Composition notes
+
+- Appearance controls mutate the real runtime (`useSoftGlass().choices`), so theme, transparency, motion and density change the whole preview immediately.
+- The sidebar summary collapses above the main column on screens narrower than 900 px.
+- Destructive actions are confirmed in a modal dialog that restates the object and consequence.
+
+## Design principles applied
+
+- Uses only Unas UI components, the UnasSoftGlass PrimeVue preset and design tokens.
+- Fictional data only; no routing, API calls or business logic lives in the library.
+- Optimised for light and dark themes, reduced motion, reduced transparency and compact density.

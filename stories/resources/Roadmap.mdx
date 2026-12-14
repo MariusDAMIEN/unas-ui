@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Resources/Roadmap" />
+
+# Roadmap and known limits
+
+## Next steps (post-0.2.0)
+
+- **Additional components:** command palette, stepper, context menu primitives, split view /
+  resizable panels, toolbar, navigation rail icon mode. Evaluate PrimeVue wrappers before writing
+  new primitives.
+- **PrimeVue catalog:** tree, tree table, confirm dialog/confirmation service, data view, toolbar,
+  overlay badge and input group after visual validation in Storybook.
+- **Token export:** generate a design-tool friendly token export (JSON) from `tokens.css` without
+  introducing a runtime dependency.
+- **Visual regression:** store and compare Playwright screenshots in CI (Linux reference images)
+  in addition to the current semantic and accessibility tests.
+- **SSR validation:** verify Vue SSR output and hydration for the runtime and components.
+- **RTL:** audit logical properties and add RTL examples.
+
+## Deliberately not implemented
+
+- A grid/table framework or chart library — keep Unas UI focused on design system primitives and
+  use application libraries such as ECharts or native SVG for charts.
+- Application architecture (routing, state management, data fetching, form validation).
+- A replacement for PrimeVue primitives that already work correctly; Unas UI themes and composes
+  them.
+- Multi-framework wrappers — Unas UI is Vue 3 native by design.
+
+## Known constraints
+
+- PrimeVue is pinned to `4.5.5` because CSS is generated at build time from its internals.
+- CSS generated for the full catalog grows the bundled stylesheet; measure consumer payload when
+  upgrading. Tree shaking removes unused JavaScript, but the theme stylesheet contains catalog
+  styles.
+- `SgFact` and other tooltip-like surfaces position themselves within the viewport but do not use
+  the browser top layer; inside `overflow: hidden` containers verify clipping in the application.

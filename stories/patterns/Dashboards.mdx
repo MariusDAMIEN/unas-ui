@@ -5,43 +5,46 @@ import * as Stories from './Dashboards.stories'
 
 # Dashboards
 
-A calm overview composition: key figures with provenance, shape-coded status marks, a compact
-task queue and quiet controls. It is a generic composition of the Unas UI components with fictional
-content.
+A calm operations dashboard: key figures, a consumption chart with accessible text summary,
+provenance-aware facts, status marks, notifications and a filterable activity table. All content
+is fictional.
 
 <Canvas of={Stories.Default} />
 
 ## Composition
 
-| Block       | Components                                            | Purpose                                            |
-| ----------- | ----------------------------------------------------- | -------------------------------------------------- |
-| Header      | `sg-title`, `sg-lead`, `SelectButton`, `SgKbd`        | Orientation and time range.                        |
-| Key figures | `SgSurface` solid, `SgFact`                           | Values with visible status and inspectable source. |
-| Health      | `SgSurface` solid, `SgMark`                           | Aggregate operational states with text labels.     |
-| To do       | `SgSurface` solid, `Checkbox`, `SgIconChip`, `Button` | Actionable queue with icons and status.            |
+| Block               | Components                                              | Purpose                                                    |
+| ------------------- | ------------------------------------------------------- | ---------------------------------------------------------- |
+| Header              | `SgPageHeader`, `SelectButton`, `Button`, `Popover`     | Orientation, time range, notifications and primary action. |
+| Key figures         | `SgSurface` solid, `SgStat`, `SgIconChip`               | Scan-friendly metrics with deltas and comparison context.  |
+| Consumption         | `SgSurface` solid, `SgSectionHeader`, SVG-free CSS bars | Trend with labelled values and an `aria-label` summary.    |
+| Health & provenance | `SgSurface` solid, `SgMark`, `SgFact`                   | Operational states and values with inspectable sources.    |
+| Recent activity     | `SgSurface` solid, `InputText`, `Select`, `DataTable`   | Searchable, filterable activity with an empty fallback.    |
 
 ## Content guidelines
 
-- Every number that has a source or an estimate uses `SgFact` with honest `status` and `source`.
-- Never display "verified" without a source; Unas UI renders it as "to verify" automatically.
+- Every value with a source or estimate uses `SgFact` with honest `status` and `source`. Unas UI
+  never displays "verified" without a source.
+- Deltas include a glyph and a spoken comparison label; colour is never the only signal.
 - Status marks carry words ("Needs review", "Failed") so colour is never the only signal.
-- Keep the dashboard scannable: one primary metric group, one status group, one action group.
+- Notifications use a popover triggered by a labelled button (`aria-expanded` reflects state).
 
 ## Responsive behavior
 
-The grid uses `repeat(auto-fit, minmax(280px, 1fr))`; the task card spans two columns on wide
-screens and returns to a single column below 760 px. Task rows remain comfortable touch targets.
+- The stat strip moves from four columns to two below 1000 px and one below 640 px.
+- The chart and provenance cards stack below 860 px.
+- The activity table scrolls inside its own container rather than overflowing the page.
+- Search and domain filters take the full width on small screens.
 
 ## Accessibility
 
-- Use heading levels to structure the dashboard (`h1` page title, `h2` card titles).
-- Fact tooltips are keyboard accessible and dismissible with Escape.
-- Checkboxes have associated labels covering the whole row title.
-- Avoid auto-refreshing content that moves focus or interrupts screen readers; if live updates
-  are needed, announce changed summaries politely.
+- Headings are ordered: `h1` page title, `h2` section headings.
+- The chart exposes a text summary to assistive technologies and labels every bar value visibly.
+- `SgFact` tooltips are keyboard accessible and dismissible with Escape.
+- Notifications button has an accessible name including the unread count.
 
 ## Best practices
 
-- Prefer fewer, better-chosen metrics over dense charts.
-- Keep interactive controls at the top of each block where users expect them.
-- Use glass surfaces sparingly in dashboards; solid surfaces support reading better.
+- Prefer fewer, well-chosen metrics over dense charts.
+- Keep filters close to the data they filter.
+- Use solid surfaces for dashboards; reserve glass for navigation and floating panels.

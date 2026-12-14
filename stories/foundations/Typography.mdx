@@ -5,42 +5,57 @@ import * as Stories from './Typography.stories'
 
 # Typography
 
-Unas UI bundles three self-hosted font families with the package; no external font service is
-contacted at runtime.
+Unas UI bundles three self-hosted font families; no external font service is contacted.
 
 | Family              | Token       | Usage                                             |
 | ------------------- | ----------- | ------------------------------------------------- |
 | Geist Variable      | `--f-text`  | Interface text, labels, inputs and body copy.     |
 | Geist Mono Variable | `--f-mono`  | Code, shortcuts, identifiers and tabular figures. |
-| Instrument Serif    | `--f-serif` | Display and title headings.                       |
+| Instrument Serif    | `--f-serif` | Display and page titles.                          |
 
 ## Type scale
 
-| Token     | Size  | Suggested use                            |
-| --------- | ----- | ---------------------------------------- |
-| `--t-xs`  | 12 px | Metadata, counters and captions.         |
-| `--t-s`   | 13 px | Labels, hints, chips and dense controls. |
-| `--t-m`   | 15 px | Body text and control labels.            |
-| `--t-l`   | 17 px | Headings and lead paragraphs.            |
-| `--t-xl`  | 22 px | Large values and section headings.       |
-| `--t-2xl` | 32 px | Large figures.                           |
-| `--t-3xl` | 56 px | Display headings.                        |
+| Token       | Size  | Suggested use                                        |
+| ----------- | ----- | ---------------------------------------------------- |
+| `--t-xs`    | 12 px | Metadata, counters, captions and keyboard shortcuts. |
+| `--t-s`     | 13 px | Labels, hints, chips and dense controls.             |
+| `--t-m`     | 15 px | Body text and control labels.                        |
+| `--t-l`     | 17 px | Section headings and lead paragraphs.                |
+| `--t-xl`    | 22 px | Large values and modal titles.                       |
+| `--t-2xl`   | 32 px | Large figures (`SgStat`) and auth titles.            |
+| `--t-title` | 48 px | Page titles (36 px below 640 px).                    |
+| `--t-3xl`   | 56 px | Display headings (42 px below 640 px).               |
 
-Line heights are provided by `--lh-tight` (1.1), `--lh-ui` (1.4) and `--lh-read` (1.55), with a
-comfortable reading measure of `--measure` (64ch).
+## Weights, line heights and tracking
+
+| Token                                  | Value             | Usage                                        |
+| -------------------------------------- | ----------------- | -------------------------------------------- |
+| `--w-regular`                          | 400               | Body and descriptions.                       |
+| `--w-medium`                           | 500               | Section labels and metric values.            |
+| `--w-label`                            | 550               | Field labels, navigation, buttons and marks. |
+| `--w-semibold`                         | 600               | Headings and emphasis.                       |
+| `--w-bold`                             | 650               | Brand marks and compact uppercase labels.    |
+| `--w-display`                          | 400               | Serif display and titles.                    |
+| `--lh-display` / `--lh-tight`          | 1 / 1.1           | Display and titles.                          |
+| `--lh-ui`                              | 1.4               | Controls, labels and compact UI.             |
+| `--lh-read`                            | 1.55              | Lead paragraphs and long descriptions.       |
+| `--tracking-tight` / `--tracking-wide` | -0.015em / 0.16em | Display headings / brand and eyebrow marks.  |
 
 ## Utility classes
 
-| Class        | Description                                         |
-| ------------ | --------------------------------------------------- |
-| `sg-display` | Serif display heading (56 px, responsive to 42 px). |
-| `sg-title`   | Serif page title (48 px, responsive to 36 px).      |
-| `sg-heading` | Sans heading (17 px, weight 600).                   |
-| `sg-eyebrow` | Small section label (13 px, weight 550).            |
-| `sg-lead`    | Lead paragraph (17 px, secondary ink, 60ch max).    |
-| `sg-meta`    | Metadata (13 px, tertiary ink).                     |
-| `sg-mono`    | Monospace inline text.                              |
-| `sg-serif`   | Serif accent text.                                  |
+| Class        | Description                                             |
+| ------------ | ------------------------------------------------------- |
+| `sg-display` | Serif display heading (56 px, 42 px on small screens).  |
+| `sg-title`   | Serif page title (48 px, 36 px on small screens).       |
+| `sg-heading` | Sans section heading (17 px, weight 600).               |
+| `sg-eyebrow` | Small section label (13 px, weight 550).                |
+| `sg-label`   | Form and UI label (13 px, weight 550).                  |
+| `sg-caption` | Caption (12 px, tertiary ink).                          |
+| `sg-lead`    | Lead paragraph (17 px, secondary ink, 64ch max).        |
+| `sg-meta`    | Metadata (13 px, tertiary ink).                         |
+| `sg-mono`    | Monospace inline text.                                  |
+| `sg-numeric` | Tabular figures for aligned prices, metrics and tables. |
+| `sg-serif`   | Serif accent text.                                      |
 
 ## Live specimen
 
@@ -48,14 +63,12 @@ comfortable reading measure of `--measure` (64ch).
 
 ## Accessibility
 
-- Do not skip heading levels; use semantic headings (`h1`, `h2`, `h3`) with utility classes for
-  styling rather than styling arbitrary elements.
-- Body text should remain at least 15 px (`--t-m`) with `--lh-read` for long passages.
-- Avoid uppercase paragraphs; uppercase is appropriate for short labels and the `SgBrand` mark.
-- Text resizes with browser zoom because sizes are expressed in CSS pixels without fixed containers
-  that clip content.
+- Do not skip heading levels; use semantic headings with utility classes for styling.
+- Body text stays at 15 px (`--t-m`) or larger with `--lh-read` for long passages.
+- Avoid uppercase paragraphs; uppercase is limited to short labels and `SgBrand`.
+- Use `sg-numeric` for aligned figures rather than forcing tabular figures on all prose.
 
 ## Responsive behavior
 
-`.sg-display` drops to 42 px and `.sg-title` to 36 px below 640 px so long French or English
-headings wrap gracefully on phones.
+`.sg-display` and `.sg-title` scale down below 640 px through their tokens (`--t-3xl`, `--t-title`)
+so long headings wrap without overflowing narrow screens.

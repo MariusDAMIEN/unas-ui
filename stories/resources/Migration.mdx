@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Resources/Migration Guide" />
+
+# Migration Guide
+
+## 0.1.0 → 0.2.0
+
+Version 0.2.0 is a **minor** release with additive APIs and visual improvements. There are no
+required code changes for applications upgrading from 0.1.0.
+
+### What changed
+
+- **Foundations:** primitives are exposed as CSS tokens, semantic status tokens (`--success`,
+  `--info`, washes, `--on-attn-mark`) and chart tokens (`--chart-1`…`--chart-6`) were added.
+- **Form fields:** PrimeVue fields now use a 3:1 border (`--sg-field-border`) and `--sg-field`
+  background; fields are more clearly delineated in both themes.
+- **Radii:** PrimeVue controls and overlays now read `--r-control`, `--r-l`, `--r-xl` and
+  `--r-pill`, so overriding radius tokens also restyles PrimeVue controls.
+- **Focus rings:** PrimeVue focus rings use `--focus-ring` (alias of `--now`). Customizing `--now`
+  updates both Unas UI and PrimeVue focus indicators.
+- **Solid surface:** `.sg-solid` no longer applies backdrop blur; it is near-opaque
+  (`--sg-solid: #fcfbf8f5` / `#1c221ff2`). `--sg-solid-blur` remains defined as `0px`.
+- **Density:** `choices.density` (`'compact' | 'standard' | 'comfortable'`) was added to the
+  runtime; default is `'standard'` and no classes are added for it.
+- **New components:** `SgAlert`, `SgDescriptionList`, `SgEmptyState`, `SgPageHeader`,
+  `SgSectionHeader`, `SgStat`, `SgTimeline`.
+- **Expanded PrimeVue catalog:** accordion, autocomplete, avatar, breadcrumb, buttongroup,
+  datatable, datepicker, fileupload, inputnumber, inputotp, message, multiselect, paginator,
+  password, progressbar, radiobutton, skeleton, slider, splitbutton, tabs, tag, textarea, timeline,
+  togglebutton.
+- **Labels:** `dismiss` was added to `UnasLabels` (`'Dismiss'`).
+
+### Optional upgrades
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+app.use(createSoftGlass({ initial: { density: 'compact' } }))
+```
+
+```css
+:root {
+  --r-control: 10px;
+  --r-l: 18px;
+  --focus-ring: #3f678c;
+}
+```
+
+### Compatibility commitments
+
+- The `Sg` prefix is **kept**. Renaming it would break existing consumers (including Cheops Hub)
+  for no functional gain; the prefix remains the documented public convention until 1.0.0.
+- Removed or renamed props: none.
+- Existing tokens keep their names and semantics; new tokens are additive.
+
+## 0.1.0 prefix decision
+
+`Sg` stands for **Soft Glass** and identifies Unas UI components in templates and TypeScript.
+Applications can alias imports (`import { SgAlert as Alert } from '@unas-ui/core'`) without
+changes in the library. A future major release may evaluate shorter prefixes only with a codemod.

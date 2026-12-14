@@ -5,31 +5,42 @@ import * as Stories from './Colors.stories'
 
 # Colors
 
-Unas UI separates **brand constants** (raw palette values used for illustration and brand
-identity) from **semantic roles** (tokens that components consume). Semantic roles are themed:
-each one has a light value on `:root` and a dark value on `:root.unas-dark`.
+Unas UI separates **primitives** (raw palette values from `src/palette.ts`, mirrored as CSS custom
+properties) from **semantic roles** consumed by components and the PrimeVue preset.
 
-## Brand constants
+## Primitive palette
 
-| Token        | Light value | Role                                             |
-| ------------ | ----------- | ------------------------------------------------ |
-| `--ivory`    | `#f8f7f3`   | Warm paper, used for text on ink and highlights. |
-| `--stone`    | `#e7e8e2`   | Neutral vessel between ivory and graphite.       |
-| `--graphite` | `#29342e`   | Primary ink and primary action surface.          |
-| `--sage`     | `#788e83`   | Present, focus and confirmation accent.          |
-| `--sand`     | `#d7b99b`   | Attention marks and warning surfaces.            |
+Four scales of ten steps (plus `--stone-0`) are available: `--graphite-*`, `--stone-*`,
+`--sage-*` and `--sand-*`. They are public for custom themes and data visualisation but application
+code should consume semantic roles.
 
 ## Semantic roles
 
-| Token                                                                       | Purpose                                      |
-| --------------------------------------------------------------------------- | -------------------------------------------- |
-| `--ink`, `--ink-2`, `--ink-3`                                               | Primary, secondary and metadata text.        |
-| `--now`, `--now-line`, `--now-wash`                                         | Focus ring, active line and selection wash.  |
-| `--attn`, `--attn-mark`, `--attn-wash`                                      | Attention text, marker and soft highlight.   |
-| `--fault`, `--fault-wash`                                                   | Error text and wash.                         |
-| `--ground`, `--sheet`, `--rule`, `--rule-soft`                              | Page backdrop, sheets and hairline dividers. |
-| `--sg-glass`, `--sg-glass-strong`, `--sg-solid`, `--sg-well`, `--sg-active` | Material surfaces.                           |
-| `--chip`, `--chip-strong`, `--on-ink`, `--hover-glass`                      | Chips, text on ink and hover washes.         |
+| Token                                                                               | Purpose                                              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `--ink`, `--ink-2`, `--ink-3`, `--ink-disabled`                                     | Primary, secondary, metadata and disabled text.      |
+| `--now`, `--now-line`, `--now-wash`                                                 | Presence, focus and selection accent.                |
+| `--attn`, `--attn-mark`, `--attn-wash`, `--on-attn-mark`                            | Attention text, marker, wash and text on the marker. |
+| `--fault`, `--fault-wash`                                                           | Error text and wash.                                 |
+| `--success`, `--success-wash`                                                       | Success text and wash.                               |
+| `--info`, `--info-wash`                                                             | Informational text and wash.                         |
+| `--ground`, `--sheet`, `--rule`, `--rule-soft`, `--rule`, `--chip`, `--chip-strong` | Backdrop, sheets, hairlines and chips.               |
+| `--sg-field`, `--sg-field-border`, `--sg-field-border-hover`                        | Form field surface and 3:1 boundary.                 |
+| `--focus-ring`, `--focus-ring-width`, `--focus-ring-offset`                         | Focus indicator (defaults to `--now`).               |
+
+## Data visualization
+
+| Token       | Light     | Dark      |
+| ----------- | --------- | --------- |
+| `--chart-1` | `#56705f` | `#8fb3a0` |
+| `--chart-2` | `#a3733d` | `#d7a771` |
+| `--chart-3` | `#5b7a99` | `#8fb0d0` |
+| `--chart-4` | `#8a5f74` | `#c4a0b5` |
+| `--chart-5` | `#6d7b3f` | `#a9b77a` |
+| `--chart-6` | `#a65a4a` | `#e08f7e` |
+
+All chart tokens maintain at least 3:1 contrast against the page ground; use patterns or direct
+labels alongside colour in charts.
 
 ## Live palette and contrast
 
@@ -37,14 +48,15 @@ each one has a light value on `:root` and a dark value on `:root.unas-dark`.
 
 ## Accessibility
 
-- Body text targets WCAG 2.2 AA **4.5:1**; graphical elements and large text target **3:1**.
-- The contrast table above is computed live with the exported `@unas-ui/core/contrast` helpers.
-- Status is never encoded by colour alone: use `SgMark`, `SgFact` or text alongside colour.
-- Check both themes when overriding tokens, and remember translucent tokens are composited over
-  the ground.
+- Body text targets WCAG 2.2 AA **4.5:1**; graphical elements, field borders and chart marks target
+  **3:1**.
+- `--success` and `--info` also pass 4.5:1 on their translucent washes in both themes.
+- Status is never encoded by colour alone: use `SgMark`, `SgFact`, `SgAlert`, `SgTimeline` or text.
+- When overriding a semantic token, verify both themes and translucent surfaces with
+  `@unas-ui/core/contrast`.
 
 ## Best practices
 
-- Consume semantic roles in application code, not brand constants.
+- Consume semantic roles in application code, not primitives.
 - Override tokens on `:root` and `:root.unas-dark` after `@unas-ui/core/style.css`.
-- Keep error colour reserved for errors; use `--attn` for decisions awaiting review.
+- Keep `--fault` for errors and `--attn` for decisions awaiting review.

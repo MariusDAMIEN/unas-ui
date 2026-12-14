@@ -17,12 +17,13 @@ release.
 
 Node.js `^22.18.0` or `>=24.12.0` is required when building or contributing to the package.
 
-## Installing version 0.1.0
+## Installing the current release
 
-> **Not yet on npm.** The `@unas-ui/core` package is not currently published on the npm registry.
-> Do not use `npm install @unas-ui/core` until the publication is announced.
+> **Release status.** 0.1.0 is the current tagged release; 0.2.0 is prepared on this branch and
+> becomes the next release after pull-request review and tagging. Until the npm publication is
+> announced, install from the GitHub release tarball corresponding to the tag.
 
-Install the exact version from the GitHub release tarball:
+Install the exact version from the GitHub release tarball (for example the 0.1.0 release):
 
 ```bash
 npm install vue@^3.5.0 primevue@4.5.5 \
@@ -81,7 +82,7 @@ PrimeVue controls should import `@unas-ui/core/style.css`.
 | Entry                      | Contents                                                                                                    |
 | -------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `@unas-ui/core`            | `Sg*` components, `useSoftGlass`, `DEFAULT_LABELS`, `UNAS_UI_VERSION`, `displayedFactStatus`, public types. |
-| `@unas-ui/core/host`       | `createSoftGlass`, `THEME_STORAGE_KEY`, host types.                                                         |
+| `@unas-ui/core/host`       | `createSoftGlass`, `THEME_STORAGE_KEY`, `DENSITY_STORAGE_KEY`, host types.                                  |
 | `@unas-ui/core/style.css`  | Bundled fonts, tokens, base styles and generated PrimeVue theme.                                            |
 | `@unas-ui/core/tokens.css` | Standalone design tokens (light, dark and preference overrides).                                            |
 | `@unas-ui/core/base.css`   | Reset and utility classes (`sg-glass`, `sg-title`, `sg-skip`…).                                             |

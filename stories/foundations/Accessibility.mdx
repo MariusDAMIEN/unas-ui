@@ -5,21 +5,24 @@ import * as Stories from './Accessibility.stories'
 
 # Accessibility
 
-Unas UI targets WCAG 2.2 AA defaults across tokens, components and the host runtime. Storybook
-also runs the accessibility addon against every story, available in the **Accessibility** panel.
+Unas UI targets **WCAG 2.2 AA** defaults across tokens, components and the host runtime. Storybook
+runs the accessibility addon and the repository includes automated axe checks plus keyboard and
+responsive end-to-end tests.
 
 ## Built-in guarantees
 
 | Area                 | Guarantee                                                                                                                                |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Focus                | Visible `:focus-visible` ring using `--now`, 2 px outline with 2 px offset.                                                              |
-| Contrast             | Semantic tokens are validated against 4.5:1 text and 3:1 graphical thresholds; control borders meet 3:1.                                 |
-| Status               | `SgMark` and `SgFact` encode status with shape, underline, italics and text, not colour alone.                                           |
+| Focus                | Visible `:focus-visible` ring using `--focus-ring` (default `--now`), 2 px outline with 2 px offset, following the element's own radius. |
+| Contrast             | Text tokens validated at 4.5:1; field/control borders, chart tokens and graphical markers at 3:1 in both themes.                         |
+| Status               | `SgMark`, `SgFact`, `SgAlert`, `SgStat` deltas and `SgTimeline` encode state with shape, glyph, text or icon as well as colour.          |
 | Labels               | Component strings have English defaults, overridable through `createSoftGlass({ labels })`.                                              |
 | Navigation           | `SgAppFrame` implements the APG modal dialog pattern for the mobile drawer: inert background, focus trap, Escape to close, focus return. |
 | Facts                | `SgFact` tooltip follows WCAG 1.4.13 content on hover/focus, Escape dismissal, hoverable bubble and viewport clamping.                   |
 | Reduced motion       | `sg-reduce-motion` sets durations to zero and neutralizes animations and scroll behavior.                                                |
 | Reduced transparency | `sg-reduce-transparency` makes surfaces opaque and removes backdrop filters.                                                             |
+| Forced colours       | Base styles preserve surface outlines and focus colours under `forced-colors: active`.                                                   |
+| Targets              | Standard controls are 40 px tall; navigation rows are 40–46 px (34 px in compact density).                                               |
 
 ## Live demonstration
 
@@ -29,15 +32,23 @@ also runs the accessibility addon against every story, available in the **Access
 
 - Tab reaches every interactive control in logical order.
 - Enter or Space activates buttons; Escape closes dialogs, drawers, menus, popovers and tooltips.
-- Arrow keys move through PrimeVue Select, Menu, SelectButton and Dialog focusable controls.
+- Arrow keys move through PrimeVue Select, Menu, Tabs, Accordion, SelectButton and Dialog focusable controls.
 - The skip link is the first focusable element in `SgAppFrame` and moves focus to the main region.
 - Focus returns to the opener when a modal drawer or dialog closes.
 
 ## Writing accessible applications
 
 - Keep `SgField` wiring intact: pass `id` or `aria-labelledby`, `aria-describedby` and
-  `aria-invalid` from the slot to the actual control.
+  `aria-invalid` from the slot to the actual control. Error messages use `role="alert"`.
 - Give every dialog and drawer an accessible name (`header` prop or `aria-labelledby`).
+- Use `SgAlert` with `live` only for dynamically inserted messages; static alerts use `role="note"`.
 - Use `SgFact` status and source honestly; Unas UI never promotes a value to verified.
-- Do not remove focus outlines; customize `--now` if you need a different accent.
-- Test with keyboard only, a screen reader and at 200% zoom, in both themes.
+- Do not remove focus outlines; customize `--focus-ring` instead.
+- Test with keyboard only, a screen reader and at 200% zoom, in both themes and reduced motion.
+
+## Verification performed in 0.2.0
+
+- Unit and component tests cover labels, ARIA roles, slots and keyboard behavior.
+- Playwright tests check horizontal overflow at 320, 375, 430, 768, 1024, 1440 and 1920 px,
+  theme switching, density, keyboard focus return and axe-core results in light and dark themes.
+- Automated axe checks are complemented by manual contrast calculations and keyboard review.

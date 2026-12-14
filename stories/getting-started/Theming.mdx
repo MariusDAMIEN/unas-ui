@@ -4,13 +4,12 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Theming
 
-Unas UI uses CSS custom properties for its design tokens. Light values live on `:root`, dark
-values on `:root.unas-dark`, and preference overrides on `:root.sg-reduce-transparency` and
-`:root.sg-reduce-motion`.
+Unas UI is token-driven. Light values live on `:root`, dark values on `:root.unas-dark`,
+accessibility overrides on `:root.sg-reduce-transparency` / `:root.sg-reduce-motion`, and density
+overrides on `:root.sg-density-compact` / `:root.sg-density-comfortable`. PrimeVue controls consume
+the same tokens, so overriding a token restyles both component families.
 
 ## Theme modes
-
-The runtime supports three theme choices:
 
 | Choice   | Behavior                                                                                                                                     |
 | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,80 +24,77 @@ const { choices } = useSoftGlass()
 choices.theme = 'dark'
 ```
 
-The Storybook toolbar theme switch uses this exact mechanism: it sets `data-theme` on the preview
-document root and the Unas UI runtime applies `unas-dark` automatically.
+## Preferences
 
-### Avoiding a flash of the wrong theme
+| Choice         | Values                               | Effect                                                                                      |
+| -------------- | ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| `motion`       | `system`, `reduce`, `full`           | `reduce` sets durations to zero and neutralizes animations/transitions, PrimeVue included.  |
+| `transparency` | `system`, `reduce`, `full`           | `reduce` makes surfaces, overlays, fields and tooltips opaque and removes backdrop filters. |
+| `density`      | `compact`, `standard`, `comfortable` | Scales control padding, navigation rows and table rows without changing type sizes.         |
 
-The runtime reads persisted choices and applies classes as soon as the host is installed. For
-server-rendered HTML or a critical first paint, set `data-theme="dark"` on `<html>` before the
-application script runs, then let the runtime take over.
+## Token architecture
 
-## Accessibility preferences
+1. **Primitives** — raw palette scales (`--graphite-50`…`--graphite-950`, `--stone-0`…`--stone-950`,
+   `--sage-*`, `--sand-*`) mirrored from `src/palette.ts`.
+2. **Semantic roles** — text, status, surfaces, elevation, typography, spacing, radii, motion.
+3. **Component tokens** — `--sg-*`, `--r-*`, `--sg-field-*`, `--sg-control-*` consumed by components
+   and the PrimeVue preset.
 
-| Choice         | Values                     | Behavior                                                                                                                                       |
-| -------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `motion`       | `system`, `reduce`, `full` | `system` follows `prefers-reduced-motion`; `reduce` sets all durations to zero and neutralizes animations and transitions, including PrimeVue. |
-| `transparency` | `system`, `reduce`, `full` | `system` follows `prefers-reduced-transparency`; `reduce` makes surfaces, overlays, controls and tooltips opaque and removes backdrop filters. |
-
-```ts
-const { choices, reduceMotion, reduceTransparency } = useSoftGlass()
-choices.motion = 'reduce'
-choices.transparency = 'reduce'
-```
-
-The Media Queries are observed live, and persisted choices are restored from
-`localStorage` with protected reads and writes.
+| Group             | Tokens                                                                                                                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primitives        | `--graphite-*`, `--stone-*`, `--sage-*`, `--sand-*`, plus compatibility constants `--ivory`, `--stone`, `--graphite`, `--sage`, `--sand`                                                  |
+| Text              | `--ink`, `--ink-2`, `--ink-3`, `--ink-disabled`, `--on-ink`, `--on-attn-mark`                                                                                                             |
+| Accent & status   | `--now`, `--now-line`, `--now-wash`, `--attn`, `--attn-mark`, `--attn-wash`, `--fault`, `--fault-wash`, `--success`, `--success-wash`, `--info`, `--info-wash`                            |
+| Surfaces          | `--ground`, `--sheet`, `--rule`, `--rule-soft`, `--chip`, `--chip-strong`, `--weekend`, `--scrim`                                                                                         |
+| Data viz          | `--chart-1` … `--chart-6`                                                                                                                                                                 |
+| Materials         | `--sg-glass`, `--sg-glass-strong`, `--sg-glass-hover`, `--sg-solid`, `--sg-well`, `--sg-active`, `--sg-overlay`, `--sg-overlay-modal`, `--sg-overlay-toast`, `--sg-blur`, `--sg-saturate` |
+| Field & control   | `--sg-field`, `--sg-field-border`, `--sg-field-border-hover`, `--sg-control-border`, `--sg-control-border-hover`                                                                          |
+| Focus             | `--focus-ring` (alias of `--now`), `--focus-ring-width`, `--focus-ring-offset`                                                                                                            |
+| Elevation         | `--sg-rim`, `--sg-lift`, `--sg-float`, `--sg-press`, `--sg-solid-shadow`, `--elevation-raised`, `--elevation-floating`                                                                    |
+| Radii             | `--r-xs`, `--r-s`, `--r-m`, `--r-l`, `--r-xl`, `--r-control`, `--r-pill`                                                                                                                  |
+| Typography        | `--f-text`, `--f-mono`, `--f-serif`, `--t-xs` … `--t-3xl`, `--t-title`, `--w-regular` … `--w-bold`, `--w-label`, `--w-display`, `--lh-*`, `--tracking-*`, `--measure`                     |
+| Spacing & density | `--s1` … `--s8`, `--row`, `--row-dense`, `--control-h*`, `--sg-control-px/py`, `--sg-button-px/py`, `--sg-nav-item-h`, `--sg-chip-size`, `--sg-field-gap`                                 |
+| Motion            | `--m-fast`, `--m-base`, `--m-slow`, `--m-pv`, `--m-ambient`, `--ease*`, `--spring`                                                                                                        |
 
 ## Customizing tokens
 
-Override tokens after the Unas UI stylesheet to customize the theme. Provide both light and dark
-values when a token differs between themes:
+Override tokens after `@unas-ui/core/style.css`, providing both light and dark values when needed:
 
 ```css
 :root {
   --now: #3f678c;
-  --now-line: #5e86ab;
-  --now-wash: #5e86ab29;
+  --focus-ring: #3f678c;
+  --r-control: 10px;
+  --r-l: 18px;
+  --sg-control-py: 0.5rem;
+  --t-title: 44px;
 }
 
 :root.unas-dark {
   --now: #a8c4e0;
-  --now-line: #8eb0d0;
-  --now-wash: #8eb0d02e;
+  --focus-ring: #a8c4e0;
 }
 ```
 
-### Token groups
-
-| Group           | Tokens                                                                                                                            |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Brand constants | `--ivory`, `--stone`, `--graphite`, `--sage`, `--sand`                                                                            |
-| Semantic roles  | `--ink`, `--ink-2`, `--ink-3`, `--now`, `--attn`, `--fault`, `--ground`, `--sheet`, `--rule`, `--rule-soft`, `--chip`, `--on-ink` |
-| Materials       | `--sg-glass`, `--sg-glass-strong`, `--sg-glass-hover`, `--sg-solid`, `--sg-well`, `--sg-active`, `--sg-blur`, `--sg-saturate`     |
-| Overlays        | `--sg-overlay`, `--sg-overlay-modal`, `--sg-overlay-toast`, `--sg-tooltip-background`                                             |
-| Elevation       | `--sg-rim`, `--sg-lift`, `--sg-float`, `--sg-press`, `--sg-solid-shadow`                                                          |
-| Radii           | `--r-s`, `--r-m`, `--r-l`, `--r-xl`                                                                                               |
-| Typography      | `--f-text`, `--f-mono`, `--f-serif`, `--t-xs` … `--t-3xl`, `--w-display`, `--lh-tight`, `--lh-ui`, `--lh-read`, `--measure`       |
-| Spacing         | `--s1` … `--s8`, `--row`, `--row-dense`, `--plan-w`                                                                               |
-| Motion          | `--m-fast`, `--m-base`, `--m-slow`, `--m-pv`, `--ease`, `--spring`                                                                |
+Because the PrimeVue preset references these variables, overriding `--now`, `--r-control`,
+`--r-l`, `--r-xl`, `--sg-control-px/py`, `--sg-button-px/py` or `--sg-option-px/py` updates
+PrimeVue buttons, fields, overlays and lists too.
 
 ## PrimeVue theme
 
-PrimeVue controls are dressed by the `UnasSoftGlass` preset derived from Aura. The preset is
-compiled into `@unas-ui/core/style.css` at build time; the runtime installs PrimeVue with
-`theme: 'none'`. Do not configure another PrimeVue theme preset. Colors and overlays are mapped
-to the same CSS tokens, so overriding `--sg-overlay`, `--ink-3` or `--now` updates both Unas UI
-components and PrimeVue controls.
+PrimeVue controls are dressed by `UnasSoftGlass`, compiled into `@unas-ui/core/style.css` at build
+time. The runtime installs PrimeVue with `theme: 'none'`. Do not configure another PrimeVue theme
+preset.
 
 ## Checking contrast
-
-Use the exported helpers to validate token overrides against WCAG thresholds:
 
 ```ts
 import { AA_TEXT, contrastRatio, flatten } from '@unas-ui/core/contrast'
 
-const background = flatten(['#efeee8', '#f8f7f38f'])
+const background = flatten(['#efeee8', '#fcfbf8f5'])
 const ratio = contrastRatio('#29342e', background)
 console.log(ratio >= AA_TEXT)
 ```
+
+The test suite validates text (4.5:1), field/control borders (3:1), chart colours (3:1) and
+on-tones contrast in both themes; the **Colors** foundation page computes ratios live.

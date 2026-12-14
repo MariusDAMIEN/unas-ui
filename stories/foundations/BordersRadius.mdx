@@ -5,30 +5,38 @@ import * as Stories from './BordersRadius.stories'
 
 # Borders &amp; Radius
 
-Soft Glass uses generous radii and delicate hairlines. Stateful controls (such as the checkbox
-and switch) use a higher-contrast border to satisfy WCAG 1.4.11 non-text contrast.
+Soft Glass uses generous radii and delicate hairlines. Stateful controls and form fields use a
+higher-contrast border (`--sg-control-border`, `--sg-field-border`) to satisfy WCAG 1.4.11 non-text
+contrast (3:1) against ground and solid surfaces in both themes.
 
 ## Radius scale
 
-| Token    | Value | Usage                                 |
-| -------- | ----- | ------------------------------------- |
-| `--r-s`  | 10 px | Small chips and compact elements.     |
-| `--r-m`  | 14 px | Wells, inputs and small cards.        |
-| `--r-l`  | 20 px | Cards, panels and surfaces.           |
-| `--r-xl` | 26 px | Navigation rail, dialogs and drawers. |
+| Token         | Value  | Usage                                                |
+| ------------- | ------ | ---------------------------------------------------- |
+| `--r-xs`      | 6 px   | Keyboard shortcuts and small inline badges.          |
+| `--r-s`       | 10 px  | List options, tags and compact elements.             |
+| `--r-m`       | 14 px  | Wells, alerts and small cards.                       |
+| `--r-control` | 12 px  | Inputs, selects, buttons and fields (PrimeVue sync). |
+| `--r-l`       | 20 px  | Cards, panels, menus, popovers and surfaces.         |
+| `--r-xl`      | 26 px  | Navigation rail, dialogs and drawers.                |
+| `--r-pill`    | 999 px | Pills, counters, rounded buttons and tags.           |
 
 `SgSurface` exposes the radius scale through its `radius` prop (`s`, `m`, `l`, `xl`). `SgIconChip`
-uses size-specific radii (9, 9, 10 and 13 px) or a circle with the `round` prop.
+derives its radius from its size (`size × 0.31`) or becomes circular with `round`.
+
+PrimeVue controls read these tokens: overriding `--r-control`, `--r-l`, `--r-xl` or `--r-pill`
+updates fields, buttons, overlays, dialogs and drawers together.
 
 ## Border tokens
 
-| Token                       | Purpose                                             |
-| --------------------------- | --------------------------------------------------- |
-| `--rule`                    | Standard divider hairline (`#29342e1f` light).      |
-| `--rule-soft`               | Subtle separator (`#29342e12` light).               |
-| `--sg-rim`                  | Inset light rim used on glass surfaces.             |
-| `--sg-control-border`       | Stateful control border with at least 3:1 contrast. |
-| `--sg-control-border-hover` | Hover state of the control border.                  |
+| Token                                               | Purpose                                            |
+| --------------------------------------------------- | -------------------------------------------------- |
+| `--rule`                                            | Standard divider hairline (`#29342e1f` light).     |
+| `--rule-soft`                                       | Subtle separator (`#29342e12` light).              |
+| `--sg-rim`                                          | Inset light rim used on glass surfaces.            |
+| `--sg-control-border` / `--sg-control-border-hover` | Checkbox and stateful control borders (≥ 3:1).     |
+| `--sg-field`                                        | Form field surface.                                |
+| `--sg-field-border` / `--sg-field-border-hover`     | Form field boundaries (≥ 3:1 on ground and solid). |
 
 ## Live specimens
 
@@ -37,6 +45,6 @@ uses size-specific radii (9, 9, 10 and 13 px) or a circle with the `round` prop.
 ## Best practices
 
 - Do not mix arbitrary radii inside a view; choose from the scale.
-- Use full pills (`999px`) only for counters, pills and avatar shapes.
-- PrimeVue controls keep their own preset radii (6–22 px) aligned with the scale.
+- Use `--r-pill` for counters, pills and circular shapes.
 - Borders on decorative surfaces are hairlines; never rely on a hairline to communicate state.
+- Focus outlines follow the element's own radius — never override `border-radius` in focus styles.
