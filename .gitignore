@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.DS_Store
+.idea/
+.vscode/
+*.tgz
+examples/**/dist/
+examples/**/node_modules/

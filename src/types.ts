@@ -1,0 +1,29 @@
+import type { Component } from 'vue'
+
+export interface NavItem {
+  id: string
+  label: string
+  /** Icon component (Lucide icon set). */
+  icon?: Component
+  /** Link; without a link the entry is a button and only the `select` event acts. */
+  href?: string
+  /** Pending actions: sand counter. */
+  count?: number
+  /** Informative total, in grey. */
+  total?: number
+  /** Restricted access: padlock; the entry stays reachable to explain the refusal. */
+  locked?: boolean
+  /** Secondary, smaller entry. */
+  small?: boolean
+  /** Extra attributes on the list element (host markers, test ids). */
+  attrs?: Record<string, string>
+}
+
+export interface NavGroup {
+  id: string
+  label?: string
+  items: NavItem[]
+}
+
+export type FactStatus = 'verified' | 'toverify' | 'hypothesis'
+export type MarkKind = 'done' | 'attn' | 'hyp' | 'fault' | 'off'

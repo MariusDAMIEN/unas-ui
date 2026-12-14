@@ -1,0 +1,110 @@
+{
+  "name": "@unas-ui/core",
+  "version": "0.1.0",
+  "description": "Unas UI \u2014 Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/MariusDAMIEN/unas-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MariusDAMIEN/unas-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MariusDAMIEN/unas-ui/issues"
+  },
+  "keywords": [
+    "design-system",
+    "vue",
+    "primevue",
+    "soft-glass",
+    "ui",
+    "accessibility"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "RELEASING.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./src/styles.ts",
+    "./dist/host.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./host": {
+      "types": "./dist/host.d.ts",
+      "import": "./dist/host.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./base.css": "./dist/base.css",
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./contrast": {
+      "types": "./dist/contrast.d.ts",
+      "import": "./dist/contrast.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
+    "type-check": "vue-tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --cache --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "smoke": "node scripts/smoke-consumer.mjs",
+    "prepublishOnly": "npm run format:check && npm run lint && npm run type-check && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "primevue": "4.5.5",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^1.0.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "@primeuix/styled": "0.7.4",
+    "@primeuix/themes": "2.0.3",
+    "@primevue/core": "4.5.5",
+    "@types/node": "^24.13.4",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vitest/eslint-plugin": "^1.6.27",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/test-utils": "^2.5.0",
+    "@vue/tsconfig": "^0.9.1",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-vue": "~10.11.0",
+    "jiti": "^2.7.0",
+    "jsdom": "^30.0.1",
+    "prettier": "3.9.6",
+    "primevue": "4.5.5",
+    "typescript": "~6.0.0",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11",
+    "vue": "^3.5.42",
+    "vue-tsc": "^3.3.11"
+  },
+  "engines": {
+    "node": "^22.18.0 || >=24.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
