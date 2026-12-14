@@ -1,0 +1,41 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Overlays.stories'
+
+<Meta of={Stories} />
+
+# Overlays
+
+A generic composition showing dialog, drawer, popover, tooltip and toast together. All overlays
+share the Soft Glass materials, floating shadow and Escape-to-close behavior.
+
+<Canvas of={Stories.Default} />
+
+## Layering model
+
+| Overlay | Surface                               | Purpose                                          |
+| ------- | ------------------------------------- | ------------------------------------------------ |
+| Dialog  | Glass modal overlay, 26 px radius     | Focused decision or short form.                  |
+| Drawer  | Glass overlay (floating on the right) | Secondary details, filters, record inspection.   |
+| Popover | Glass overlay, 18 px radius           | Anchored supplementary content or quick actions. |
+| Tooltip | Glass tooltip tokens                  | Short explanation for a control.                 |
+| Toast   | Glass secondary notification          | Transient confirmation or undo.                  |
+
+## Interaction rules
+
+- Escape closes the topmost overlay first. `SgAppFrame` only handles Escape for its drawer when focus
+  is inside the drawer or nowhere, so overlays opened from the navigation can close themselves first.
+- Modal overlays block interaction with the page and return focus to their trigger on close.
+- Toasts do not receive focus; they announce politely and can be dismissed manually.
+
+## Accessibility
+
+- Give each dialog and drawer an accessible name (`header` prop or `aria-labelledby`).
+- Triggers that open popup menus should expose `aria-haspopup` and `aria-controls`.
+- Do not stack more than two overlays; prefer replacing content inside a drawer or navigating.
+- Keep toast summaries concise; use details for context.
+
+## Best practices
+
+- Use overlays sparingly: inline expansion is often calmer than a modal.
+- Never hide validation errors in a toast; keep them beside the field.
+- Use the same overlay position and dimensions across the application.

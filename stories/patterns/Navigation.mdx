@@ -1,0 +1,51 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Navigation.stories'
+
+<Meta of={Stories} />
+
+# Navigation
+
+The navigation pattern combines `SgAppFrame`, `SgNavRail`, `SgSpaceButton` and `SgBrand` into a
+complete application shell. It is a generic composition adapted from the design system's visual
+laboratory.
+
+<Canvas of={Stories.Default} />
+
+## Composition
+
+| Component        | Role                                                                       |
+| ---------------- | -------------------------------------------------------------------------- |
+| `SgAmbientLight` | Decorative atmosphere behind the shell.                                    |
+| `SgAppFrame`     | Floating navigation, sticky top bar, main content and mobile modal drawer. |
+| `SgNavRail`      | Grouped navigation, sliding active pill, counters, locks and footer slot.  |
+| `SgSpaceButton`  | Workspace switcher in the `#before` slot, wired to a PrimeVue `Menu`.      |
+| `SgBrand`        | Application mark in the top bar.                                           |
+
+## Wiring checklist
+
+- Bind `v-model:nav-open` on `SgAppFrame` and pass `close` from the `#nav` slot to `SgNavRail`'s
+  `@select` and `@close` handlers so the drawer closes after navigation.
+- Give each `NavItem` a stable `id`; use `href` for real links or handle `@select` with a router.
+- Set `aria-controls` on `SgSpaceButton` to the menu id and toggle the menu with `menu?.toggle($event)`.
+- Keep group labels concise and mark secondary tools with `small: true`.
+
+## Responsive behavior
+
+Below 1000 px the rail slides in as a modal drawer with a scrim, focus trapping, Escape to close
+and focus restored to the menu button. The top bar wraps gracefully and the page uses safe-area
+paddings.
+
+## Accessibility
+
+- The skip link is the first focusable element and targets the content region.
+- The active entry carries `aria-current="page"`; only one entry is marked at a time.
+- Restricted entries keep their padlock and include visually hidden "(restricted access)" text.
+- Counters announce "pending"; informative totals remain plain text.
+- The mobile drawer follows the APG dialog pattern and is inert when closed.
+
+## Best practices
+
+- Keep the primary navigation in one rail; use the footer slot for secondary utilities.
+- Do not hide the only route to a page behind a locked entry; locked entries remain reachable to
+  explain the restriction.
+- Use the ambient light sparingly and consistently across pages.

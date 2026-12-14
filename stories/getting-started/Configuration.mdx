@@ -1,0 +1,133 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Configuration" />
+
+# Configuration
+
+## Host runtime
+
+The host installs exactly one runtime instance with `createSoftGlass(options)` from
+`@unas-ui/core/host`. It applies classes on `<html>` (`unas-dark`, `sg-reduce-transparency`,
+`sg-reduce-motion`), installs PrimeVue with `theme: 'none'`, registers Toast and Tooltip, and
+disposes itself when the Vue application unmounts.
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+app.use(
+  createSoftGlass({
+    storagePrefix: 'my-app', // default: 'unas' → my-app.theme, my-app.motion, my-app.transparency
+    initial: { theme: 'system' },
+    labels: { skipToContent: 'Aller au contenu' },
+  }),
+)
+```
+
+### Options
+
+| Option          | Type                                            | Default                     | Description                                                                    |
+| --------------- | ----------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| `root`          | `HTMLElement`                                   | `document.documentElement`  | Element that receives theme and preference classes.                            |
+| `storage`       | `Pick<Storage, 'getItem' \| 'setItem'> \| null` | `localStorage`              | Storage used to persist choices. Pass `null` to disable persistence.           |
+| `storagePrefix` | `string`                                        | `'unas'`                    | Prefix of the storage keys (`unas.theme`, `unas.motion`, `unas.transparency`). |
+| `labels`        | `UnasLabelOverrides`                            | English defaults            | Partial overrides of component labels, including PrimeVue strings.             |
+| `initial`       | `Partial<SoftGlassChoices>`                     | stored values or `'system'` | Initial theme, motion and transparency choices.                                |
+
+## Using the runtime in components
+
+Components and application modules read the consumer view with `useSoftGlass()`:
+
+```ts
+import { useSoftGlass } from '@unas-ui/core'
+
+const { choices, dark, reduceMotion, reduceTransparency, labels } = useSoftGlass()
+
+choices.theme = 'dark' // 'light' | 'dark' | 'system'
+choices.motion = 'reduce' // 'system' | 'reduce' | 'full'
+choices.transparency = 'full' // 'system' | 'reduce' | 'full'
+```
+
+- `choices` is mutable and applies to the whole application.
+- `dark`, `reduceMotion` and `reduceTransparency` are resolved read-only states.
+- `labels` exposes the merged labels currently in use.
+
+## Labels
+
+All visible component strings have English defaults and can be overridden through
+`createSoftGlass({ labels })`. See `DEFAULT_LABELS` and the `UnasLabels` type in
+`@unas-ui/core`.
+
+```ts
+app.use(
+  createSoftGlass({
+    labels: {
+      skipToContent: 'Skip to content',
+      mainNavigation: 'Main navigation',
+      openNavigation: 'Open navigation',
+      closeNavigation: 'Close navigation',
+      restrictedAccess: '(restricted access)',
+      pendingSuffix: ' pending',
+      required: '(required)',
+      commandKey: 'Command',
+      controlKey: 'Control',
+      factVerified: 'Verified',
+      factToVerify: 'To verify',
+      factHypothesis: 'Hypothesis',
+      primevue: {
+        emptyMessage: 'No results',
+        accept: 'Confirm',
+        reject: 'Cancel',
+        ariaClose: 'Close',
+      },
+    },
+  }),
+)
+```
+
+## PrimeVue controls and Content-Security-Policy
+
+PrimeVue 4.5.5 is styled by the `UnasSoftGlass` preset, derived from Aura. In its default styled
+mode PrimeVue injects `<style>` tags at runtime, which a strict `style-src 'self'`
+Content-Security-Policy rejects. Unas UI therefore generates PrimeVue's theme and structural CSS
+at build time and ships it inside `@unas-ui/core/style.css`; the runtime installs PrimeVue with
+`theme: 'none'` and neutralizes duplicate structural CSS loading.
+
+Consequences for consumers:
+
+- Import `@unas-ui/core/style.css` once and do not configure PrimeVue with another theme preset.
+- Do not pass PrimeVue's `dt` or `breakpoints` props (they inject runtime `<style>` tags).
+- Import only the controls in the public catalog from `primevue/<name>`:
+  `button`, `checkbox`, `dialog`, `drawer`, `iconfield`, `inputicon`, `inputtext`, `menu`,
+  `popover`, `select`, `selectbutton`, `toast`, `toggleswitch`.
+- `v-tooltip` is registered globally by the runtime; never import the directive yourself.
+- The `toast` service is installed by the runtime. Prefer wrapping notifications in an
+  application-level service so actions stay bound to their origin context.
+
+```ts
+import Button from 'primevue/button'
+import Select from 'primevue/select'
+```
+
+The catalog is exported from `@unas-ui/core/catalog`:
+
+```ts
+import { PRIMEVUE_COMPONENTS, PRIMEVUE_DIRECTIVES } from '@unas-ui/core/catalog'
+```
+
+## Icons
+
+Icons use `lucide-vue-next`, installed as a package dependency. Unas UI components generally use
+a 1.6 stroke width and sizes from 15 to 20 px:
+
+```vue
+<script setup lang="ts">
+import { Sparkles } from 'lucide-vue-next'
+import { SgIconChip } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgIconChip :size="32" tone="ink">
+    <Sparkles :size="16" :stroke-width="1.6" />
+  </SgIconChip>
+</template>
+```

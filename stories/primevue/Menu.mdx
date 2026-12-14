@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Menu.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Menu
+
+PrimeVue `Menu` in popup mode is dressed by `UnasSoftGlass`: glass overlay surface, floating
+shadow, rounded option rows and keyboard navigation.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from 'primevue/button'
+import Menu from 'primevue/menu'
+
+const menu = ref<InstanceType<typeof Menu> | null>(null)
+const items = [
+  { label: 'Duplicate', command: () => {} },
+  { label: 'Export', command: () => {} },
+  { separator: true },
+  { label: 'Delete', command: () => {} },
+]
+</script>
+
+<template>
+  <Button
+    label="Actions"
+    severity="secondary"
+    aria-haspopup="menu"
+    aria-controls="actions-menu"
+    @click="menu?.toggle($event)"
+  />
+  <Menu id="actions-menu" ref="menu" :model="items" popup />
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Custom trigger
+
+<Canvas of={Stories.CustomTrigger} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property | Type         | Description                                                                |
+| -------- | ------------ | -------------------------------------------------------------------------- |
+| `model`  | `MenuItem[]` | Items with `label`, `command`, `disabled`, `separator`, `items` (submenu). |
+| `popup`  | `boolean`    | Renders as an overlay opened with `toggle(event)`.                         |
+| `id`     | `string`     | Element id referenced by `aria-controls`.                                  |
+
+## Events and methods
+
+| API                      | Description                                            |
+| ------------------------ | ------------------------------------------------------ |
+| `toggle(event)`          | Opens or closes the menu anchored to the event target. |
+| `show(event)` / `hide()` | Explicit open/close.                                   |
+| `show` / `hide` events   | Emitted when the overlay opens or closes.              |
+
+## Slots
+
+| Slot            | Description                              |
+| --------------- | ---------------------------------------- |
+| `item`          | Custom item template (`item` slot prop). |
+| `start` / `end` | Content before or after the list.        |
+
+## States and behavior
+
+- Hover and focus highlight rows with the preset's highlight background.
+- Separators create visual grouping; disabled items remain visible but cannot be activated.
+- Escape closes the menu; arrow keys move between items; Enter/Space activate.
+
+## Accessibility
+
+- Mark the trigger with `aria-haspopup="menu"` and `aria-controls="<menu id>"`.
+- Menu items are focusable; provide clear labels for each command.
+- Do not put the only way to perform an action inside a hover-only menu.
+- Provide confirmation for destructive commands.
+
+## Best practices
+
+- Keep menus short and group related commands with separators.
+- Prefer visible buttons for primary actions; use menus for secondary collections.
+- Do not pass runtime-injected styling props (`dt`, `breakpoints`).

@@ -1,0 +1,211 @@
+/* Storybook preview chrome: mirrors Unas UI Soft Glass tokens without altering component styles. */
+html,
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-text);
+}
+
+body {
+  background: var(--ground);
+}
+
+.sb-show-main {
+  background: transparent;
+}
+
+.sb-show-main.sb-main-padded {
+  padding: 1.5rem;
+}
+
+.sbdocs-wrapper {
+  background: transparent !important;
+  padding: 2.5rem 1.5rem 4rem !important;
+}
+
+.sbdocs-content {
+  max-width: 1080px;
+  color: var(--ink);
+  font-family: var(--f-text);
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4 {
+  color: var(--ink);
+  font-family: var(--f-text);
+  letter-spacing: -0.01em;
+}
+
+.sbdocs h1 {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.05;
+}
+
+.sbdocs h2 {
+  margin-top: 2.4rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sbdocs h3 {
+  margin-top: 1.8rem;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sbdocs p,
+.sbdocs li {
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.sbdocs a {
+  color: var(--now);
+}
+
+.sbdocs code {
+  font-family: var(--f-mono);
+}
+
+.sbdocs :not(pre) > code {
+  padding: 0.12em 0.38em;
+  border-radius: 6px;
+  background: var(--sg-well);
+  color: var(--ink);
+  font-size: 0.88em;
+}
+
+.sbdocs pre,
+.sbdocs .docblock-source {
+  border: 1px solid var(--rule-soft) !important;
+  border-radius: var(--r-m) !important;
+  background: var(--sg-solid) !important;
+  box-shadow: var(--sg-solid-shadow);
+}
+
+.sbdocs .docblock-source pre {
+  background: transparent !important;
+}
+
+.sbdocs table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sbdocs th,
+.sbdocs td {
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink-2);
+}
+
+.sbdocs th {
+  color: var(--ink);
+}
+
+.sbdocs .docblock-preview,
+.sbdocs .sbdocs-preview {
+  border-radius: var(--r-l);
+  border: 1px solid var(--rule-soft);
+  background: transparent !important;
+  box-shadow: var(--sg-solid-shadow);
+  overflow: hidden;
+}
+
+.sbdocs .docblock-preview .docs-story {
+  background: transparent;
+}
+
+.sbdocs .sbdocs-preview .docs-story {
+  background: transparent !important;
+}
+
+.docs-story > div:nth-child(2) {
+  background: transparent !important;
+}
+
+.sb-anchor {
+  color: var(--ink-3);
+}
+
+/* Docs page backdrop: same palette as the ambient light ground, kept subtle for reading. */
+.sbdocs-wrapper {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      120% 90% at 100% 0%,
+      color-mix(in srgb, var(--sage) 15%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 80% at 0% 100%,
+      color-mix(in srgb, var(--sand) 14%, transparent),
+      transparent 55%
+    ),
+    var(--ground) !important;
+}
+
+/* Theme switch on the docs story container */
+:root.unas-dark .sbdocs-wrapper {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(86, 104, 98, 0.2), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(226, 164, 96, 0.1), transparent 55%), var(--ground) !important;
+}
+
+/* Story canvas helpers used by documentation pages. */
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.sb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.sb-panel {
+  padding: 20px 22px;
+}
+
+.sb-caption {
+  color: var(--ink-3);
+  font-size: var(--t-s);
+}
+
+.sb-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sb-swatch-chip {
+  height: 56px;
+  border-radius: var(--r-m);
+  box-shadow: inset 0 0 0 0.5px var(--rule);
+}
+
+.sb-code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-m);
+  background: var(--sg-well);
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  overflow-x: auto;
+}

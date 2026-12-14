@@ -1,0 +1,87 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Checkbox.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Checkbox
+
+PrimeVue `Checkbox` in binary mode dresses a circular control with a graphite checked state, an
+ivory check icon and a control border that meets WCAG 1.4.11 contrast.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Checkbox from 'primevue/checkbox'
+
+const done = ref(false)
+</script>
+
+<template>
+  <span class="inline">
+    <Checkbox v-model="done" binary input-id="task-done" />
+    <label for="task-done">Mark as done</label>
+  </span>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Checked
+
+<Canvas of={Stories.Checked} />
+
+### Indeterminate
+
+<Canvas of={Stories.Indeterminate} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Disabled and checked
+
+<Canvas of={Stories.DisabledChecked} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property                   | Type                   | Description                                           |
+| -------------------------- | ---------------------- | ----------------------------------------------------- |
+| `modelValue`               | `boolean \| unknown[]` | Checked state; with `binary` it is a boolean.         |
+| `binary`                   | `boolean`              | Boolean model instead of an array of selected values. |
+| `inputId`                  | `string`               | Id of the hidden native input, used by `<label for>`. |
+| `indeterminate`            | `boolean`              | Displays the indeterminate dash.                      |
+| `disabled`                 | `boolean`              | Disables interaction.                                 |
+| `trueValue` / `falseValue` | `unknown`              | Optional custom values in binary mode.                |
+
+## Events
+
+| Event               | Payload                | Description                     |
+| ------------------- | ---------------------- | ------------------------------- |
+| `update:modelValue` | `boolean \| unknown[]` | Emitted when the state changes. |
+| `change`            | event                  | Native change event.            |
+
+## Variants and states
+
+- Unchecked, checked, indeterminate, disabled (checked and unchecked).
+- Focus-visible applies the preset sage focus ring.
+- The border uses `--sg-control-border` (at least 3:1 against the surface).
+
+## Accessibility
+
+- Always pair the checkbox with a visible label using `input-id` and `<label for>`, or provide an
+  `aria-label` when a label is visually impossible.
+- The control is a native checkbox input with the visual box drawn by the preset.
+- In task lists, keep the label as the clickable row label and maintain at least 44 px row height.
+
+## Best practices
+
+- Use checkboxes for independent boolean choices; use `ToggleSwitch` for instant settings that
+  apply immediately.
+- Avoid changing meaning based only on colour; the check icon and indeterminate dash carry state.

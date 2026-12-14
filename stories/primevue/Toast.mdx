@@ -1,0 +1,78 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Toast.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Toast
+
+PrimeVue `Toast` displays transient notifications dressed by the preset for the `secondary`
+severity: glass surface, 18 px radius, floating shadow and a close button. The Unas UI runtime
+installs the Toast service and registers the component styles.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import Toast from 'primevue/toast'
+import { useToast } from 'primevue/usetoast'
+
+const toast = useToast()
+
+function notify() {
+  toast.add({
+    severity: 'secondary',
+    summary: 'Changes saved',
+    detail: 'Your workspace was updated.',
+    life: 4500,
+  })
+}
+</script>
+
+<template>
+  <Button label="Save" @click="notify" />
+  <Toast position="bottom-center" />
+</template>
+```
+
+## Interactive example
+
+<Canvas of={Stories.Interactive} />
+
+## Key properties
+
+| Property   | Type                                                                                                          | Description                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| `position` | `'top-right' \| 'top-center' \| 'top-left' \| 'bottom-right' \| 'bottom-center' \| 'bottom-left' \| 'center'` | Screen position of the toast container.             |
+| `group`    | `string`                                                                                                      | Optional group name to target messages and removal. |
+
+## Service API
+
+| Method                          | Description                                                                             |
+| ------------------------------- | --------------------------------------------------------------------------------------- |
+| `useToast().add(message)`       | Adds a message: `severity: 'secondary'`, `summary`, `detail`, `life`, optional `group`. |
+| `useToast().removeGroup(group)` | Removes all messages in a group (useful for undo actions).                              |
+
+## Slots
+
+| Slot      | Description                                                                                 |
+| --------- | ------------------------------------------------------------------------------------------- |
+| `message` | Custom message template receiving the `message` object (for example to add an undo button). |
+
+## Accessibility and behavior
+
+- Toasts are live regions announced by screen readers; keep summaries concise and put details in
+  `detail`.
+- Use `severity: 'secondary'` for neutral feedback in the Soft Glass palette. Reserve `error`
+  style for real failures if your application extends the preset.
+- The close button has an accessible label from the runtime labels (`labels.primevue.ariaClose`).
+- Provide a reasonable `life` (about 4.5–6 s) and allow manual dismissal.
+
+## Best practices
+
+- **Wrap notifications in an application service.** Unas UI does not export a toast service from
+  its public entry: raw usage does not bind a message to its origin context. Create a small
+  composable (for example `useNotify()`) that owns summary/detail formatting and undo actions.
+- Prefer inline status for persistent results; use toasts for transient confirmations.
+- Never put the only copy of critical information in a toast.
+- Keep one toast region and one position across the application.

@@ -1,0 +1,50 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './InputIcon.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue InputIcon
+
+`InputIcon` is a companion component of PrimeVue `IconField`. It places a Lucide icon inside the
+field at the leading edge and inherits the preset's muted icon colour and alignment.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import InputText from 'primevue/inputtext'
+import { Mail } from 'lucide-vue-next'
+</script>
+
+<template>
+  <IconField>
+    <InputIcon>
+      <Mail :size="15" :stroke-width="1.6" aria-hidden="true" />
+    </InputIcon>
+    <InputText type="email" placeholder="name@example.com" aria-label="Email address" fluid />
+  </IconField>
+</template>
+```
+
+## Example
+
+<Canvas of={Stories.InsideIconField} />
+
+## Properties and slots
+
+`InputIcon` exposes a default slot for the icon. It has no events and must be used inside an
+`IconField` immediately before the input.
+
+## Accessibility
+
+- The icon is decorative: add `aria-hidden="true"` (as in the example).
+- The input retains its own accessible name through `SgField` or `aria-label`.
+- Do not place interactive or informative content only inside the icon.
+
+## Best practices
+
+- Use Lucide icons at 15 px with `stroke-width="1.6"`.
+- One icon per field; avoid both a leading and a trailing icon unless one is an action button
+  with its own accessible name.

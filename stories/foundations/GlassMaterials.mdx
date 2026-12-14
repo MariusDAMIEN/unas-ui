@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './GlassMaterials.stories'
+
+<Meta of={Stories} />
+
+# Glass &amp; Materials
+
+Soft Glass defines four surface materials. Each maps to CSS tokens for background, blur,
+saturation and shadow, so reduced transparency and theme changes propagate automatically.
+
+| Material     | Class / `SgSurface` prop                      | Description                                                           | Usage                          |
+| ------------ | --------------------------------------------- | --------------------------------------------------------------------- | ------------------------------ |
+| Glass        | `sg-glass` / `material="glass"`               | Translucent ivory with 30 px blur and 175% saturation; lifted shadow. | Navigation, tiles, queues.     |
+| Strong glass | `sg-glass-strong` / `material="glass-strong"` | Denser translucent surface with floating shadow.                      | Menus and mobile drawer.       |
+| Solid        | `sg-solid` / `material="solid"`               | Mostly opaque reading surface with soft blur and hairline shadow.     | Dense content, tables, forms.  |
+| Well         | `sg-well` / `material="well"`                 | Recessed graphite wash without blur.                                  | Inputs, chips, compact blocks. |
+
+## Key material tokens
+
+| Token               | Light       | Dark        |
+| ------------------- | ----------- | ----------- |
+| `--sg-glass`        | `#f8f7f38f` | `#22282585` |
+| `--sg-glass-strong` | `#f8f7f3bd` | `#1e2421bd` |
+| `--sg-solid`        | `#fcfbf8db` | `#1c221fd6` |
+| `--sg-well`         | `#29342e0e` | `#ffffff0f` |
+| `--sg-active`       | `#fffffff0` | `#ffffff26` |
+| `--sg-blur`         | `30px`      | `30px`      |
+| `--sg-saturate`     | `175%`      | `175%`      |
+
+## Live materials
+
+<Canvas of={Stories.Live} />
+
+## Reduced transparency
+
+When the runtime resolves `reduceTransparency` to true, the `sg-reduce-transparency` class on
+`<html>` makes every surface, overlay, control and tooltip opaque and removes backdrop filters.
+The same preference applies to PrimeVue overlays.
+
+## Best practices
+
+- Use glass for floating or navigational surfaces over ambient light; use solid for reading.
+- Do not place body text directly on busy backgrounds; place it on a solid surface or well.
+- Animations and overlays should use the shared `sg-fade` and `sg-rise` motion tokens.
+- Always test both transparency modes when introducing custom surfaces.

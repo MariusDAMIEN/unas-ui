@@ -1,0 +1,117 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Button.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Button
+
+PrimeVue `Button` is the single button system of Unas UI. `UnasSoftGlass` dresses its primary,
+secondary, warning and text variants, rounded pills, sizes and loading state with the Soft Glass
+palette and focus ring.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import { Plus } from 'lucide-vue-next'
+</script>
+
+<template>
+  <Button label="Confirm" />
+  <Button label="Save draft" severity="secondary" />
+  <Button label="Archive" severity="warn" />
+  <Button label="Cancel" severity="secondary" text />
+  <Button label="Add item" rounded>
+    <template #icon><Plus :size="16" :stroke-width="1.6" aria-hidden="true" /></template>
+  </Button>
+</template>
+```
+
+## Examples
+
+### Primary
+
+<Canvas of={Stories.Primary} />
+
+### Secondary
+
+<Canvas of={Stories.Secondary} />
+
+### Warning
+
+<Canvas of={Stories.Warn} />
+
+### Text
+
+<Canvas of={Stories.Text} />
+
+### Rounded
+
+<Canvas of={Stories.Rounded} />
+
+### Small
+
+<Canvas of={Stories.Small} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Loading
+
+<Canvas of={Stories.Loading} />
+
+### With icon
+
+<Canvas of={Stories.WithIcon} />
+<Controls of={Stories.Primary} />
+
+## Key properties
+
+| Property   | Type                                                                                  | Description                                                                                     |
+| ---------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `label`    | `string`                                                                              | Visible button text.                                                                            |
+| `severity` | `'primary' \| 'secondary' \| 'warn' \| 'danger' \| 'success' \| 'info' \| 'contrast'` | Preset fully dresses primary, secondary and warn; other severities fall back to Aura semantics. |
+| `rounded`  | `boolean`                                                                             | Pill-shaped button (999 px radius).                                                             |
+| `text`     | `boolean`                                                                             | Text-only button without a surface.                                                             |
+| `outlined` | `boolean`                                                                             | Outlined variant.                                                                               |
+| `size`     | `'small' \| 'large'`                                                                  | Small buttons use 13 px text and tighter padding.                                               |
+| `disabled` | `boolean`                                                                             | Prevents interaction.                                                                           |
+| `loading`  | `boolean`                                                                             | Shows a spinner and disables interaction.                                                       |
+| `type`     | `'button' \| 'submit' \| 'reset'`                                                     | Native button type (default `button`).                                                          |
+
+## Events and slots
+
+| Event   | Description         |
+| ------- | ------------------- |
+| `click` | Native click event. |
+
+| Slot          | Description                                          |
+| ------------- | ---------------------------------------------------- |
+| default       | Label content when not using `label`.                |
+| `icon`        | Leading icon (use Lucide with `stroke-width="1.6"`). |
+| `loadingicon` | Optional custom spinner.                             |
+
+## Variants and states
+
+- **Primary**: graphite ink surface, ivory text (light) / stone surface, dark text (dark).
+- **Secondary**: translucent white (light) or translucent white overlay (dark).
+- **Warn**: sand surface with high-contrast text.
+- **Text**: no surface until hover.
+- **Hover / active / focus-visible**: preset colours and 2 px sage focus ring.
+- **Disabled / loading**: reduced emphasis and no interaction.
+
+## Accessibility
+
+- Use the real `Button` from PrimeVue; it renders a native `<button>`.
+- Icon-only buttons require an `aria-label`.
+- Use `severity="warn"` for consequential actions, not red unless reporting an error.
+- Do not rely on colour alone; labels should be clear verbs.
+- Focus rings are provided by the preset; keep them visible.
+
+## Best practices
+
+- Place one primary action per area; use `secondary` for supporting actions and `text` for cancel.
+- Prefer concise labels (1–3 words).
+- Avoid PrimeVue's `dt` or `breakpoints` props (they inject runtime styles blocked by strict CSP).

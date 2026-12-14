@@ -1,0 +1,46 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Iconography.stories'
+
+<Meta of={Stories} />
+
+# Iconography
+
+Unas UI uses [Lucide](https://lucide.dev/) icons through the `lucide-vue-next` dependency bundled
+with the package. Icons are inline SVG and inherit `currentColor`.
+
+## Conventions
+
+| Aspect        | Convention                                                                             |
+| ------------- | -------------------------------------------------------------------------------------- |
+| Stroke width  | `1.6` for interface icons; slightly bolder only for large decorative marks.            |
+| Sizes         | 15–17 px in dense controls and navigation, 18–20 px in chips and headers.              |
+| Container     | Use `SgIconChip` (28, 30, 32 or 42 px) for module and navigation icons.                |
+| Colour        | Inherit `--ink-2` by default; active chips use `--ink` background and `--on-ink` icon. |
+| Accessibility | Mark decorative icons `aria-hidden="true"`; icon-only buttons need an `aria-label`.    |
+
+## Live icons
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { Sparkles } from 'lucide-vue-next'
+import { SgIconChip } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgIconChip :size="32" tone="ink">
+    <Sparkles :size="16" :stroke-width="1.6" />
+  </SgIconChip>
+</template>
+```
+
+## Best practices
+
+- Do not import a second icon library; stay with Lucide for visual consistency.
+- Pair icons with visible text whenever possible.
+- Keep icon-only controls at least 38–44 px square so they remain comfortable touch targets.
+- Icon chips are decorative (`aria-hidden="true"`); ensure the surrounding control has an
+  accessible name.

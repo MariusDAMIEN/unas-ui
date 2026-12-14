@@ -1,0 +1,50 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Introduction" />
+
+# Unas UI
+
+**Open source. Timeless design.**
+
+Unas UI is a compact, durable design system for Vue 3 applications, built on PrimeVue 4.5.5 and
+TypeScript. It provides the **Soft Glass** visual language: warm ivory and stone surfaces,
+graphite ink, sage accents and sand attention marks, with translucent materials, restrained motion
+and careful accessibility defaults.
+
+<Source language="ts" code={`import { UNAS_UI_VERSION } from '@unas-ui/core'
+
+console.log(UNAS_UI_VERSION) // '0.1.0'`} />
+
+## What is included
+
+| Layer              | Description                                                                                                                  |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Unas UI components | Eleven `Sg*` Vue components for application frames, navigation, fields, facts, status marks and surfaces.                    |
+| Host runtime       | `createSoftGlass()` installs PrimeVue, Toast and Tooltip, manages theme and accessibility preferences, and persists choices. |
+| Design tokens      | CSS custom properties for colors, materials, elevation, radii, typography, spacing and motion, with light and dark themes.   |
+| Self-hosted fonts  | Geist Variable, Geist Mono Variable and Instrument Serif bundled with the package. No external font service is contacted.    |
+| PrimeVue preset    | `UnasSoftGlass` dresses a documented catalog of PrimeVue controls with build-time generated CSS.                             |
+| Utilities          | WCAG contrast helpers, label overrides and the public component catalog.                                                     |
+
+## Status
+
+Version **0.1.0** is an early public release. The API is usable and tested but may evolve before
+1.0.0; breaking changes in minor releases are documented in the changelog.
+
+The `@unas-ui/core` package is **not yet published to npm**. Until the npm publication becomes
+effective, install it from the GitHub release tarball or directly from the repository tag (see
+**Installation**).
+
+## Core principles
+
+- **Timeless over trendy** — calm surfaces, generous radii and restrained motion.
+- **Shape as well as colour** — statuses, facts and marks never rely on colour alone.
+- **Accessible defaults** — focus rings, keyboard patterns, reduced motion and reduced transparency.
+- **Vue 3 native** — no multi-framework abstraction; tokens, runtime and components are built for Vue.
+- **Presentation only** — components contain no routing, API calls, authentication or business rules.
+
+## Repository
+
+Source code, issues and releases live at
+[github.com/MariusDAMIEN/unas-ui](https://github.com/MariusDAMIEN/unas-ui).
+Unas UI is released under the MIT License.

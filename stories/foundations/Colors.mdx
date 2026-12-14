@@ -1,0 +1,50 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Colors.stories'
+
+<Meta of={Stories} />
+
+# Colors
+
+Unas UI separates **brand constants** (raw palette values used for illustration and brand
+identity) from **semantic roles** (tokens that components consume). Semantic roles are themed:
+each one has a light value on `:root` and a dark value on `:root.unas-dark`.
+
+## Brand constants
+
+| Token        | Light value | Role                                             |
+| ------------ | ----------- | ------------------------------------------------ |
+| `--ivory`    | `#f8f7f3`   | Warm paper, used for text on ink and highlights. |
+| `--stone`    | `#e7e8e2`   | Neutral vessel between ivory and graphite.       |
+| `--graphite` | `#29342e`   | Primary ink and primary action surface.          |
+| `--sage`     | `#788e83`   | Present, focus and confirmation accent.          |
+| `--sand`     | `#d7b99b`   | Attention marks and warning surfaces.            |
+
+## Semantic roles
+
+| Token                                                                       | Purpose                                      |
+| --------------------------------------------------------------------------- | -------------------------------------------- |
+| `--ink`, `--ink-2`, `--ink-3`                                               | Primary, secondary and metadata text.        |
+| `--now`, `--now-line`, `--now-wash`                                         | Focus ring, active line and selection wash.  |
+| `--attn`, `--attn-mark`, `--attn-wash`                                      | Attention text, marker and soft highlight.   |
+| `--fault`, `--fault-wash`                                                   | Error text and wash.                         |
+| `--ground`, `--sheet`, `--rule`, `--rule-soft`                              | Page backdrop, sheets and hairline dividers. |
+| `--sg-glass`, `--sg-glass-strong`, `--sg-solid`, `--sg-well`, `--sg-active` | Material surfaces.                           |
+| `--chip`, `--chip-strong`, `--on-ink`, `--hover-glass`                      | Chips, text on ink and hover washes.         |
+
+## Live palette and contrast
+
+<Canvas of={Stories.Live} />
+
+## Accessibility
+
+- Body text targets WCAG 2.2 AA **4.5:1**; graphical elements and large text target **3:1**.
+- The contrast table above is computed live with the exported `@unas-ui/core/contrast` helpers.
+- Status is never encoded by colour alone: use `SgMark`, `SgFact` or text alongside colour.
+- Check both themes when overriding tokens, and remember translucent tokens are composited over
+  the ground.
+
+## Best practices
+
+- Consume semantic roles in application code, not brand constants.
+- Override tokens on `:root` and `:root.unas-dark` after `@unas-ui/core/style.css`.
+- Keep error colour reserved for errors; use `--attn` for decisions awaiting review.

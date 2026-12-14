@@ -1,0 +1,92 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './InputText.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue InputText
+
+PrimeVue `InputText` is the standard text input dressed by `UnasSoftGlass`: translucent form
+field, 12 px radius, sage focus border, explicit invalid styling and disabled state.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import InputText from 'primevue/inputtext'
+import { SgField } from '@unas-ui/core'
+
+const value = ref('')
+</script>
+
+<template>
+  <SgField v-slot="{ id, describedby }" label="Project name" hint="Shown in navigation.">
+    <InputText :id="id" v-model="value" :aria-describedby="describedby" fluid />
+  </SgField>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### With value
+
+<Canvas of={Stories.WithValue} />
+
+### Invalid
+
+<Canvas of={Stories.Invalid} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Fluid
+
+<Canvas of={Stories.Fluid} />
+
+### Inside SgField
+
+<Canvas of={Stories.InsideField} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property      | Type      | Description                                         |
+| ------------- | --------- | --------------------------------------------------- |
+| `modelValue`  | `string`  | Input value, bound with `v-model`.                  |
+| `id`          | `string`  | Id for `<label for>` from `SgField`.                |
+| `type`        | `string`  | Native input type (`text`, `email`, `password`, …). |
+| `placeholder` | `string`  | Placeholder text; not a substitute for a label.     |
+| `disabled`    | `boolean` | Disables the input.                                 |
+| `invalid`     | `boolean` | Applies the invalid border and state.               |
+| `fluid`       | `boolean` | Fills the width of its container.                   |
+
+## Events
+
+| Event                      | Description                   |
+| -------------------------- | ----------------------------- |
+| `update:modelValue`        | Emitted as the value changes. |
+| `input` / `focus` / `blur` | Native input events.          |
+
+## States and variants
+
+- Default, filled with value, hover, focus, invalid, disabled.
+- With `IconField`/`InputIcon` for leading icons.
+- In dark theme backgrounds and borders switch to translucent light layers.
+
+## Accessibility
+
+- Always provide a visible label through `SgField` or an `aria-label`.
+- Wire `aria-describedby` and `aria-invalid` from `SgField`'s slot.
+- Use `invalid` together with an error message, not colour alone.
+- Do not use placeholders as labels; they disappear when typing and have low contrast.
+
+## Best practices
+
+- Use `fluid` inside grid/flex layouts and fixed widths only for short values.
+- Validate on blur or submit; announce errors through `SgField`.
+- Avoid passing `dt` or `breakpoints` (runtime styles conflict with strict CSP).

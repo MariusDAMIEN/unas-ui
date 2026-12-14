@@ -1,0 +1,42 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './BordersRadius.stories'
+
+<Meta of={Stories} />
+
+# Borders &amp; Radius
+
+Soft Glass uses generous radii and delicate hairlines. Stateful controls (such as the checkbox
+and switch) use a higher-contrast border to satisfy WCAG 1.4.11 non-text contrast.
+
+## Radius scale
+
+| Token    | Value | Usage                                 |
+| -------- | ----- | ------------------------------------- |
+| `--r-s`  | 10 px | Small chips and compact elements.     |
+| `--r-m`  | 14 px | Wells, inputs and small cards.        |
+| `--r-l`  | 20 px | Cards, panels and surfaces.           |
+| `--r-xl` | 26 px | Navigation rail, dialogs and drawers. |
+
+`SgSurface` exposes the radius scale through its `radius` prop (`s`, `m`, `l`, `xl`). `SgIconChip`
+uses size-specific radii (9, 9, 10 and 13 px) or a circle with the `round` prop.
+
+## Border tokens
+
+| Token                       | Purpose                                             |
+| --------------------------- | --------------------------------------------------- |
+| `--rule`                    | Standard divider hairline (`#29342e1f` light).      |
+| `--rule-soft`               | Subtle separator (`#29342e12` light).               |
+| `--sg-rim`                  | Inset light rim used on glass surfaces.             |
+| `--sg-control-border`       | Stateful control border with at least 3:1 contrast. |
+| `--sg-control-border-hover` | Hover state of the control border.                  |
+
+## Live specimens
+
+<Canvas of={Stories.Live} />
+
+## Best practices
+
+- Do not mix arbitrary radii inside a view; choose from the scale.
+- Use full pills (`999px`) only for counters, pills and avatar shapes.
+- PrimeVue controls keep their own preset radii (6–22 px) aligned with the scale.
+- Borders on decorative surfaces are hairlines; never rely on a hairline to communicate state.

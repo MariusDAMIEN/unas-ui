@@ -9,3 +9,4 @@ coverage/
 *.tgz
 examples/**/dist/
 examples/**/node_modules/
+storybook-static/

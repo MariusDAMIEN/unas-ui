@@ -1,0 +1,64 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgKbd.stories'
+
+<Meta of={Stories} />
+
+# SgKbd
+
+`SgKbd` displays a keyboard shortcut. The special key `mod` renders **⌘** on Apple platforms and
+**Ctrl** elsewhere, and provides the matching spoken label.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgKbd } from '@unas-ui/core'
+</script>
+
+<template>
+  <span>Open search <SgKbd keys="mod+K" /></span>
+  <span>Close <SgKbd keys="Escape" /></span>
+</template>
+```
+
+## Properties
+
+| Property | Type     | Default      | Description                                                         |
+| -------- | -------- | ------------ | ------------------------------------------------------------------- |
+| `keys`   | `string` | — (required) | Sequence separated by `+`. Use `mod` for the platform modifier key. |
+
+## Events and slots
+
+`SgKbd` emits no events and exposes no slots.
+
+## Examples
+
+### Command palette
+
+<Canvas of={Stories.CommandPalette} />
+
+### Escape
+
+<Canvas of={Stories.Escape} />
+
+### Shift + mod + P
+
+<Canvas of={Stories.ShiftModP} />
+<Controls of={Stories.CommandPalette} />
+
+## Platform detection
+
+Platform detection reads `navigator.userAgentData.platform` first, then `navigator.platform`,
+matching `mac`, `iphone`, `ipad` and `ipod` case-insensitively. In non-browser environments it
+falls back to `Ctrl`.
+
+## Accessibility
+
+The visible glyphs are `aria-hidden="true"`; a visually hidden span provides the spoken sequence
+(for example "Command K" or "Control K"). Keep the wording around the shortcut meaningful.
+
+## Best practices
+
+- Use `mod` instead of hardcoding `Ctrl` or `⌘` so the display matches the user's platform.
+- Keep sequences short; move complex shortcuts to a help panel.
+- Pair shortcuts with the actual key handler in your application; `SgKbd` is display-only.

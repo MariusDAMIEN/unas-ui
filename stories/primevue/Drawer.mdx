@@ -1,0 +1,89 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Drawer.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Drawer
+
+PrimeVue `Drawer` is a docked side panel dressed by the preset. Right drawers float with a 12 px
+margin and 26 px radius; all positions share the glass overlay surface and floating shadow.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from 'primevue/button'
+import Drawer from 'primevue/drawer'
+
+const visible = ref(false)
+</script>
+
+<template>
+  <Button label="Open drawer" @click="visible = true" />
+  <Drawer
+    v-model:visible="visible"
+    position="right"
+    aria-labelledby="details-title"
+    :style="{ width: 'min(420px, 100vw - 24px)' }"
+  >
+    <template #header>
+      <h2 id="details-title">Item details</h2>
+    </template>
+    <p>Panel content.</p>
+    <template #footer>
+      <Button label="Confirm" @click="visible = false" />
+    </template>
+  </Drawer>
+</template>
+```
+
+## Examples
+
+### Right
+
+<Canvas of={Stories.Right} />
+
+### Left
+
+<Canvas of={Stories.Left} />
+<Controls of={Stories.Right} />
+
+## Key properties
+
+| Property          | Type                                     | Description                                                     |
+| ----------------- | ---------------------------------------- | --------------------------------------------------------------- |
+| `visible`         | `boolean`                                | Visibility, bound with `v-model:visible`.                       |
+| `position`        | `'right' \| 'left' \| 'top' \| 'bottom'` | Edge from which the drawer opens.                               |
+| `modal`           | `boolean`                                | Adds a mask and blocks background interaction (default `true`). |
+| `header`          | `string`                                 | Title text; or use the `header` slot with a labelled heading.   |
+| `dismissableMask` | `boolean`                                | Closes when clicking the mask.                                  |
+| `style`           | `object \| string`                       | Inline styles; use responsive width.                            |
+
+## Events
+
+| Event            | Description                                |
+| ---------------- | ------------------------------------------ |
+| `update:visible` | Emitted when the drawer requests to close. |
+| `show` / `hide`  | Emitted when the drawer opens or closes.   |
+
+## Slots
+
+| Slot     | Description                                                                  |
+| -------- | ---------------------------------------------------------------------------- |
+| `header` | Custom header; include a heading with an id referenced by `aria-labelledby`. |
+| default  | Panel body.                                                                  |
+| `footer` | Action row.                                                                  |
+
+## Accessibility
+
+- Give the drawer an accessible name with the `header` prop or `aria-labelledby`.
+- Escape closes the drawer when `closeOnEscape` is enabled (default).
+- Focus moves into the drawer on open and returns to the trigger on close.
+- Use drawers for secondary details and filters; use a dialog for focused decisions.
+
+## Responsive behavior
+
+Widths such as `min(420px, 100vw - 24px)` and `min(460px, 100vw - 24px)` keep a margin on phones.
+The preset adds a floating margin and radius for right drawers; other positions are flush to the
+edge. Content should scroll inside the drawer rather than expanding beyond the viewport.

@@ -1,0 +1,70 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './IconField.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue IconField
+
+`IconField` wraps an input and a PrimeVue `InputIcon` so an icon can sit inside a dressed form
+field. The input itself keeps the Soft Glass form field styling and focus ring.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
+import InputText from 'primevue/inputtext'
+import { Search } from 'lucide-vue-next'
+
+const query = ref('')
+</script>
+
+<template>
+  <IconField>
+    <InputIcon>
+      <Search :size="15" :stroke-width="1.6" aria-hidden="true" />
+    </InputIcon>
+    <InputText v-model="query" placeholder="Search projects" aria-label="Search" fluid />
+  </IconField>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+`IconField` has no visual props of its own in the catalog. Pass input props to the nested
+`InputText` and icon content to `InputIcon`.
+
+## Slots
+
+| Slot    | Description                                                     |
+| ------- | --------------------------------------------------------------- |
+| default | An `InputIcon` followed by an `InputText` (or input component). |
+
+## Events
+
+Events belong to the nested input (for example `update:modelValue`, `input`, `blur`).
+
+## Accessibility
+
+- The icon is decorative; mark it `aria-hidden="true"`.
+- Always label the input with a visible label (inside `SgField`) or an `aria-label`.
+- Ensure the icon does not reduce text contrast; the preset uses the muted ink icon colour.
+
+## Best practices
+
+- Use leading icons for search, email or URL fields, not for every input.
+- Keep the icon size at 15 px with a 1.6 stroke width.
+- Use `SgField` around the `IconField` to attach a label, hint and error message.

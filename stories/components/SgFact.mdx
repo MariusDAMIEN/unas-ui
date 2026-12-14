@@ -1,0 +1,96 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgFact.stories'
+
+<Meta of={Stories} />
+
+# SgFact
+
+`SgFact` displays a value with its **provenance status**. Status is read through shape as well as
+colour, spoken as hidden text, and shown in an accessible tooltip with the source. It never
+claims "verified" without a source.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgFact } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgFact value="21.4" unit="°C" status="verified" source="Sensor A" />
+  <SgFact value="5900" unit="kWh" status="toverify" source="Manual entry" />
+  <SgFact value="45" unit="k€" status="hypothesis" source="Projection model" />
+</template>
+```
+
+## Properties
+
+| Property    | Type                                       | Default      | Description                                             |
+| ----------- | ------------------------------------------ | ------------ | ------------------------------------------------------- |
+| `value`     | `string`                                   | — (required) | Displayed value.                                        |
+| `unit`      | `string`                                   | —            | Optional unit appended after a thin space (`&#8239;`).  |
+| `status`    | `'verified' \| 'toverify' \| 'hypothesis'` | — (required) | Provenance status.                                      |
+| `source`    | `string`                                   | —            | Provenance source shown in the tooltip and hidden text. |
+| `attention` | `boolean`                                  | `false`      | Applies `--attn` colour to the value.                   |
+| `size`      | `'m' \| 'l' \| 'xl'`                       | `'m'`        | Value size.                                             |
+
+## Events and slots
+
+`SgFact` emits no events and exposes no slots. The root is a `<button type="button">` that toggles
+the tooltip on click/tap.
+
+## Variants and states
+
+### Verified
+
+<Canvas of={Stories.Verified} />
+
+### To verify
+
+<Canvas of={Stories.ToVerify} />
+
+### Hypothesis
+
+<Canvas of={Stories.Hypothesis} />
+
+### Verified without a source
+
+A verified value without a source is displayed and announced as **to verify**.
+
+<Canvas of={Stories.VerifiedWithoutSource} />
+
+### Attention
+
+<Canvas of={Stories.Attention} />
+
+### Sizes
+
+<Canvas of={Stories.Large} />
+<Canvas of={Stories.ExtraLarge} />
+<Controls of={Stories.Verified} />
+
+## Status presentation rules
+
+| Status       | Visual treatment                                                                  | Hidden/spoken label   |
+| ------------ | --------------------------------------------------------------------------------- | --------------------- |
+| `verified`   | Roman value; tooltip shows status and source.                                     | "Verified · source"   |
+| `toverify`   | Underline in attention mark colour, 7 px sand dot; used when source is empty too. | "To verify · source"  |
+| `hypothesis` | Italic value, leading `≈`, dotted underline.                                      | "Hypothesis · source" |
+| `attention`  | Value colour becomes `--attn` while keeping its status shape.                     | unchanged             |
+
+## Accessibility
+
+- The control is a real button with a cursor-help style; its accessible name is the value,
+  unit, then status and source text.
+- The tooltip follows WCAG 1.4.13: appears on hover, focus or click/tap; hoverable with an
+  invisible 8 px bridge; Escape closes without moving focus; click/Enter toggles; positioned
+  inside the viewport with horizontal shift and automatic flip below.
+- On touch, hover/focus before click is tracked so the first tap opens the bubble.
+- Reduced transparency replaces the translucent tooltip with an opaque token background.
+
+## Best practices
+
+- Always provide a meaningful `source`; if the source is unknown use `toverify`.
+- Do not use `attention` as a substitute for status.
+- Keep values concise and units in `unit` rather than inside `value`.
+- For editable values, pair `SgFact` with a surrounding control rather than making it editable.

@@ -1,0 +1,82 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgAmbientLight.stories'
+
+<Meta of={Stories} />
+
+# SgAmbientLight
+
+`SgAmbientLight` paints a soft, atmospheric background on fixed canvas layers behind the
+interface: a blurred four-pane window projection, coloured sky and bounce glows, optional leaves,
+a vignette and a fine grain overlay. It is **purely decorative** and hidden from assistive
+technologies and print.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgAmbientLight } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgAmbientLight ambiance="dore" />
+  <main class="page">…</main>
+</template>
+```
+
+`SgAmbientLight` renders `position: fixed; inset: 0; z-index: 0; pointer-events: none;`. Place
+application content above it (for example inside `SgAppFrame`, which uses `z-index: 1`).
+
+## Properties
+
+| Property   | Type                               | Default  | Description                               |
+| ---------- | ---------------------------------- | -------- | ----------------------------------------- |
+| `ambiance` | `'dore' \| 'montagne' \| 'neutre'` | `'dore'` | Light atmosphere used in the light theme. |
+
+## Variants
+
+### Golden afternoon (`dore`)
+
+<Canvas of={Stories.GoldenAfternoon} />
+
+### Mountain light (`montagne`)
+
+<Canvas of={Stories.MountainLight} />
+
+### Neutral light (`neutre`)
+
+<Canvas of={Stories.NeutralLight} />
+
+### Evening (dark theme)
+
+In the dark theme the `ambiance` prop is ignored and a single warm evening lamp ambience is used.
+
+<Canvas of={Stories.Evening} />
+<Controls of={Stories.GoldenAfternoon} />
+
+## Events and slots
+
+`SgAmbientLight` emits no events and exposes no slots.
+
+## Behavior and performance
+
+- Two canvases are cross-faded over 0.7 s when `ambiance` or the theme changes, avoiding a flash
+  while repainting.
+- The canvas is painted at 20% of the window size and scaled by the browser; it repaints after
+  resize with a 160 ms debounce.
+- The grain is a cached 140 × 140 px data URL generated deterministically.
+- It paints nothing if a canvas 2D context is unavailable (for example in jsdom).
+
+## Accessibility
+
+- The wrapper has `aria-hidden="true"`; it never receives focus or pointer events.
+- Hidden in print via `@media print`.
+- Because it is decorative, do not place information in it.
+- Respect reduced motion: the canvas fade uses CSS transitions; the global reduced-motion rule
+  shortens them. Reduced transparency leaves the canvas painted but does not affect surfaces.
+
+## Best practices
+
+- Use one `SgAmbientLight` per application window, behind `SgAppFrame`.
+- Choose an ambience that matches the product context rather than switching it frequently.
+- Do not cover the canvas with heavy opaque fills; use glass and solid `SgSurface` materials to
+  benefit from the light.

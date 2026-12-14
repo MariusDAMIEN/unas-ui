@@ -1,0 +1,128 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Quick Start" />
+
+# Quick Start
+
+This example builds a minimal application shell with navigation, a field, a surface and a fact.
+It is the same pattern tested in the repository's `examples/vite-vue` consumer project.
+
+## 1. Install the package
+
+```bash
+npm install vue@^3.5.0 primevue@4.5.5 \
+  https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+```
+
+## 2. Configure the entry point
+
+```ts
+// main.ts
+import { createApp } from 'vue'
+import '@unas-ui/core/style.css'
+import { createSoftGlass } from '@unas-ui/core/host'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(createSoftGlass())
+app.mount('#app')
+```
+
+## 3. Compose a page
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from 'primevue/button'
+import {
+  SgAppFrame,
+  SgBrand,
+  SgFact,
+  SgField,
+  SgMark,
+  SgNavRail,
+  SgSurface,
+  useSoftGlass,
+  type NavGroup,
+} from '@unas-ui/core'
+
+const { choices, dark } = useSoftGlass()
+const navOpen = ref(false)
+const active = ref('overview')
+const name = ref('')
+
+const groups: NavGroup[] = [
+  { id: 'main', items: [{ id: 'overview', label: 'Overview', href: '#overview' }] },
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [{ id: 'fields', label: 'Fields', href: '#fields', count: 2 }],
+  },
+]
+</script>
+
+<template>
+  <SgAppFrame v-model:nav-open="navOpen">
+    <template #nav="{ close }">
+      <SgNavRail
+        v-model="active"
+        :groups="groups"
+        brand-label="MY APP"
+        @select="close"
+        @close="close"
+      >
+        <template #footer>
+          <Button
+            :label="dark ? 'Light theme' : 'Dark theme'"
+            severity="secondary"
+            size="small"
+            rounded
+            @click="choices.theme = dark ? 'light' : 'dark'"
+          />
+        </template>
+      </SgNavRail>
+    </template>
+    <template #bar>
+      <SgBrand label="MY APP" />
+    </template>
+
+    <section id="overview" class="page">
+      <h1 class="sg-title">Overview</h1>
+      <p class="sg-lead">A minimal application built with Unas UI.</p>
+
+      <SgSurface material="solid" class="panel">
+        <SgMark kind="done">Ready</SgMark>
+      </SgSurface>
+
+      <SgSurface id="fields" material="solid" class="panel">
+        <SgField v-slot="{ id, describedby }" label="Workspace name" hint="Shown in the sidebar.">
+          <input :id="id" v-model="name" :aria-describedby="describedby" />
+        </SgField>
+      </SgSurface>
+
+      <SgSurface material="solid" class="panel">
+        <SgFact value="21.4" unit="°C" status="verified" source="Sensor A" />
+      </SgSurface>
+    </section>
+  </SgAppFrame>
+</template>
+
+<style>
+.page {
+  display: grid;
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.panel {
+  padding: 20px;
+}
+</style>
+```
+
+## Next steps
+
+- Read **Configuration** to learn about runtime options and labels.
+- Read **Theming** to customize tokens and accessibility preferences.
+- Explore the **Components** section for each `Sg*` component and the **PrimeVue** section
+  for the dressed controls.

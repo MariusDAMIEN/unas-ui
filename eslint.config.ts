@@ -10,7 +10,13 @@ export default defineConfigWithVueTs(
     files: ['**/*.{vue,ts,mts,tsx}'],
   },
 
-  globalIgnores(['**/dist/**', '**/coverage/**', 'examples/**', 'node_modules/**']),
+  globalIgnores([
+    '**/dist/**',
+    '**/coverage/**',
+    'examples/**',
+    'node_modules/**',
+    'storybook-static/**',
+  ]),
 
   ...pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,

@@ -1,0 +1,93 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgSurface.stories'
+
+<Meta of={Stories} />
+
+# SgSurface
+
+`SgSurface` is a surface container combining one of four Soft Glass materials, a radius from the
+`--r-*` token scale and an `as` prop for semantic HTML. It fades in with the shared `sg-fade`
+animation.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgSurface } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgSurface material="solid" radius="l" as="section" class="panel">
+    <h2 class="sg-heading">Reading panel</h2>
+    <p>Dense content sits on a solid surface.</p>
+  </SgSurface>
+</template>
+
+<style scoped>
+.panel {
+  padding: 20px 22px;
+}
+</style>
+```
+
+## Properties
+
+| Property   | Type                                             | Default   | Description                                                                 |
+| ---------- | ------------------------------------------------ | --------- | --------------------------------------------------------------------------- |
+| `material` | `'glass' \| 'glass-strong' \| 'solid' \| 'well'` | `'glass'` | Material classes (`sg-glass`, `sg-glass-strong`, `sg-solid`, `sg-well`).    |
+| `radius`   | `'s' \| 'm' \| 'l' \| 'xl'`                      | `'l'`     | Radius from `--r-s` (10 px) to `--r-xl` (26 px).                            |
+| `as`       | `string`                                         | `'div'`   | Root element or component name (for example `section`, `article`, `aside`). |
+
+## Slots
+
+| Slot    | Description      |
+| ------- | ---------------- |
+| default | Surface content. |
+
+## Events
+
+`SgSurface` emits no events.
+
+## Materials
+
+### Glass
+
+<Canvas of={Stories.Glass} />
+
+### Glass strong
+
+<Canvas of={Stories.GlassStrong} />
+
+### Solid
+
+<Canvas of={Stories.Solid} />
+
+### Well
+
+<Canvas of={Stories.Well} />
+
+## Radii and semantic element
+
+<Canvas of={Stories.ExtraLargeRadius} />
+
+<Canvas of={Stories.SmallRadius} />
+
+<Canvas of={Stories.AsSection} />
+<Controls of={Stories.Glass} />
+
+## Accessibility
+
+- `SgSurface` is unstyled in terms of semantics; choose `as` so the element matches its role in
+  the document outline (`section`, `article`, `aside`, `nav`).
+- When using `as="section"`, give it an accessible name with `aria-labelledby` pointing to its
+  heading.
+- Surfaces are transparent to keyboard interaction; put interactive controls inside, not on the
+  surface itself.
+- Reduced transparency makes all materials opaque and removes backdrop filters.
+
+## Best practices
+
+- Use `glass` for floating/navigation surfaces, `solid` for reading, `well` for recessed blocks
+  and `glass-strong` for menus or the mobile drawer.
+- Add padding via your own class; `SgSurface` intentionally sets only material, radius and fade.
+- Prefer `radius="l"` for cards and `radius="xl"` for large containers.

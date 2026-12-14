@@ -1,0 +1,72 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Tooltip.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Tooltip
+
+The PrimeVue `Tooltip` directive (`v-tooltip`) is registered once by the Unas UI runtime via
+`createSoftGlass()`. It uses the same glass tooltip tokens as `SgFact`.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+</script>
+
+<template>
+  <Button
+    v-tooltip.top="'Copies the reference to the clipboard'"
+    label="Copy reference"
+    severity="secondary"
+  />
+  <Button
+    v-tooltip.bottom="{ value: 'Appears after a short delay', showDelay: 300, hideDelay: 120 }"
+    label="Delayed tooltip"
+    severity="secondary"
+  />
+</template>
+```
+
+Do not import the directive yourself: the runtime installed by `createSoftGlass()` registers it
+globally.
+
+## Examples
+
+### Top
+
+<Canvas of={Stories.Top} />
+
+### Bottom
+
+<Canvas of={Stories.Bottom} />
+
+### Left
+
+<Canvas of={Stories.Left} />
+<Controls of={Stories.Top} />
+
+## Directive options
+
+| Option / modifier                                               | Description                                    |
+| --------------------------------------------------------------- | ---------------------------------------------- |
+| `.top`, `.bottom`, `.left`, `.right`                            | Placement modifier; default is top.            |
+| string value                                                    | Tooltip text.                                  |
+| `{ value, disabled, showDelay, hideDelay, escape, fitContent }` | Object syntax for timing and behavior options. |
+
+## Accessibility
+
+- A tooltip supplements an accessible name; it never replaces it. Icon-only buttons still need
+  an `aria-label`.
+- PrimeVue associates the tooltip with the target via `aria-describedby` while shown and hides it
+  on Escape.
+- Tooltips appear on both hover and focus.
+- Do not place interactive elements or essential-only information inside a tooltip.
+
+## Best practices
+
+- Keep tooltip text short (one sentence, no markup).
+- Avoid tooltips on every control; use them for icon-only buttons or non-obvious details.
+- Do not use tooltips for validation errors; use `SgField` error text so it stays visible and
+  linked with `aria-describedby`.

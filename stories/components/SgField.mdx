@@ -1,0 +1,130 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgField.stories'
+
+<Meta of={Stories} />
+
+# SgField
+
+`SgField` binds a label, hint, error message, required state and invalid state to the native or
+composite control rendered in its default slot.
+
+## Usage
+
+### Native control
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import InputText from 'primevue/inputtext'
+import { SgField } from '@unas-ui/core'
+
+const name = ref('')
+</script>
+
+<template>
+  <SgField
+    v-slot="{ id, describedby, invalid }"
+    label="Workspace name"
+    hint="Shown in the sidebar."
+  >
+    <InputText
+      :id="id"
+      v-model="name"
+      :invalid="invalid"
+      :aria-invalid="invalid || undefined"
+      :aria-describedby="describedby"
+      fluid
+    />
+  </SgField>
+</template>
+```
+
+### Composite control
+
+PrimeVue Select renders its combobox as a `<span role="combobox">`; a `<label for>` cannot label
+it. Use `composite` and wire `aria-labelledby`:
+
+```vue
+<SgField
+  v-slot="{ labelId, describedby }"
+  label="Domain"
+  hint="Groups projects in navigation."
+  composite
+>
+  <Select
+    v-model="domain"
+    :options="domains"
+    :aria-labelledby="labelId"
+    :pt="{ label: { 'aria-describedby': describedby } }"
+    placeholder="Select a domain"
+    fluid
+  />
+</SgField>
+```
+
+## Properties
+
+| Property    | Type      | Default      | Description                                                 |
+| ----------- | --------- | ------------ | ----------------------------------------------------------- |
+| `label`     | `string`  | — (required) | Label text.                                                 |
+| `hint`      | `string`  | —            | Helper text linked through `aria-describedby`.              |
+| `error`     | `string`  | —            | Error message; also marks the field invalid.                |
+| `required`  | `boolean` | `false`      | Shows an asterisk and a visually hidden "(required)" label. |
+| `composite` | `boolean` | `false`      | Labels with `aria-labelledby` instead of `for`.             |
+
+## Slot props
+
+| Prop          | Type                  | Description                                                          |
+| ------------- | --------------------- | -------------------------------------------------------------------- |
+| `id`          | `string`              | Generated id for native controls (`:id`).                            |
+| `labelId`     | `string`              | Id of the label element for `aria-labelledby` on composite controls. |
+| `describedby` | `string \| undefined` | Space-separated hint and error ids for `aria-describedby`.           |
+| `invalid`     | `boolean`             | True when an error is present; wire to `invalid` / `aria-invalid`.   |
+
+## Events
+
+`SgField` emits no events.
+
+## Examples
+
+### Native input
+
+<Canvas of={Stories.NativeInput} />
+
+### With hint
+
+<Canvas of={Stories.WithHint} />
+
+### Required
+
+<Canvas of={Stories.Required} />
+
+### With error
+
+<Canvas of={Stories.WithError} />
+
+### Composite select
+
+<Canvas of={Stories.CompositeSelect} />
+
+### Interactive validation
+
+<Canvas of={Stories.InteractiveValidation} />
+<Controls of={Stories.NativeInput} />
+
+## Accessibility
+
+- Native controls receive a real `<label for>` matching the generated `id`.
+- Composite controls receive a label id; put `aria-labelledby` on the element carrying the
+  `role` (the PrimeVue combobox), and pass `describedby`/`invalid` to the same element.
+- Required fields show a visible asterisk (`aria-hidden`) plus hidden text read by screen readers.
+- Error text is linked through `aria-describedby` and styled with `--fault`; set `aria-invalid`
+  on the control when `invalid` is true.
+- Hints and errors remain visible regardless of focus so information does not depend on hover.
+
+## Best practices
+
+- Always spread `describedby` and `invalid` from the slot; do not hardcode ids.
+- Keep hints short and actionable; use errors for validation messages only.
+- Validate on blur or submit rather than on every keystroke to avoid noisy announcements.
+- Wrap each control with a visible label; placeholders are not labels.

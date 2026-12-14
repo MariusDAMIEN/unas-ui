@@ -1,0 +1,43 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Accessibility.stories'
+
+<Meta of={Stories} />
+
+# Accessibility
+
+Unas UI targets WCAG 2.2 AA defaults across tokens, components and the host runtime. Storybook
+also runs the accessibility addon against every story, available in the **Accessibility** panel.
+
+## Built-in guarantees
+
+| Area                 | Guarantee                                                                                                                                |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Focus                | Visible `:focus-visible` ring using `--now`, 2 px outline with 2 px offset.                                                              |
+| Contrast             | Semantic tokens are validated against 4.5:1 text and 3:1 graphical thresholds; control borders meet 3:1.                                 |
+| Status               | `SgMark` and `SgFact` encode status with shape, underline, italics and text, not colour alone.                                           |
+| Labels               | Component strings have English defaults, overridable through `createSoftGlass({ labels })`.                                              |
+| Navigation           | `SgAppFrame` implements the APG modal dialog pattern for the mobile drawer: inert background, focus trap, Escape to close, focus return. |
+| Facts                | `SgFact` tooltip follows WCAG 1.4.13 content on hover/focus, Escape dismissal, hoverable bubble and viewport clamping.                   |
+| Reduced motion       | `sg-reduce-motion` sets durations to zero and neutralizes animations and scroll behavior.                                                |
+| Reduced transparency | `sg-reduce-transparency` makes surfaces opaque and removes backdrop filters.                                                             |
+
+## Live demonstration
+
+<Canvas of={Stories.Live} />
+
+## Keyboard checklist
+
+- Tab reaches every interactive control in logical order.
+- Enter or Space activates buttons; Escape closes dialogs, drawers, menus, popovers and tooltips.
+- Arrow keys move through PrimeVue Select, Menu, SelectButton and Dialog focusable controls.
+- The skip link is the first focusable element in `SgAppFrame` and moves focus to the main region.
+- Focus returns to the opener when a modal drawer or dialog closes.
+
+## Writing accessible applications
+
+- Keep `SgField` wiring intact: pass `id` or `aria-labelledby`, `aria-describedby` and
+  `aria-invalid` from the slot to the actual control.
+- Give every dialog and drawer an accessible name (`header` prop or `aria-labelledby`).
+- Use `SgFact` status and source honestly; Unas UI never promotes a value to verified.
+- Do not remove focus outlines; customize `--now` if you need a different accent.
+- Test with keyboard only, a screen reader and at 200% zoom, in both themes.

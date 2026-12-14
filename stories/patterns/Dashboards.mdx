@@ -1,0 +1,47 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Dashboards.stories'
+
+<Meta of={Stories} />
+
+# Dashboards
+
+A calm overview composition: key figures with provenance, shape-coded status marks, a compact
+task queue and quiet controls. It is a generic composition of the Unas UI components with fictional
+content.
+
+<Canvas of={Stories.Default} />
+
+## Composition
+
+| Block       | Components                                            | Purpose                                            |
+| ----------- | ----------------------------------------------------- | -------------------------------------------------- |
+| Header      | `sg-title`, `sg-lead`, `SelectButton`, `SgKbd`        | Orientation and time range.                        |
+| Key figures | `SgSurface` solid, `SgFact`                           | Values with visible status and inspectable source. |
+| Health      | `SgSurface` solid, `SgMark`                           | Aggregate operational states with text labels.     |
+| To do       | `SgSurface` solid, `Checkbox`, `SgIconChip`, `Button` | Actionable queue with icons and status.            |
+
+## Content guidelines
+
+- Every number that has a source or an estimate uses `SgFact` with honest `status` and `source`.
+- Never display "verified" without a source; Unas UI renders it as "to verify" automatically.
+- Status marks carry words ("Needs review", "Failed") so colour is never the only signal.
+- Keep the dashboard scannable: one primary metric group, one status group, one action group.
+
+## Responsive behavior
+
+The grid uses `repeat(auto-fit, minmax(280px, 1fr))`; the task card spans two columns on wide
+screens and returns to a single column below 760 px. Task rows remain comfortable touch targets.
+
+## Accessibility
+
+- Use heading levels to structure the dashboard (`h1` page title, `h2` card titles).
+- Fact tooltips are keyboard accessible and dismissible with Escape.
+- Checkboxes have associated labels covering the whole row title.
+- Avoid auto-refreshing content that moves focus or interrupts screen readers; if live updates
+  are needed, announce changed summaries politely.
+
+## Best practices
+
+- Prefer fewer, better-chosen metrics over dense charts.
+- Keep interactive controls at the top of each block where users expect them.
+- Use glass surfaces sparingly in dashboards; solid surfaces support reading better.

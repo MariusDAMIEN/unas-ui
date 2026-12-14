@@ -1,0 +1,104 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgAppFrame.stories'
+
+<Meta of={Stories} />
+
+# SgAppFrame
+
+`SgAppFrame` is the application shell: a floating navigation column on the left, a sticky top bar
+and a main content region. Below **1000 px** the navigation becomes an accessible modal drawer
+following the WAI-ARIA APG dialog pattern.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgAppFrame, SgBrand, SgNavRail, type NavGroup } from '@unas-ui/core'
+
+const navOpen = ref(false)
+const active = ref('overview')
+const groups: NavGroup[] = [
+  { id: 'main', items: [{ id: 'overview', label: 'Overview', href: '#overview' }] },
+]
+</script>
+
+<template>
+  <SgAppFrame v-model:nav-open="navOpen" content-id="content" nav-label="Main navigation">
+    <template #nav="{ close }">
+      <SgNavRail
+        v-model="active"
+        :groups="groups"
+        brand-label="MY APP"
+        @select="close"
+        @close="close"
+      />
+    </template>
+    <template #bar>
+      <SgBrand label="MY APP" />
+    </template>
+
+    <main id="content">…</main>
+  </SgAppFrame>
+</template>
+```
+
+## Properties
+
+| Property           | Type      | Default                 | Description                                                                   |
+| ------------------ | --------- | ----------------------- | ----------------------------------------------------------------------------- |
+| `contentId`        | `string`  | `'content'`             | Id of the `<main>` region, used by the skip link. Exposed via `defineExpose`. |
+| `navLabel`         | `string`  | labels `mainNavigation` | Accessible name of the navigation landmark / dialog when the drawer is open.  |
+| `toggleLabel`      | `string`  | labels `openNavigation` | Accessible name of the drawer opener button.                                  |
+| `v-model:nav-open` | `boolean` | `false`                 | Controls the mobile drawer open state.                                        |
+
+## Events
+
+| Event            | Payload   | Description                                                     |
+| ---------------- | --------- | --------------------------------------------------------------- |
+| `update:navOpen` | `boolean` | Emitted when the drawer opens or closes via `v-model:nav-open`. |
+
+## Slots
+
+| Slot    | Props                   | Description                                                           |
+| ------- | ----------------------- | --------------------------------------------------------------------- |
+| `nav`   | `{ close: () => void }` | Navigation content, typically `SgNavRail`. Call `close` on selection. |
+| `bar`   | —                       | Content of the sticky top bar next to the mobile menu button.         |
+| default | —                       | Main content rendered inside `<main :id="contentId">`.                |
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Custom labels
+
+<Canvas of={Stories.CustomLabels} />
+<Controls of={Stories.Default} />
+
+## Responsive behavior
+
+- **Above 1000 px**: two-column grid with the navigation (`--plan-w` + 24 px) and the main region.
+- **At or below 1000 px**: the navigation becomes a fixed drawer sliding from the left with a
+  scrim, and the bar shows a round toggle button with a hamburger icon.
+- The sticky bar adds a glass background and hairline rule once the page scrolls past 4 px.
+- Page padding switches to safe-area-aware 16 px gutters on small screens.
+
+## Accessibility
+
+- A skip link is the first focusable element and targets `#contentId`.
+- When the drawer is closed it is `inert`; when open the rest of the frame is `inert` and the
+  navigation receives `role="dialog"` and `aria-modal="true"`.
+- Opening focuses the current page link (or the first focusable element); Tab and Shift+Tab are
+  trapped inside the drawer.
+- Escape closes the drawer only when focus is inside it or nowhere, so teleported overlays opened
+  from the navigation can consume Escape first.
+- Closing returns focus to the toggle button.
+
+## Best practices
+
+- Always pass `@select="close"` and `@close="close"` to the `SgNavRail` inside the `nav` slot.
+- Keep one `<main>` per page; supply a unique `contentId` if the page embeds several frames
+  (rare).
+- Use `toggleLabel` and `navLabel` to localize or match existing wording in your application.

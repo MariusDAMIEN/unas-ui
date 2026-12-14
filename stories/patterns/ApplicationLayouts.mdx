@@ -1,0 +1,47 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './ApplicationLayouts.stories'
+
+<Meta of={Stories} />
+
+# Application layouts
+
+A full-page layout composition: ambient light behind the shell, floating glass navigation, a
+sticky bar with contextual actions, and a content grid mixing glass, solid and well materials.
+
+<Canvas of={Stories.Default} />
+
+## Structure
+
+1. `SgAmbientLight` sets the atmospheric backdrop (hidden from assistive technologies and print).
+2. `SgAppFrame` owns the grid: navigation column, sticky bar and main region.
+3. `SgNavRail` provides navigation and a workspace selector via `SgSpaceButton`.
+4. The bar holds `SgBrand` and compact action buttons; the content uses `SgSurface` with the
+   material that matches its role.
+
+## Material choices
+
+| Area                    | Material               | Reason                                       |
+| ----------------------- | ---------------------- | -------------------------------------------- |
+| Navigation rail         | Glass                  | Floats over ambient light.                   |
+| Reading panels          | Solid                  | Comfortable for dense text and controls.     |
+| Recessed summary blocks | Well                   | Visually subordinate without another shadow. |
+| Menus, dialogs, drawer  | Strong glass / overlay | Float above content.                         |
+
+## Responsive behavior
+
+- Above 1000 px the rail is sticky with a floating margin; below 1000 px it becomes a drawer.
+- Content padding adapts with safe-area insets; grids collapse to one column.
+- Bar actions stay reachable next to the mobile menu button; avoid crowding the bar with more
+  than two or three compact actions.
+
+## Accessibility
+
+- One `<main>` region per page with `tabindex="-1"` for the skip link.
+- The top bar remains sticky but does not trap focus.
+- Decorative ambient light and icon-only controls use `aria-hidden` / `aria-label` respectively.
+
+## Best practices
+
+- Reserve the bar for global context (brand, current space, primary actions).
+- Keep page headers in the content region, not inside the bar.
+- Use the same layout across pages in an application for spatial predictability.

@@ -1,0 +1,135 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgNavRail.stories'
+
+<Meta of={Stories} />
+
+# SgNavRail
+
+`SgNavRail` is floating glass side navigation. The active entry carries a raised white pill that
+slides from one entry to the next. Below 1000 px it becomes a drawer when placed inside
+`SgAppFrame`, with a close button.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { Home, FileText } from 'lucide-vue-next'
+import { SgNavRail, type NavGroup } from '@unas-ui/core'
+
+const active = ref('overview')
+const groups: NavGroup[] = [
+  { id: 'main', items: [{ id: 'overview', label: 'Overview', icon: Home, href: '#overview' }] },
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [{ id: 'documents', label: 'Documents', icon: FileText, count: 3 }],
+  },
+]
+</script>
+
+<template>
+  <SgNavRail
+    v-model="active"
+    :groups="groups"
+    brand-label="MY APP"
+    @select="(item) => console.log(item.id)"
+    @close="() => {}"
+  />
+</template>
+```
+
+## Properties
+
+| Property     | Type             | Default                 | Description                                                        |
+| ------------ | ---------------- | ----------------------- | ------------------------------------------------------------------ |
+| `groups`     | `NavGroup[]`     | — (required)            | Navigation groups and items.                                       |
+| `label`      | `string`         | labels `mainNavigation` | Accessible name of the `<nav>` landmark.                           |
+| `brandLabel` | `string`         | `'UNAS'`                | Label for the default brand slot.                                  |
+| `inline`     | `boolean`        | `false`                 | Places the rail in the flow (demos) instead of sticky positioning. |
+| `v-model`    | `string \| null` | `null`                  | Id of the active entry.                                            |
+
+### `NavItem`
+
+| Field    | Type                     | Description                                         |
+| -------- | ------------------------ | --------------------------------------------------- |
+| `id`     | `string`                 | Unique identifier.                                  |
+| `label`  | `string`                 | Visible text.                                       |
+| `icon`   | `Component`              | Lucide icon component.                              |
+| `href`   | `string`                 | Renders an `<a>` link; otherwise a `<button>`.      |
+| `count`  | `number`                 | Pending actions counter in sand colour.             |
+| `total`  | `number`                 | Informative total in grey.                          |
+| `locked` | `boolean`                | Padlock icon and hidden "(restricted access)" text. |
+| `small`  | `boolean`                | Secondary, smaller entry (34 px).                   |
+| `attrs`  | `Record<string, string>` | Extra attributes on the list item.                  |
+
+### `NavGroup`
+
+| Field   | Type        | Description                                  |
+| ------- | ----------- | -------------------------------------------- |
+| `id`    | `string`    | Identifier, also used for `aria-labelledby`. |
+| `label` | `string`    | Optional group heading.                      |
+| `items` | `NavItem[]` | Entries in the group.                        |
+
+## Events
+
+| Event               | Payload                              | Description                                                         |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------- |
+| `update:modelValue` | `string \| null`                     | Emitted when an entry is chosen.                                    |
+| `select`            | `(item: NavItem, event: MouseEvent)` | Emitted on selection; a router-based host can intercept navigation. |
+| `close`             | —                                    | Emitted by the drawer close button.                                 |
+
+## Slots
+
+| Slot     | Description                                                                  |
+| -------- | ---------------------------------------------------------------------------- |
+| `brand`  | Replaces the default `SgBrand` in the rail header.                           |
+| `before` | Content between the header and the navigation (for example `SgSpaceButton`). |
+| `footer` | Content pinned to the bottom of the rail.                                    |
+
+## Examples
+
+### Inline
+
+<Canvas of={Stories.Inline} />
+
+### With slots
+
+<Canvas of={Stories.WithSlots} />
+
+### Active entry
+
+<Canvas of={Stories.ProjectsActive} />
+<Controls of={Stories.Inline} />
+
+## States and behavior
+
+- **Active**: raised pill (`--sg-active`, `--sg-press`), weight 600, `aria-current="page"`, icon
+  chip inverted to ink.
+- **Hover**: `--hover-glass` background on inactive entries.
+- **Count**: sand pill, visible number plus hidden " pending" suffix.
+- **Total**: grey informative number.
+- **Locked**: padlock plus hidden "(restricted access)"; the entry remains reachable to explain
+  why access is refused.
+- The pill position is measured with `ResizeObserver` and on active/group changes, animating with
+  the `--spring` curve over `--m-slow`.
+
+## Responsive behavior
+
+Inside `SgAppFrame` below 1000 px the rail becomes a fixed drawer (`width: min(300px, 100vw - 40px)`)
+with strong glass and a visible close button. `SgAppFrame` manages focus trapping, inert regions
+and Escape closing.
+
+## Accessibility
+
+- Uses `<nav :aria-label>` with grouped lists labelled by heading ids.
+- Active entry sets `aria-current="page"`; counters and lock state include visually hidden text.
+- Icons are decorative (`aria-hidden="true"`); each entry always has a text label.
+- Reduced motion removes the pill slide and drawer transitions.
+
+## Best practices
+
+- Always pass `@select="close"` and `@close="close"` when used in the `SgAppFrame` nav slot.
+- Prefer `href` entries for anchor navigation; use the `select` event for router navigation.
+- Keep group labels short and stable; use `small` for secondary or legacy tools.
+- Do not hide locked entries; keep them visible with explanation per the component contract.

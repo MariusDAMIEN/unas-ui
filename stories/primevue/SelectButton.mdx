@@ -1,0 +1,75 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SelectButton.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue SelectButton
+
+PrimeVue `SelectButton` is a segmented control dressed by the preset with a recessed track and a
+raised white active segment. Segments wrap on narrow screens instead of overflowing the page.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import SelectButton from 'primevue/selectbutton'
+
+const view = ref('Overview')
+const options = ['Overview', 'Activity', 'Reports']
+</script>
+
+<template>
+  <SelectButton v-model="view" :options="options" :allow-empty="false" aria-label="View" />
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Allow empty
+
+<Canvas of={Stories.AllowEmpty} />
+
+### Statuses
+
+<Canvas of={Stories.Statuses} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property     | Type                   | Description                                    |
+| ------------ | ---------------------- | ---------------------------------------------- |
+| `modelValue` | `unknown \| unknown[]` | Selected option (or array with `multiple`).    |
+| `options`    | `unknown[]`            | Option values or objects with `label`/`value`. |
+| `allowEmpty` | `boolean`              | Allows deselecting the current option.         |
+| `multiple`   | `boolean`              | Allows selecting several options.              |
+| `disabled`   | `boolean`              | Disables interaction.                          |
+| `aria-label` | `string`               | Accessible name of the group.                  |
+
+## Events and slots
+
+| Event               | Description                     |
+| ------------------- | ------------------------------- |
+| `update:modelValue` | Emitted when selection changes. |
+
+| Slot     | Description              |
+| -------- | ------------------------ |
+| `option` | Custom option rendering. |
+
+## Accessibility
+
+- Always provide an `aria-label` or `aria-labelledby` naming the group.
+- Options are toggle buttons; selection is announced.
+- When `allowEmpty` is false, one option is always selected.
+- The preset lets segments wrap (`flex-wrap: wrap; max-width: 100%`) so they stay usable on
+  narrow screens and at 200% zoom.
+
+## Best practices
+
+- Use `SelectButton` for 2–4 mutually exclusive modes (time range, density, visibility).
+- Use `ToggleButton` or `Button` for a single pressed state, and `Select` for longer lists.
+- Keep option labels short so segments can wrap gracefully.

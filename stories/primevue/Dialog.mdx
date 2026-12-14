@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Dialog.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Dialog
+
+PrimeVue `Dialog` provides modal windows dressed by `UnasSoftGlass`: glass overlay surface,
+26 px radius, 18 px semibold title and a translucent mask.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from 'primevue/button'
+import Dialog from 'primevue/dialog'
+
+const visible = ref(false)
+</script>
+
+<template>
+  <Button label="Open dialog" @click="visible = true" />
+  <Dialog
+    v-model:visible="visible"
+    modal
+    header="Publish release"
+    :style="{ width: 'min(520px, 100vw - 24px)' }"
+  >
+    <p>Dialog content.</p>
+    <template #footer>
+      <Button label="Cancel" severity="secondary" @click="visible = false" />
+      <Button label="Publish" @click="visible = false" />
+    </template>
+  </Dialog>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Dismissable mask
+
+<Canvas of={Stories.DismissableMask} />
+
+### Custom width
+
+<Canvas of={Stories.CustomWidth} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property          | Type               | Description                                             |
+| ----------------- | ------------------ | ------------------------------------------------------- |
+| `visible`         | `boolean`          | Visibility, bound with `v-model:visible`.               |
+| `modal`           | `boolean`          | Adds a mask and blocks background interaction.          |
+| `header`          | `string`           | Dialog title; also provides the accessible name.        |
+| `dismissableMask` | `boolean`          | Closes when clicking the mask.                          |
+| `closeOnEscape`   | `boolean`          | Closes on Escape (default `true`).                      |
+| `style`           | `object \| string` | Inline styles; use `width: 'min(520px, 100vw - 24px)'`. |
+
+## Events
+
+| Event            | Description                                |
+| ---------------- | ------------------------------------------ |
+| `update:visible` | Emitted when the dialog requests to close. |
+| `show` / `hide`  | Emitted when the dialog opens or closes.   |
+
+## Slots
+
+| Slot     | Description                                                    |
+| -------- | -------------------------------------------------------------- |
+| `header` | Custom header (keep a heading inside for the accessible name). |
+| default  | Dialog body.                                                   |
+| `footer` | Action row, usually secondary cancel then primary action.      |
+
+## States and variants
+
+- Modal and non-modal; default and dismissable mask; any responsive width.
+- Glass surface with backdrop blur, floating shadow and rounded corners.
+- Escape, close button and optional mask click dismiss the dialog.
+
+## Accessibility
+
+- Provide an accessible name via `header` or `aria-labelledby` when using a custom header.
+- Use `modal` for confirmation and forms that must block the page.
+- PrimeVue manages focus trapping and returns focus to the trigger on close.
+- Do not nest dialogs; use a drawer or a new view for complex flows.
+- Keep the primary action last in reading order and avoid destructive default focus.
+
+## Responsive behavior
+
+Use `width: 'min(520px, 100vw - 24px)'` so the dialog keeps a 12 px margin on phones. On narrow
+screens the footer wraps naturally. The preset right-drawer styling is available for side panels.

@@ -1,0 +1,68 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Popover.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Popover
+
+PrimeVue `Popover` is an anchored overlay dressed by the preset: glass panel, 18 px radius,
+floating shadow and no arrow.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Button from 'primevue/button'
+import Popover from 'primevue/popover'
+
+const popover = ref<InstanceType<typeof Popover> | null>(null)
+</script>
+
+<template>
+  <Button label="Show details" severity="secondary" @click="popover?.toggle($event)" />
+  <Popover ref="popover" aria-labelledby="details-popover-title">
+    <p id="details-popover-title" class="sg-eyebrow">Details</p>
+    <p>Anchored content with the Soft Glass surface.</p>
+  </Popover>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Custom trigger
+
+<Canvas of={Stories.CustomTrigger} />
+<Controls of={Stories.Default} />
+
+## Methods and events
+
+| API                      | Description                                               |
+| ------------------------ | --------------------------------------------------------- |
+| `toggle(event)`          | Opens or closes the popover anchored to the event target. |
+| `show(event)` / `hide()` | Explicit open/close.                                      |
+| `show` / `hide`          | Events emitted when the popover opens or closes.          |
+
+## Slots
+
+| Slot    | Description           |
+| ------- | --------------------- |
+| default | Popover body content. |
+
+## Accessibility
+
+- Provide an accessible name with `aria-labelledby` or a heading inside the popover.
+- Escape and outside clicks close the popover (PrimeVue behavior).
+- Focus moves into the popover when interactive content is present; ensure the trigger remains
+  discoverable.
+- Do not put critical information only in a popover; use it for supplementary details or actions.
+
+## Best practices
+
+- Keep popover content compact and focused.
+- Avoid interactive elements nested in a popover that itself triggers another overlay.
+- Use `aria-haspopup` on the trigger when the popover behaves like a dialog.

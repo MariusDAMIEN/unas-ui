@@ -1,0 +1,97 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Getting Started/Installation" />
+
+# Installation
+
+Unas UI targets Vue 3 with PrimeVue 4.5.5. PrimeVue is pinned because the build-time CSS
+generation uses PrimeVue internals and the generated theme is validated against that exact
+release.
+
+## Peer dependencies
+
+| Package    | Version  | Notes                                                                       |
+| ---------- | -------- | --------------------------------------------------------------------------- |
+| `vue`      | `^3.5.0` | Vue 3 with TypeScript support.                                              |
+| `primevue` | `4.5.5`  | Pinned exact version. Any upgrade requires re-validating the generated CSS. |
+
+Node.js `^22.18.0` or `>=24.12.0` is required when building or contributing to the package.
+
+## Installing version 0.1.0
+
+> **Not yet on npm.** The `@unas-ui/core` package is not currently published on the npm registry.
+> Do not use `npm install @unas-ui/core` until the publication is announced.
+
+Install the exact version from the GitHub release tarball:
+
+```bash
+npm install vue@^3.5.0 primevue@4.5.5 \
+  https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+```
+
+Or install directly from the repository tag:
+
+```bash
+npm install vue@^3.5.0 primevue@4.5.5 github:MariusDAMIEN/unas-ui#v0.1.0
+```
+
+With pnpm or yarn:
+
+```bash
+pnpm add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+yarn add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+```
+
+Once the npm publication is effective, `npm install @unas-ui/core` and
+`"@unas-ui/core": "^0.1.0"` become the standard distribution.
+
+## Required imports
+
+Import the bundled stylesheet once, then install the host runtime once on your Vue application:
+
+```ts
+// main.ts
+import { createApp } from 'vue'
+import '@unas-ui/core/style.css'
+import { createSoftGlass } from '@unas-ui/core/host'
+import App from './App.vue'
+
+const app = createApp(App)
+app.use(createSoftGlass())
+app.mount('#app')
+```
+
+`@unas-ui/core/style.css` contains the self-hosted font faces, design tokens, base styles and the
+PrimeVue theme generated at build time. Do not import another PrimeVue theme preset.
+
+## Standalone stylesheets
+
+When building a custom bundle without the bundled stylesheet, import the sheets separately:
+
+```css
+@import '@unas-ui/core/tokens.css';
+@import '@unas-ui/core/base.css';
+```
+
+Note that PrimeVue control styles are generated into `style.css`; consumers using the dressed
+PrimeVue controls should import `@unas-ui/core/style.css`.
+
+## Exports overview
+
+| Entry                      | Contents                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `@unas-ui/core`            | `Sg*` components, `useSoftGlass`, `DEFAULT_LABELS`, `UNAS_UI_VERSION`, `displayedFactStatus`, public types. |
+| `@unas-ui/core/host`       | `createSoftGlass`, `THEME_STORAGE_KEY`, host types.                                                         |
+| `@unas-ui/core/style.css`  | Bundled fonts, tokens, base styles and generated PrimeVue theme.                                            |
+| `@unas-ui/core/tokens.css` | Standalone design tokens (light, dark and preference overrides).                                            |
+| `@unas-ui/core/base.css`   | Reset and utility classes (`sg-glass`, `sg-title`, `sg-skip`…).                                             |
+| `@unas-ui/core/catalog`    | `PRIMEVUE_COMPONENTS`, `PRIMEVUE_DIRECTIVES` supported by the theme.                                        |
+| `@unas-ui/core/contrast`   | WCAG contrast helpers (`contrastRatio`, `flatten`, `parseColor`, `AA_TEXT`, `AA_LARGE`).                    |
+
+## Compatibility
+
+- Modern evergreen browsers: Chrome, Firefox and Safari.
+- Client-side rendering. Server-side rendering is not validated in 0.1.0.
+- Icons use `lucide-vue-next`, which is installed as a dependency of the package.
+- Not included: routing, state management, form validation libraries, backend integrations or
+  business logic.

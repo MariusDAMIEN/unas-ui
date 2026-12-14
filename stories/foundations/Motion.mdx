@@ -1,0 +1,50 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Motion.stories'
+
+<Meta of={Stories} />
+
+# Motion
+
+Motion is subtle and purposeful: short durations, natural ease-out curves and a spring for the
+active navigation pill.
+
+## Duration tokens
+
+| Token      | Value   | Usage                                     |
+| ---------- | ------- | ----------------------------------------- |
+| `--m-fast` | `0.14s` | Hover and small state changes.            |
+| `--m-base` | `0.22s` | Surface fades and bar transitions.        |
+| `--m-slow` | `0.32s` | Active pill, drawer and page transitions. |
+| `--m-pv`   | `0.18s` | PrimeVue control transitions.             |
+
+## Easing tokens
+
+| Token      | Value                              | Usage               |
+| ---------- | ---------------------------------- | ------------------- |
+| `--ease`   | `cubic-bezier(0.25, 0.8, 0.25, 1)` | Standard ease-out.  |
+| `--spring` | `cubic-bezier(0.3, 1.25, 0.4, 1)`  | Active pill spring. |
+
+## Shared keyframes
+
+| Keyframe  | Description                                                   |
+| --------- | ------------------------------------------------------------- |
+| `sg-fade` | Opacity fade used by surfaces, tooltips and scrims.           |
+| `sg-rise` | Fade combined with a 6 px rise and slight scale for overlays. |
+
+## Live demonstration
+
+<Canvas of={Stories.Live} />
+
+## Reduced motion
+
+When `prefers-reduced-motion: reduce` matches or the user forces reduced motion through
+`choices.motion = 'reduce'`, the runtime adds `sg-reduce-motion` to `<html>`. Duration tokens
+become `0s`, and a global rule neutralizes remaining animations, transitions and smooth scrolling,
+including PrimeVue controls.
+
+## Best practices
+
+- Animate opacity and transforms rather than layout properties.
+- Never delay access to content or focus with motion.
+- Always respect reduced motion; avoid JavaScript animations that ignore CSS durations.
+- Keep durations at or below 320 ms for UI transitions.

@@ -1,0 +1,79 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgIconChip.stories'
+
+<Meta of={Stories} />
+
+# SgIconChip
+
+`SgIconChip` is a neutral icon container with four sizes and four tones. Modules do not have a
+colour of their own; they display an icon inside a neutral chip. `ink` marks the active element
+and `attn` marks a pending decision, always paired with text elsewhere.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { Sparkles } from 'lucide-vue-next'
+import { SgIconChip } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgIconChip :size="32" tone="ink">
+    <Sparkles :size="16" :stroke-width="1.6" />
+  </SgIconChip>
+</template>
+```
+
+## Properties
+
+| Property | Type                                       | Default     | Description                                                       |
+| -------- | ------------------------------------------ | ----------- | ----------------------------------------------------------------- |
+| `size`   | `28 \| 30 \| 32 \| 42`                     | `28`        | Square size in pixels. Radius follows size: 9, 9, 10, 13 px.      |
+| `tone`   | `'neutral' \| 'strong' \| 'ink' \| 'attn'` | `'neutral'` | Colour treatment.                                                 |
+| `round`  | `boolean`                                  | `false`     | Uses a circle (`border-radius: 50%`) instead of a rounded square. |
+
+## Slots
+
+| Slot    | Description                                                        |
+| ------- | ------------------------------------------------------------------ |
+| default | Lucide icon component, usually 15–20 px with `stroke-width="1.6"`. |
+
+## Events
+
+`SgIconChip` emits no events.
+
+## Variants
+
+### Tones and sizes
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Strong} />
+
+<Canvas of={Stories.InkActive} />
+
+<Canvas of={Stories.Attention} />
+
+<Canvas of={Stories.LargeRound} />
+
+<Canvas of={Stories.AllSizes} />
+<Controls of={Stories.Default} />
+
+| Tone      | Background                         | Icon colour | Meaning                            |
+| --------- | ---------------------------------- | ----------- | ---------------------------------- |
+| `neutral` | `--chip`                           | `--ink-2`   | Default module or navigation icon. |
+| `strong`  | `--chip-strong` with subtle shadow | `--ink-2`   | Raised or emphasized neutral chip. |
+| `ink`     | `--ink`                            | `--on-ink`  | Active element.                    |
+| `attn`    | `--attn-mark`                      | white       | Pending decision.                  |
+
+## Accessibility
+
+The chip renders `aria-hidden="true"`. It is decorative; ensure the surrounding control has a
+visible text label or an `aria-label`. Icon colours meet non-text contrast against their chip
+background in both themes.
+
+## Best practices
+
+- Match icon size to chip size (15 px at 28, 16 px at 30/32, 20 px at 42).
+- Use `ink` sparingly for the active item only.
+- Never rely on the `attn` tone alone; pair it with a mark or text explaining the decision.

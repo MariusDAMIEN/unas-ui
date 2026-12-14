@@ -1,0 +1,111 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './Select.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue Select
+
+PrimeVue `Select` provides a single-choice dropdown dressed by `UnasSoftGlass`: translucent form
+field and a glass overlay list with rounded options.
+
+## Usage
+
+### Standalone
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Select from 'primevue/select'
+
+const value = ref<string | null>(null)
+const options = ['Design', 'Engineering', 'Operations', 'Research']
+</script>
+
+<template>
+  <Select
+    v-model="value"
+    :options="options"
+    placeholder="Select a domain"
+    aria-label="Domain"
+    show-clear
+    fluid
+  />
+</template>
+```
+
+### Inside SgField (composite)
+
+```vue
+<SgField v-slot="{ labelId, describedby }" label="Domain" composite>
+  <Select
+    v-model="value"
+    :options="options"
+    :aria-labelledby="labelId"
+    :pt="{ label: { 'aria-describedby': describedby } }"
+    placeholder="Select a domain"
+    fluid
+  />
+</SgField>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### With clear button
+
+<Canvas of={Stories.ShowClear} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Fluid
+
+<Canvas of={Stories.Fluid} />
+<Controls of={Stories.Default} />
+
+## Key properties
+
+| Property                      | Type        | Description                                                              |
+| ----------------------------- | ----------- | ------------------------------------------------------------------------ |
+| `modelValue`                  | `unknown`   | Selected value.                                                          |
+| `options`                     | `unknown[]` | Available options (strings or objects with `optionLabel`/`optionValue`). |
+| `optionLabel` / `optionValue` | `string`    | Field names when options are objects.                                    |
+| `placeholder`                 | `string`    | Text shown with no selection.                                            |
+| `showClear`                   | `boolean`   | Displays a clear icon when a value is selected.                          |
+| `disabled`                    | `boolean`   | Disables the control.                                                    |
+| `fluid`                       | `boolean`   | Fills the width of its container.                                        |
+| `invalid`                     | `boolean`   | Applies invalid styling.                                                 |
+| `aria-labelledby`             | `string`    | Accessible name from `SgField` in composite mode.                        |
+
+## Events and slots
+
+| Event               | Description                                    |
+| ------------------- | ---------------------------------------------- |
+| `update:modelValue` | Emitted when an option is selected or cleared. |
+| `change`            | Emitted with the selection event.              |
+
+| Slot     | Description                      |
+| -------- | -------------------------------- |
+| `value`  | Custom selected value rendering. |
+| `option` | Custom option rendering.         |
+| `empty`  | Empty state message.             |
+
+## Accessibility
+
+- PrimeVue renders a combobox span, not a native select. Always label it: either standalone with
+  `aria-label`, or inside `SgField` with `composite` and `aria-labelledby`.
+- Pass `describedby` and `invalid` to the combobox element using PrimeVue's `pt.label` (or the
+  element that carries the role).
+- Keyboard support: Enter/Space opens, arrows move, Enter selects and Escape closes.
+- Do not pass `dt` or `breakpoints` (runtime style injection conflicts with strict CSP).
+
+## Best practices
+
+- Prefer `Select` for four or more options; use `SelectButton` for two or three mutually exclusive
+  choices and native checkboxes for independent options.
+- Provide a placeholder that describes the action ("Select a domain"), not "Choose…".
+- Use `showClear` for optional filters.

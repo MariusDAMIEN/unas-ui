@@ -1,0 +1,44 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Elevation.stories'
+
+<Meta of={Stories} />
+
+# Elevation &amp; Shadows
+
+Depth comes from light rather than heavy drop shadows. Each level combines a fine inset rim, a
+soft near shadow and a wider ambient shadow.
+
+| Token               | Level         | Typical usage                                             |
+| ------------------- | ------------- | --------------------------------------------------------- |
+| `--sg-rim`          | Rim highlight | Inset light line included in glass and floating surfaces. |
+| `--sg-lift`         | Lifted        | Glass navigation, tiles and cards.                        |
+| `--sg-float`        | Floating      | Dialog, drawer, menu, popover, select list and toast.     |
+| `--sg-press`        | Pressed pill  | Active navigation pill and selected segments.             |
+| `--sg-solid-shadow` | Solid surface | Dense reading panels with a hairline outline.             |
+
+## Live specimens
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+```css
+.tile {
+  border-radius: var(--r-l);
+  background: var(--sg-glass);
+  box-shadow: var(--sg-rim), var(--sg-lift);
+}
+
+.overlay {
+  background: var(--sg-overlay);
+  box-shadow: var(--sg-rim), var(--sg-float);
+}
+```
+
+## Best practices
+
+- Use the paired `--sg-rim` with lift or float for glass surfaces; it supplies the lit top edge.
+- Overlays should float above the page; do not stack multiple float shadows on one element.
+- In dark mode elevation relies more on rim contrast and the darker float shadow.
+- Reduced transparency preferences replace translucent surfaces with opaque colors while keeping
+  the same elevation tokens.

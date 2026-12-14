@@ -14,8 +14,9 @@ permissions:
 
 jobs:
   verify:
+    name: Verify library and Storybook
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,6 +32,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run smoke
+      - run: npm run build-storybook
       - name: Pack distributable tarball
         run: npm pack --pack-destination "$RUNNER_TEMP"
       - uses: actions/upload-artifact@v4
@@ -39,3 +41,52 @@ jobs:
           path: ${{ runner.temp }}/unas-ui-core-*.tgz
           if-no-files-found: error
           retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: storybook-static
+          if-no-files-found: error
+          retention-days: 7
+
+  docker:
+    name: Build Storybook image (no push)
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: unas-ui-storybook:ci-${{ github.sha }}
+      - name: Smoke test the container with a read-only filesystem
+        run: |
+          set -euo pipefail
+          docker run -d --name unas-ui-storybook-ci \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=32m \
+            --tmpfs /var/cache/nginx:rw,noexec,nosuid,size=32m \
+            --security-opt no-new-privileges:true \
+            --cap-drop ALL \
+            -p 127.0.0.1:6090:8080 \
+            "unas-ui-storybook:ci-${GITHUB_SHA}"
+          for _ in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:6090/healthz | grep -qx 'ok'; then
+              break
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:6090/healthz | grep -qx 'ok'
+          curl -fsSI http://127.0.0.1:6090/ | grep -qi 'content-security-policy'
+          curl -fsSI http://127.0.0.1:6090/ | grep -qi 'cache-control: no-cache'
+          docker logs unas-ui-storybook-ci
+      - name: Stop container
+        if: always()
+        run: docker rm -f unas-ui-storybook-ci || true

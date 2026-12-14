@@ -1,0 +1,63 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgBrand.stories'
+
+<Meta of={Stories} />
+
+# SgBrand
+
+`SgBrand` is a presentation-only brand mark: a small triangular glyph followed by an uppercase
+label. It inherits the current ink tokens and adapts automatically to light and dark themes.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgBrand } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgBrand label="MY APP" />
+</template>
+```
+
+## Properties
+
+| Property | Type     | Default  | Description                                     |
+| -------- | -------- | -------- | ----------------------------------------------- |
+| `label`  | `string` | `'UNAS'` | Text displayed after the triangular brand mark. |
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Custom label
+
+<Canvas of={Stories.CustomLabel} />
+<Controls of={Stories.Default} />
+
+## Events and slots
+
+`SgBrand` emits no events and exposes no slots.
+
+## Variants and states
+
+The mark has no interactive states; it is static text. Its colour is `--ink-2` in both themes.
+
+## Accessibility
+
+The triangular mark is decorative (`aria-hidden="true"`). The label is read as plain text, so
+choose a concise, meaningful application name. Do not use `SgBrand` as a heading; pair it with a
+real page heading for the current view.
+
+## Responsive behavior
+
+The mark is inline-flex with a fixed 14 × 12 px glyph and a 10 px gap; it does not wrap internally.
+Keep labels short so they fit in the mobile bar.
+
+## Best practices
+
+- Use `SgBrand` in the top bar or navigation header of an application frame.
+- Uppercase labels work well with the 0.18em tracking; avoid long sentences.
+- For a product-specific identity, pass your own label rather than modifying the component style.

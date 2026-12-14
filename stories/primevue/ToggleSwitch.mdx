@@ -1,0 +1,75 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './ToggleSwitch.stories'
+
+<Meta of={Stories} />
+
+# PrimeVue ToggleSwitch
+
+PrimeVue `ToggleSwitch` dresses an on/off switch with a graphite off track, sage on track and a
+white handle.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import ToggleSwitch from 'primevue/toggleswitch'
+
+const enabled = ref(false)
+</script>
+
+<template>
+  <span class="inline">
+    <ToggleSwitch v-model="enabled" input-id="email-notifications" />
+    <label for="email-notifications">Email notifications</label>
+  </span>
+</template>
+```
+
+## Examples
+
+### Off
+
+<Canvas of={Stories.Off} />
+
+### On
+
+<Canvas of={Stories.On} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+<Controls of={Stories.Off} />
+
+## Key properties
+
+| Property     | Type      | Description                                                 |
+| ------------ | --------- | ----------------------------------------------------------- |
+| `modelValue` | `boolean` | Switch state, bound with `v-model`.                         |
+| `inputId`    | `string`  | Id of the underlying checkbox input, used by `<label for>`. |
+| `disabled`   | `boolean` | Disables interaction.                                       |
+
+## Events
+
+| Event               | Payload   | Description                      |
+| ------------------- | --------- | -------------------------------- |
+| `update:modelValue` | `boolean` | Emitted when the switch toggles. |
+| `change`            | event     | Native change event.             |
+
+## States and variants
+
+- Off, on, disabled, hover and focus-visible states.
+- Track colours use `--sage` when checked; the handle remains white in both themes.
+
+## Accessibility
+
+- Associate a visible `<label>` using `input-id` and `<label for>`, or provide an `aria-label`.
+- The underlying element is a native checkbox input with `role="switch"` semantics.
+- Use clear labels describing the enabled state ("Email notifications", not "Turn on").
+
+## Best practices
+
+- Use switches for settings that apply immediately; use `Checkbox` for choices submitted with a
+  form.
+- Avoid changing layout or requiring confirmation on toggle; apply changes immediately and report
+  the result.

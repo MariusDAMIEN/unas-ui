@@ -1,7 +1,7 @@
 {
   "name": "@unas-ui/core",
   "version": "0.1.0",
-  "description": "Unas UI \u2014 Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
+  "description": "Unas UI — Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://github.com/MariusDAMIEN/unas-ui#readme",
@@ -66,7 +66,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "smoke": "node scripts/smoke-consumer.mjs",
-    "prepublishOnly": "npm run format:check && npm run lint && npm run type-check && npm test && npm run build"
+    "prepublishOnly": "npm run format:check && npm run lint && npm run type-check && npm test && npm run build",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "peerDependencies": {
     "primevue": "4.5.5",
@@ -82,6 +84,10 @@
     "@primeuix/styled": "0.7.4",
     "@primeuix/themes": "2.0.3",
     "@primevue/core": "4.5.5",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-themes": "^11.0.5",
+    "@storybook/vue3-vite": "^11.0.5",
     "@types/node": "^24.13.4",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vitest/eslint-plugin": "^1.6.27",
@@ -95,6 +101,8 @@
     "jsdom": "^30.0.1",
     "prettier": "3.9.6",
     "primevue": "4.5.5",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.0.5",
     "typescript": "~6.0.0",
     "vite": "^8.2.2",
     "vitest": "^4.1.11",

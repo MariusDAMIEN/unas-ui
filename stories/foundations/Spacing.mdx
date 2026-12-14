@@ -1,0 +1,46 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Spacing.stories'
+
+<Meta of={Stories} />
+
+# Spacing
+
+Spacing tokens form a compact 4 px-based scale used for padding, gaps and layout rhythm.
+
+| Token         | Value  | Typical use                             |
+| ------------- | ------ | --------------------------------------- |
+| `--s1`        | 4 px   | Hairline gaps, icon nudges.             |
+| `--s2`        | 8 px   | Gaps between tightly related items.     |
+| `--s3`        | 12 px  | Icon-to-label spacing, compact padding. |
+| `--s4`        | 16 px  | Default padding and card gutters.       |
+| `--s5`        | 24 px  | Card spacing and page sections.         |
+| `--s6`        | 32 px  | Larger section padding.                 |
+| `--s7`        | 44 px  | Generous vertical rhythm.               |
+| `--s8`        | 64 px  | Page-level sections.                    |
+| `--row`       | 44 px  | Standard list and table row height.     |
+| `--row-dense` | 36 px  | Dense rows.                             |
+| `--plan-w`    | 264 px | Navigation rail width.                  |
+
+## Live spacing scale
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+```css
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5);
+  border-radius: var(--r-l);
+}
+```
+
+## Accessibility and responsive behavior
+
+- Interactive targets should be at least 44 px tall (`--row`) where space allows; dense contexts
+  may use `--row-dense` (36 px) while keeping clear spacing between targets.
+- Page padding reduces below 1000 px in `SgAppFrame` using safe-area insets for notched devices.
+- Prefer `gap` over margins so spacing stays consistent when items wrap on mobile.
+- Keep horizontal padding at least 16 px on small screens to avoid text touching viewport edges.

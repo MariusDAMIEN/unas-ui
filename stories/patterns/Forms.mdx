@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Forms.stories'
+
+<Meta of={Stories} />
+
+# Forms
+
+A complete form composition using `SgField` with PrimeVue `InputText`, `Select`, `Checkbox`,
+`ToggleSwitch` and `SelectButton`, plus `Button` and `SgMark` for feedback.
+
+<Canvas of={Stories.Default} />
+
+## Composition
+
+| Control             | Wiring                                                                                                                |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Text field          | `SgField` slot gives `id`, `describedby` and `invalid` to `InputText`.                                                |
+| Composite select    | `SgField composite` gives `labelId` and `describedby`; `Select` receives `aria-labelledby` and `pt.label` attributes. |
+| Checkbox and switch | Native `input-id` paired with `<label for>`.                                                                          |
+| Segmented choice    | `SelectButton` with `allow-empty="false"` and an `aria-label`.                                                        |
+| Feedback            | `SgMark` announces success inline; errors use `SgField`'s error slot.                                                 |
+
+## Validation
+
+Validate on blur or submit. In the pattern, submitting an empty project name sets an error that is
+linked through `aria-describedby` and sets `aria-invalid` on the input. Errors never rely on colour
+alone because the message text is visible.
+
+## Responsive behavior
+
+Fields flow in a responsive grid (`repeat(auto-fit, minmax(260px, 1fr))`) and actions wrap on
+narrow screens. Buttons maintain 44 px target height.
+
+## Accessibility
+
+- Every control has a visible label; hints and errors are linked to the control.
+- Required fields show an asterisk plus visually hidden "(required)" text.
+- Use `novalidate` on the form and implement accessible validation messages.
+- Keep tab order natural; do not use positive `tabindex`.
+
+## Best practices
+
+- Group related fields with `fieldset` and `legend` when they form a logical set.
+- Keep field widths proportionate to expected values.
+- Offer one primary action and one secondary or text action.

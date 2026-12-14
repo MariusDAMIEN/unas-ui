@@ -1,0 +1,121 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgSpaceButton.stories'
+
+<Meta of={Stories} />
+
+# SgSpaceButton
+
+`SgSpaceButton` is an entity selector button: a circular initials avatar, a two-line name, a
+detail line and a chevron. It supports two wirings:
+
+1. **Button (default)** — an application attaches its own popup menu (PrimeVue `Menu`) and
+   toggles it on click; `aria-haspopup="menu"` and `aria-expanded` are applied.
+2. **Native control** — a `<select>` in the default slot covers the visual button transparently.
+   It carries the role, name and value; the visuals are hidden from assistive technologies.
+
+## Usage
+
+### Button wiring
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import Menu from 'primevue/menu'
+import { SgSpaceButton } from '@unas-ui/core'
+
+const menu = ref<InstanceType<typeof Menu> | null>(null)
+const expanded = ref(false)
+const items = [
+  { label: 'Studio workspace', command: () => {} },
+  { label: 'Personal', command: () => {} },
+]
+</script>
+
+<template>
+  <SgSpaceButton
+    name="Studio workspace"
+    initials="SW"
+    detail="Owner · 4 members"
+    :expanded="expanded"
+    aria-controls="space-menu"
+    @click="menu?.toggle($event)"
+  />
+  <Menu id="space-menu" ref="menu" :model="items" popup />
+</template>
+```
+
+### Native select wiring
+
+```vue
+<SgSpaceButton name="Studio workspace" initials="SW" detail="Owner · 4 members">
+  <select v-model="spaceId" aria-label="Workspace">
+    <option value="studio">Studio workspace — Owner · 4 members</option>
+    <option value="personal">Personal — Owner · 1 member</option>
+  </select>
+</SgSpaceButton>
+```
+
+## Properties
+
+| Property   | Type      | Default      | Description                                                    |
+| ---------- | --------- | ------------ | -------------------------------------------------------------- |
+| `name`     | `string`  | — (required) | Name clamped to two lines.                                     |
+| `initials` | `string`  | — (required) | Initials shown in the avatar.                                  |
+| `detail`   | `string`  | — (required) | Single-line detail text with ellipsis.                         |
+| `expanded` | `boolean` | `undefined`  | Sets `aria-expanded` on the button wiring (defaults to false). |
+
+## Events
+
+No component events are declared. Native attributes and listeners fall through to the root
+element (`@click` on the button, native `<select>` events on the slotted select).
+
+## Slots
+
+| Slot    | Description                                                                                                          |
+| ------- | -------------------------------------------------------------------------------------------------------------------- |
+| default | Optional native `<select>` that overlays the visual button. When present the root becomes a non-interactive `<div>`. |
+
+## Examples
+
+### Button with menu
+
+<Canvas of={Stories.ButtonMenu} />
+
+### Native select wiring
+
+<Canvas of={Stories.NativeSelect} />
+
+### Expanded
+
+<Canvas of={Stories.Expanded} />
+<Controls of={Stories.ButtonMenu} />
+
+## Behavior
+
+- The name crosses over with a short vertical fade and 6 px slide when it changes.
+- The avatar uses a fixed sage radial gradient with ivory initials.
+- The detail text uses `--ink-2` to maintain contrast inside the well.
+- The native select is 16 px font size to avoid automatic iOS zoom on focus; disabled selects do
+  not show a pointer cursor.
+
+## Accessibility
+
+- **Button wiring**: root is `<button type="button">` with `aria-haspopup="menu"` and
+  `aria-expanded`. Provide `aria-controls` pointing to the menu id.
+- **Select wiring**: the `<select>` is the accessible control, with its own `aria-label` or
+  label. Focus-visible outlines the visual container via `:has(:focus-visible)`.
+- The avatar is always `aria-hidden="true"`.
+- In select mode the visual text is hidden from assistive technologies, avoiding duplicate
+  announcements.
+
+## Responsive behavior
+
+The component fills its container width with `width: 100%`. The name wraps to at most two lines
+with `text-wrap: balance`; detail text truncates on one line. It fits naturally in the
+`SgNavRail` `#before` slot above the navigation.
+
+## Best practices
+
+- Use button wiring when you need rich options with descriptions or commands.
+- Use native select wiring for small option sets and best mobile accessibility on iOS/Android.
+- Keep `detail` informative (role, member count) and concise.
