@@ -89,4 +89,23 @@ describe('labels', () => {
     expect(runtime.labels.commandPalette).toBe('Command palette')
     runtime.dispose()
   })
+
+  it('provides the default split view handle label and merges overrides', () => {
+    expect(DEFAULT_LABELS.splitViewHandle).toBe('Resize panels')
+
+    const labels = mergeLabels({ splitViewHandle: 'Redimensionner les panneaux' })
+    expect(labels.splitViewHandle).toBe('Redimensionner les panneaux')
+    expect(labels.mainNavigation).toBe('Main navigation')
+  })
+
+  it('propagates split view label overrides through createSoftGlass', () => {
+    const runtime = createSoftGlass({
+      root: document.createElement('div'),
+      storage: null,
+      labels: { splitViewHandle: 'Redimensionner les panneaux' },
+    })
+    expect(runtime.labels.splitViewHandle).toBe('Redimensionner les panneaux')
+    expect(runtime.labels.stepper).toBe('Steps')
+    runtime.dispose()
+  })
 })
