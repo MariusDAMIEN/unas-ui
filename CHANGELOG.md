@@ -8,6 +8,15 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgStepper` accessible multi-step progress indicator: `items`, `modelValue` (`v-model`),
+  `orientation` (`horizontal` / `vertical`), `clickable` and `ariaLabel` props; `update:modelValue`
+  and `select` events; completed / current / upcoming states with `error`, `optional` and `disabled`
+  flags, each paired with a non-colour cue (check mark, alert mark, order number) and accessible
+  text; `nav` + ordered list semantics with `aria-current="step"` on the current step only;
+  clickable mode with native buttons, roving tabindex and arrow / Home / End navigation that wraps
+  and skips disabled steps; fluid horizontal layout that stacks vertically below 640 px with no
+  overflow at 320 px; localized labels (`stepper`, `stepCompleted`, `stepOptional`, `stepError`);
+  Storybook stories, documentation and tests added.
 - `SgCommandPalette` accessible command launcher (`combobox` + `listbox` ARIA pattern): `open`
   (`v-model:open`), `groups`, `placeholder`, `emptyText` and `ariaLabel` props; `update:open` and
   `select` events; localized empty slot and labels (`commandPalette`, `commandPalettePlaceholder`,

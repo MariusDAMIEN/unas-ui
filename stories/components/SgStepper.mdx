@@ -1,0 +1,229 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgStepper.stories'
+
+<Meta of={Stories} />
+
+# SgStepper
+
+`SgStepper` is an accessible multi-step progress indicator for wizards, checkout funnels, onboarding
+flows and multi-part forms. It renders a named navigation landmark around an ordered list, derives
+completed / current / upcoming states from the `v-model` id, and supports `error`, `optional` and
+`disabled` flags. It is built only with design tokens and existing primitives, with no additional
+dependency.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgStepper, type StepperItem } from '@unas-ui/core'
+
+const current = ref('account')
+const steps: StepperItem[] = [
+  { id: 'account', label: 'Account', description: 'Email and password' },
+  { id: 'profile', label: 'Profile', description: 'Name and preferences' },
+  { id: 'review', label: 'Review', description: 'Check your details' },
+  { id: 'done', label: 'Done', description: 'Confirmation' },
+]
+</script>
+
+<template>
+  <SgStepper v-model="current" :items="steps" />
+</template>
+```
+
+By default the stepper is purely indicative: it renders no button and adds nothing to the tab
+order. Set `clickable` to let users activate steps with the pointer or the keyboard.
+
+```vue
+<SgStepper
+  v-model="current"
+  :items="steps"
+  clickable
+  aria-label="Checkout progress"
+  @select="onStepSelected"
+/>
+```
+
+## Examples
+
+### Default / Horizontal
+
+<Canvas of={Stories.Default} />
+
+### Vertical
+
+<Canvas of={Stories.Vertical} />
+
+### Clickable (activation)
+
+<Canvas of={Stories.Clickable} />
+
+### With error
+
+<Canvas of={Stories.WithError} />
+
+### Disabled step
+
+<Canvas of={Stories.DisabledStep} />
+
+### Optional steps
+
+<Canvas of={Stories.OptionalSteps} />
+
+### Long labels / many steps
+
+The horizontal layout adapts fluidly: labels wrap onto multiple lines, connectors stay between
+steps, and below 640 px the stepper stacks vertically with no horizontal overflow (down to 320 px).
+
+<Canvas of={Stories.LongLabels} />
+<Controls of={Stories.Default} />
+
+## Wizard with host-managed step content
+
+`SgStepper` only renders the progress indicator. Step content, validation, routing, Previous / Next
+actions and state persistence stay in the host application. The example below drives the current
+step and shows the matching panel:
+
+```vue
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { SgStepper, type StepperItem } from '@unas-ui/core'
+
+const order = ref<'account' | 'shipping' | 'payment' | 'review'>('account')
+const steps: StepperItem[] = [
+  { id: 'account', label: 'Account', description: 'Contact details' },
+  { id: 'shipping', label: 'Shipping', description: 'Delivery address' },
+  { id: 'payment', label: 'Payment', description: 'Billing method' },
+  { id: 'review', label: 'Review', optional: true, description: 'Confirm your order' },
+]
+
+const orderIds = steps.map((step) => step.id)
+const currentIndex = computed(() => orderIds.indexOf(order.value))
+
+function go(offset: number) {
+  const next = orderIds[currentIndex.value + offset]
+  if (next) order.value = next as typeof order.value
+}
+</script>
+
+<template>
+  <SgStepper v-model="order" :items="steps" clickable aria-label="Order progress" />
+  <section class="step-panel">
+    <template v-if="order === 'account'">Account form…</template>
+    <template v-else-if="order === 'shipping'">Shipping form…</template>
+    <template v-else-if="order === 'payment'">Payment form…</template>
+    <template v-else>Review and confirm…</template>
+  </section>
+  <div class="step-actions">
+    <button type="button" :disabled="currentIndex === 0" @click="go(-1)">Previous</button>
+    <button type="button" :disabled="currentIndex === orderIds.length - 1" @click="go(1)">
+      Next
+    </button>
+  </div>
+</template>
+```
+
+To constrain navigation, update the `disabled` flag of the steps the user may not reach yet; the
+component itself imposes no linear rule when `clickable` is enabled.
+
+## API
+
+### Props
+
+| Property      | Type                 | Default                    | Description                                                                             |
+| ------------- | -------------------- | -------------------------- | --------------------------------------------------------------------------------------- |
+| `items`       | `StepperItem[]`      | — (required)               | Ordered steps rendered in the given order.                                              |
+| `modelValue`  | `string`             | — (required, `v-model`)    | Id of the current step. Steps before it are completed, steps after it are upcoming.     |
+| `orientation` | `StepperOrientation` | `'horizontal'`             | `'horizontal'` or `'vertical'`. Horizontal stacks vertically below 640 px.              |
+| `clickable`   | `boolean`            | `false`                    | Renders steps as `<button type="button">` with roving tabindex and keyboard navigation. |
+| `ariaLabel`   | `string`             | labels `stepper` (`Steps`) | Accessible name of the `<nav>` landmark.                                                |
+
+### `StepperItem`
+
+| Field         | Type      | Description                                                                                   |
+| ------------- | --------- | --------------------------------------------------------------------------------------------- |
+| `id`          | `string`  | Unique identifier used as the `v-model` value.                                                |
+| `label`       | `string`  | Visible step name; wraps onto multiple lines when needed.                                     |
+| `description` | `string`  | Optional secondary line.                                                                      |
+| `optional`    | `boolean` | Shows the localized `Optional` label.                                                         |
+| `disabled`    | `boolean` | Step is attenuated and never activatable; keyboard navigation skips it.                       |
+| `error`       | `boolean` | Shows an alert mark and the localized `Error` text instead of the order number or check mark. |
+
+### Events
+
+| Event               | Payload               | Description                                                             |
+| ------------------- | --------------------- | ----------------------------------------------------------------------- |
+| `update:modelValue` | `(id: string)`        | Emitted when a non-disabled step is activated by click, Enter or Space. |
+| `select`            | `(item: StepperItem)` | Emitted with the activated step alongside `update:modelValue`.          |
+
+## Accessibility
+
+- **Structure**: the component is a `<nav aria-label="…">` landmark containing an `<ol>`; each step is
+  an `<li>` with `data-state="completed|current|upcoming"` plus `data-error` / `data-disabled`
+  markers. The current step carries `aria-current="step"` (on the button in clickable mode, on the
+  step content otherwise) and it is the only element with `aria-current`.
+- **Non-clickable mode**: steps are plain `<div>` elements — no button, no tab role, no `tabindex`
+  and no tab stop.
+- **Clickable mode**: every step is a native `<button type="button">`. Disabled steps carry the
+  native `disabled` attribute and `aria-disabled="true"` and are never activatable. A roving
+  `tabindex` keeps exactly one tab stop: the current step when it is activatable, otherwise the
+  first activatable step.
+- **Keyboard**: Arrow Right / Arrow Down move to the next activatable step, Arrow Left / Arrow Up to
+  the previous one; both wrap around. Home / End jump to the first / last activatable step and
+  disabled steps are skipped. Enter and Space activate the focused step and emit `update:modelValue`
+  and `select`. Pointer activation emits the same two events.
+- **Not colour alone**: completed steps show a check mark plus visually hidden localized
+  `Completed` text; the current step is highlighted and carries `aria-current="step"`; upcoming
+  steps show their order number; error steps show an alert mark and localized `Error` text; optional
+  steps show the localized `Optional` label.
+- **Motion**: marker and connector transitions use the `--m-*` tokens and are removed under
+  `prefers-reduced-motion: reduce` and the runtime's forced reduced-motion class (`sg-reduce-motion`).
+- **Contrast**: labels, numbers and connectors meet WCAG AA in light and dark themes; the token
+  pairs used by the stepper are covered by the contrast guardrails in `tokens.spec.ts`.
+
+## Responsive layout and density
+
+- Horizontal steps share the available width equally (`min-width: 0`), labels and descriptions wrap
+  with `overflow-wrap: anywhere` and connectors are positioned inside each step — no absolute
+  element can widen the page. There is no horizontal overflow at 320 px.
+- Below 640 px (`@media (width <= 640px)`) or when `orientation="vertical"`, the list stacks
+  vertically with a line connecting consecutive markers.
+- The marker diameter uses the existing `--sg-chip-size` token, so the component follows the
+  `compact`, `standard` and `comfortable` densities, and spacing uses the shared `--s*` scale.
+
+## Theme
+
+`SgStepper` reads only design tokens from `src/styles/tokens.css` — no hexadecimal or `rgb()` colour
+is hard-coded. Light and dark themes, reduced transparency and forced reduced motion are inherited
+from the Soft Glass runtime. Marker fills use ink, sage (`--now`) and fault (`--fault`) tokens with
+`--on-ink` text; connectors use the 3:1 `--sg-control-border` token and `--now` once a segment is
+completed.
+
+## Internationalization
+
+Default English labels live in `src/labels.ts`:
+
+| Label key       | Default     |
+| --------------- | ----------- |
+| `stepper`       | `Steps`     |
+| `stepCompleted` | `Completed` |
+| `stepOptional`  | `Optional`  |
+| `stepError`     | `Error`     |
+
+Override them with `createSoftGlass({ labels })`, or pass `ariaLabel` per instance:
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+app.use(
+  createSoftGlass({
+    labels: {
+      stepper: 'Étapes',
+      stepCompleted: 'Terminé',
+      stepOptional: 'Facultatif',
+      stepError: 'Erreur',
+    },
+  }),
+)
+```
