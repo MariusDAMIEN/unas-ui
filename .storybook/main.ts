@@ -83,6 +83,7 @@ const config = {
           'SgStepper',
           'SgSurface',
           'SgTimeline',
+          'SgToolbar',
         ],
         'PrimeVue',
         [

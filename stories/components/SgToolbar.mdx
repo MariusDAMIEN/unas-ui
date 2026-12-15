@@ -1,0 +1,151 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgToolbar.stories'
+
+<Meta of={Stories} />
+
+# SgToolbar
+
+`SgToolbar` is an accessible action bar following the WAI-ARIA Toolbar pattern. It renders a
+`role="toolbar"` region with `aria-orientation` and `aria-label`, keeps a single tab stop across its
+controls through a roving tabindex, and moves focus with the arrow keys, `Home` and `End`. Controls
+stay native elements — `button`, `a[href]`, `input`, `select`, etc. — and are grouped with ordinary
+`role="group"` containers. It uses only Soft Glass tokens, supports RTL through logical properties
+and reversed horizontal keys, and requires no additional dependency.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import Button from 'primevue/button'
+import { SgToolbar } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgToolbar aria-label="Document actions">
+    <div role="group" aria-label="History">
+      <Button label="Undo" severity="secondary" size="small" rounded />
+      <Button label="Redo" severity="secondary" size="small" rounded />
+    </div>
+    <div role="group" aria-label="Clipboard">
+      <Button label="Copy" severity="secondary" size="small" rounded />
+      <Button label="Paste" severity="secondary" size="small" rounded disabled />
+    </div>
+  </SgToolbar>
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Vertical
+
+<Canvas of={Stories.Vertical} />
+
+### Groups
+
+<Canvas of={Stories.Groups} />
+
+### Disabled items
+
+<Canvas of={Stories.Disabled} />
+
+### RTL
+
+<Canvas of={Stories.Rtl} />
+
+### Loop disabled
+
+<Canvas of={Stories.NoLoop} />
+
+### Usage / Editor toolbar
+
+<Canvas of={Stories.EditorUsage} />
+
+### Usage / Filter toolbar
+
+<Canvas of={Stories.FilterUsage} />
+
+<Controls of={Stories.Default} />
+
+## API
+
+### Props
+
+| Property      | Type                         | Default          | Description                                                                                |
+| ------------- | ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------ |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'`   | Layout axis and the arrow keys handled by the toolbar.                                     |
+| `ariaLabel`   | `string`                     | labels `toolbar` | Accessible name of the toolbar. Defaults to the localized `toolbar` label (`Toolbar`).     |
+| `loop`        | `boolean`                    | `true`           | Wraps focus from the last enabled item to the first and back; disabled stops at the edges. |
+
+Inherited attributes (`class`, `style`, `id`, `aria-*`, `data-*`) are forwarded to the root element.
+
+### Slots
+
+- Default slot — toolbar items and optional `role="group"` containers. Items are queried in DOM
+  order across all groups.
+
+## Keyboard interaction
+
+| Key                                     | Behaviour                                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ArrowRight` / `ArrowLeft` (horizontal) | Move to the next / previous enabled item; reversed inside a `dir="rtl"` subtree.         |
+| `ArrowDown` / `ArrowUp` (vertical)      | Move to the next / previous enabled item.                                                |
+| `Home` / `End`                          | Move to the first / last enabled item.                                                   |
+| Other keys                              | Ignored; activation keys (`Enter`, `Space`) keep their native behaviour on each control. |
+
+Handled keys call `preventDefault()` so the page does not scroll. Keys pressed inside `input`,
+`textarea`, `select` or `[contenteditable]` items are never intercepted, so typing and cursor
+movement keep working.
+
+### Roving tabindex
+
+- Exactly one enabled item has `tabindex="0"`; every other control (including disabled, `aria-disabled`
+  and `hidden` items) gets `tabindex="-1"`.
+- The first enabled item is the initial tab stop. Focusing an item with pointer or programmatic focus
+  moves the tab stop to it.
+- `disabled`, `aria-disabled="true"`, `hidden`, `inert` and CSS-hidden controls are skipped and
+  removed from the tab sequence.
+- Items added or removed dynamically and state changes are observed with a `MutationObserver` and
+  reapplied on component updates. When the active item disappears or becomes unavailable, the tab
+  stop falls back to the first enabled item.
+
+## Accessibility and best practices
+
+- Always provide an accessible name: use the visible context, or pass `aria-label` / the `ariaLabel`
+  prop when the toolbar has no associated heading.
+- Group related controls in `role="group"` containers with an `aria-label` or `aria-labelledby` so
+  screen readers can announce the group.
+- Keep items as native controls (`button`, `a[href]`, `input`, `select`) rather than wrapping them in
+  extra focusable elements; avoid nested tab stops inside an item.
+- The toolbar handles navigation only; activation (`Enter`, `Space`, click) remains the native
+  behaviour of each control.
+- Do not intercept text entry: inputs and `contenteditable` elements are excluded from arrow-key
+  navigation.
+
+## Internationalization
+
+Default English labels live in `src/labels.ts`:
+
+| Label key | Default     |
+| --------- | ----------- |
+| `toolbar` | `'Toolbar'` |
+
+Override labels through the host runtime:
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+createSoftGlass({ labels: { toolbar: 'Barre d’outils' } })
+```
+
+## Styling
+
+The toolbar uses the translucent `--sg-glass` material with `--sg-blur` / `--sg-saturate`,
+`--elevation-raised`, `--rule` borders and `--r-l` radius. Padding derives from the density tokens
+`--sg-control-py` / `--sg-control-px`, so compact and comfortable densities apply automatically.
+Reduced transparency swaps to `--sg-solid` and removes the backdrop filter, reduced motion
+neutralizes the transition, forced-colours mode uses `Canvas` / `CanvasText`, and all spacing and
+group separators use logical properties (`padding-inline`, `border-inline-start`, `border-block-start`).
