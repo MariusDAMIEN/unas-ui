@@ -156,7 +156,8 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
   flex-direction: column;
   width: var(--plan-w);
   height: calc(100vh - 24px);
-  margin: 12px 0 12px 12px;
+  margin-block: 12px;
+  margin-inline: 12px 0;
   padding: var(--s3);
   border-radius: var(--r-xl);
   overflow: hidden auto;
@@ -208,8 +209,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
 .pill {
   position: absolute;
   top: 0;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   border-radius: var(--r-control);
   background: var(--sg-active);
   box-shadow: var(--sg-press);
@@ -247,7 +247,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
   background: none;
   color: var(--ink-2);
   font-size: var(--t-m);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   transition:
     background var(--m-fast) var(--ease),
@@ -313,7 +313,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
 
 .it-sm {
   min-height: var(--sg-nav-item-h-sm, 34px);
-  padding-left: var(--s4);
+  padding-inline-start: var(--s4);
   font-size: var(--t-s);
 }
 
@@ -329,7 +329,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
   .sg-rail {
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: min(300px, 100vw - 40px);
     height: calc(100% - 20px);
     margin: 10px;
@@ -344,7 +344,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
 .sg-rail.is-inline {
   position: relative;
   top: auto;
-  left: auto;
+  inset-inline-start: auto;
   width: var(--plan-w);
   max-width: 100%;
   height: auto;
@@ -386,7 +386,7 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
   .sg-rail.is-collapsed .it-count {
     position: absolute;
     top: calc(50% - var(--sg-chip-size) / 2 + var(--s1));
-    left: calc(50% + var(--sg-chip-size) / 2 - var(--s1));
+    inset-inline-start: calc(50% + var(--sg-chip-size) / 2 - var(--s1));
     min-width: var(--s4);
     height: var(--s4);
     padding: 0 var(--s1);
@@ -395,12 +395,23 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
     transform: translate(-50%, -50%);
   }
 
+  /* In RTL the inline-start edge maps to the right: mirror the centring translate so the badge
+     stays centred on the inline-end corner of the icon. An ancestor attribute selector is used
+     instead of :dir() because CSS minification lowers :dir() to language-based selectors. */
+  [dir='rtl'] .sg-rail.is-collapsed .it-count {
+    transform: translate(50%, -50%);
+  }
+
   .sg-rail.is-collapsed .it-lock {
     position: absolute;
     top: calc(50% + var(--sg-chip-size) / 2 - var(--s1));
-    left: calc(50% + var(--sg-chip-size) / 2 - var(--s1));
+    inset-inline-start: calc(50% + var(--sg-chip-size) / 2 - var(--s1));
     color: var(--ink-2);
     transform: translate(-50%, -50%);
+  }
+
+  [dir='rtl'] .sg-rail.is-collapsed .it-lock {
+    transform: translate(50%, -50%);
   }
 
   .sg-rail.is-collapsed .it[data-active='true'] .it-lock {

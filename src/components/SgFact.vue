@@ -177,7 +177,7 @@ function blur() {
 }
 
 .approx {
-  margin-right: 3px;
+  margin-inline-end: 3px;
   color: var(--ink-3);
   font-size: 0.9em;
 }
@@ -192,7 +192,7 @@ function blur() {
   align-self: center;
   width: 7px;
   height: 7px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   border-radius: 50%;
   background: var(--attn-mark);
 }

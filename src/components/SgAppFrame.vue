@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Soft Glass application frame: floating navigation on the left, sticky top bar, main content.
+// Soft Glass application frame: floating navigation on the inline-start side, sticky top bar, main content.
 // Below 1000 px the navigation becomes a modal drawer (APG dialog pattern): closed it is inert; open, the rest
 // of the frame is inert, Tab and Shift+Tab cycle inside the drawer, Escape closes it and focus returns to the
 // button that opened it. Overlays opened from the drawer (teleported menus) stay active.
@@ -167,7 +167,8 @@ defineExpose({ contentId: props.contentId })
   display: flex;
   align-items: center;
   gap: var(--s4);
-  padding: var(--s3) var(--s6) var(--s2) var(--s3);
+  padding-block: var(--s3) var(--s2);
+  padding-inline: var(--s3) var(--s6);
   transition:
     background var(--m-base) var(--ease),
     box-shadow var(--m-base) var(--ease);
@@ -191,7 +192,8 @@ defineExpose({ contentId: props.contentId })
 .frame-page {
   flex: 1;
   min-width: 0;
-  padding: var(--s2) var(--s6) calc(var(--s8) + var(--s2)) var(--s3);
+  padding-block: var(--s2) calc(var(--s8) + var(--s2));
+  padding-inline: var(--s3) var(--s6);
   outline: none;
 }
 
@@ -223,17 +225,26 @@ defineExpose({ contentId: props.contentId })
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Drawer-sized box: the fixed bar is also measured there during translation. */
+  /* Drawer-sized box: anchored to the inline-start edge and closed off that same edge.
+     In RTL the inline-start edge is the right side, so the closing translation is positive.
+     An ancestor attribute selector is used instead of :dir() because CSS minification lowers
+     :dir() to language-based selectors that miss dir="rtl" without a matching lang attribute. */
   .frame-nav {
     position: fixed;
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline-start: 0;
     z-index: 50;
     width: calc(min(300px, 100vw - 40px) + 20px);
     transform: translateX(calc(-100% - 24px));
     transition: transform var(--m-slow) var(--ease);
   }
 
-  .frame-nav.open {
+  [dir='rtl'] .frame-nav {
+    transform: translateX(calc(100% + 24px));
+  }
+
+  .frame-nav.open,
+  [dir='rtl'] .frame-nav.open {
     transform: none;
   }
 
@@ -244,13 +255,16 @@ defineExpose({ contentId: props.contentId })
   .frame-bar {
     flex-wrap: wrap;
     gap: var(--s2) var(--s3);
-    padding: var(--s3) max(var(--s4), env(safe-area-inset-right, 0px)) var(--s2)
-      max(var(--s4), env(safe-area-inset-left, 0px));
+    padding-block: var(--s3) var(--s2);
+    /* Safe-area insets stay physical and symmetric on both sides. */
+    padding-inline: max(var(--s4), env(safe-area-inset-left, 0px))
+      max(var(--s4), env(safe-area-inset-right, 0px));
   }
 
   .frame-page {
-    padding: var(--s1) max(var(--s4), env(safe-area-inset-right, 0px)) var(--s8)
-      max(var(--s4), env(safe-area-inset-left, 0px));
+    padding-block: var(--s1) var(--s8);
+    padding-inline: max(var(--s4), env(safe-area-inset-left, 0px))
+      max(var(--s4), env(safe-area-inset-right, 0px));
   }
 }
 </style>

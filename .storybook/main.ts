@@ -137,6 +137,7 @@ const config = {
           'Complex States',
           'Application layouts',
           'Overlays',
+          'RTL',
         ],
         'Resources',
         ['Changelog', 'Migration Guide', 'Roadmap'],
