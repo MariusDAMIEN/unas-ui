@@ -4,6 +4,16 @@ All notable changes to Unas UI are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-16
+
+### Changed
+
+- Replace Instrument Serif with self-hosted Belleza for display and page titles, including
+  `SgPageHeader`, authentication patterns and Storybook branding. Use Belleza's native 400 weight
+  and a dedicated `--tracking-display` token (`0.005em`). Interface text remains in Geist.
+- Introduce the semantic `--f-display` font token and `sg-display-font` utility; preserve
+  `--f-serif` and `sg-serif` for compatibility. Update typography documentation and font notices.
+
 ## [0.2.1] - 2026-12-15
 
 ### Added
@@ -117,6 +127,7 @@ All notable changes to Unas UI are documented in this file. The format follows
 - Forms pattern no longer overflows at 320 px.
 - Storybook preview no longer depends on the operating-system colour scheme for explicit themes.
 
+[0.2.2]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.2
 [0.2.1]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.0
 

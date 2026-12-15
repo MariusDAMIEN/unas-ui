@@ -7,8 +7,8 @@ following third-party works. Their licenses are compatible with open-source dist
 
 - **Geist** and **Geist Mono** — Copyright 2024 The Geist Project Authors
   (<https://github.com/vercel/geist-font>), licensed under the SIL Open Font License 1.1.
-- **Instrument Serif** — Copyright 2022 The Instrument Serif Project Authors
-  (<https://github.com/Instrument/instrument-serif>), licensed under the SIL Open Font License 1.1.
+- **Belleza** — Copyright 2012 The Belleza Project Authors
+  (<https://github.com/etunni/belleza>), licensed under the SIL Open Font License 1.1.
 
 ### SIL Open Font License 1.1
 

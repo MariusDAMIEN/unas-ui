@@ -40,7 +40,8 @@ body {
 }
 
 .sbdocs h1 {
-  font-family: var(--f-serif);
+  font-family: var(--f-display);
+  letter-spacing: var(--tracking-display);
   font-weight: 400;
   font-size: 44px;
   line-height: 1.05;

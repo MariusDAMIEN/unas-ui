@@ -2,7 +2,7 @@
 // The host runtime is installed by the application (`@unas-ui/core/host`).
 
 /** Version of this public surface, following semantic versioning. */
-export const UNAS_UI_VERSION = '0.2.1'
+export const UNAS_UI_VERSION = '0.2.2'
 
 export { useSoftGlass } from './softglass'
 export type {

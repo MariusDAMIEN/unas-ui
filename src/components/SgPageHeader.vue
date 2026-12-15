@@ -45,10 +45,10 @@ withDefaults(
 
 .sg-page-title {
   color: var(--ink);
-  font-family: var(--f-serif);
+  font-family: var(--f-display);
   font-size: var(--t-title);
   font-weight: var(--w-display);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-display);
   line-height: var(--lh-display);
   overflow-wrap: anywhere;
   text-wrap: balance;

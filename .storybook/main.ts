@@ -32,8 +32,8 @@ const config = {
     { from: '../node_modules/@fontsource-variable/geist/files', to: '/fonts/geist' },
     { from: '../node_modules/@fontsource-variable/geist-mono/files', to: '/fonts/geist-mono' },
     {
-      from: '../node_modules/@fontsource/instrument-serif/files',
-      to: '/fonts/instrument-serif',
+      from: '../node_modules/@fontsource/belleza/files',
+      to: '/fonts/belleza',
     },
   ],
   options: {

@@ -321,10 +321,10 @@ function submit() {
 .auth-title {
   margin-top: var(--s2);
   color: var(--ink);
-  font-family: var(--f-serif);
+  font-family: var(--f-display);
   font-size: var(--t-2xl);
   font-weight: var(--w-display);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: var(--tracking-display);
   line-height: 1.1;
 }
 
