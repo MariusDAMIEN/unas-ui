@@ -38,7 +38,9 @@ they render right-to-left regardless of the toolbar.
 | `SgSplitView`         | Panels follow the writing direction; horizontal arrows and pointer drags are mirrored.                        |
 
 Centering offsets (`left: 50%` with `translateX(-50%)`) are direction-independent and are kept as
-physical values. Safe-area insets inside `SgAppFrame` remain physical and symmetric.
+physical values. Safe-area insets (`env(safe-area-inset-left/right)`) inside `SgAppFrame` remain
+physical and are applied to their matching physical edges after the logical padding, so they line up
+with device cutouts in both LTR and RTL.
 
 ## `SgSplitView` specifics
 
@@ -54,6 +56,8 @@ Vertical layouts are unaffected.
   should be checked in your application.
 - Icons with inherent direction (back/forward arrows, chevrons) are supplied by the application;
   Unas UI does not automatically flip them.
+- `SgStepper` horizontal keyboard navigation in `clickable` mode (`ArrowLeft`/`ArrowRight`) is not
+  mirrored in RTL yet; `Home`/`End` and vertical arrows are unaffected.
 - `SgFact` and other tooltip-like surfaces stay in the viewport in both directions, but still do not
   use the browser top layer: verify clipping inside `overflow: hidden` containers.
 - The Storybook Direction toolbar affects the whole preview iframe, including the documentation
@@ -64,7 +68,8 @@ Vertical layouts are unaffected.
 `src/__tests__/rtl.spec.ts` includes a static guard over `src/components/*.vue` and
 `src/styles/*.css` that rejects physical direction properties (`text-align: left|right`,
 `margin-left|right`, `padding-left|right`, `border-left|right`, `float: left|right`, and
-non-centering `left`/`right` declarations), checks the RTL drawer closing rule and exercises
-`SgFact` and `SgSplitView` in a right-to-left container.
+non-centering `left`/`right` declarations), tolerates only `padding-left`/`padding-right` bound to
+`env(safe-area-inset-*)` on physical edges and checks those declarations in `SgAppFrame`, checks the
+RTL drawer closing rule and exercises `SgFact` and `SgSplitView` in a right-to-left container.
 
 <Canvas of={Stories.CollapsedRail} />

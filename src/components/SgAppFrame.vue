@@ -256,15 +256,20 @@ defineExpose({ contentId: props.contentId })
     flex-wrap: wrap;
     gap: var(--s2) var(--s3);
     padding-block: var(--s3) var(--s2);
-    /* Safe-area insets stay physical and symmetric on both sides. */
-    padding-inline: max(var(--s4), env(safe-area-inset-left, 0px))
-      max(var(--s4), env(safe-area-inset-right, 0px));
+    padding-inline: var(--s4);
+    /* Safe-area insets are physical values: apply them to the matching physical edge
+       after the logical padding so they win the cascade in both LTR and RTL. */
+    padding-left: max(var(--s4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--s4), env(safe-area-inset-right, 0px));
   }
 
   .frame-page {
     padding-block: var(--s1) var(--s8);
-    padding-inline: max(var(--s4), env(safe-area-inset-left, 0px))
-      max(var(--s4), env(safe-area-inset-right, 0px));
+    padding-inline: var(--s4);
+    /* Safe-area insets are physical values: apply them to the matching physical edge
+       after the logical padding so they win the cascade in both LTR and RTL. */
+    padding-left: max(var(--s4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--s4), env(safe-area-inset-right, 0px));
   }
 }
 </style>

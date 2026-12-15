@@ -297,8 +297,9 @@ In RTL, `SgAppFrame` anchors its navigation and mobile drawer to the right edge 
 in from the right), `SgNavRail` aligns items and indentation to the logical start with the collapsed
 count and lock badges on the inline-end corner, `SgStepper`, `SgSpaceButton` and `SgFact` align text
 and spacing logically, and `SgSplitView` mirrors horizontal arrow keys and pointer drags. Centering
-offsets (`left: 50%` with `translateX(-50%)`) and the symmetric safe-area insets in `SgAppFrame` are
-kept physical on purpose.
+offsets (`left: 50%` with `translateX(-50%)`) and the physical safe-area insets in `SgAppFrame`
+(`env(safe-area-inset-left/right)`), which are applied to their matching physical edges after the
+logical padding, are kept physical on purpose.
 
 Storybook includes a **Direction** (`LTR` / `RTL`) toolbar next to **Theme** and **Density**, plus a
 `Patterns/RTL` example page and documentation covering activation, mirrored behaviour, `SgSplitView`

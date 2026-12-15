@@ -49,9 +49,13 @@ const PHYSICAL_DECLARATIONS: { label: string; pattern: RegExp }[] = [
   { label: 'text-align left/right', pattern: /\btext-align\s*:\s*(?:left|right)\b/g },
   { label: 'float left/right', pattern: /\bfloat\s*:\s*(?:left|right)\b/g },
   { label: 'margin-left/right', pattern: /\bmargin-(?:left|right)\s*:/g },
-  { label: 'padding-left/right', pattern: /\bpadding-(?:left|right)\s*:/g },
   { label: 'border-left/right', pattern: /\bborder-(?:left|right)\s*:/g },
 ]
+
+// `padding-left`/`padding-right` are only tolerated for physical `env(safe-area-inset-*)`
+// values, applied after the logical `padding-inline` declaration so the insets map to the
+// matching physical edge in both directions (SgAppFrame.vue `.frame-bar` / `.frame-page`).
+const PHYSICAL_PADDING = /\bpadding-(left|right)\s*:\s*([^;{}]+)/g
 
 // Physical left/right offsets are only tolerated for viewport-centred elements (`left: 50%`,
 // `right: 50%` paired with `translateX(-50%)`). Documented exceptions:
@@ -69,6 +73,11 @@ describe('RTL static guards', () => {
         for (const match of cleaned.matchAll(pattern)) {
           violations.push(`${file}:${lineAt(cleaned, match.index)} ${label}: ${match[0].trim()}`)
         }
+      }
+      for (const match of cleaned.matchAll(PHYSICAL_PADDING)) {
+        const value = (match[2] ?? '').trim()
+        if (/env\(\s*safe-area-inset-(?:left|right)\b/.test(value)) continue
+        violations.push(`${file}:${lineAt(cleaned, match.index)} padding-${match[1]}: ${value}`)
       }
       for (const match of cleaned.matchAll(PHYSICAL_OFFSET)) {
         const value = (match[2] ?? '').trim()
@@ -90,6 +99,34 @@ describe('RTL static guards', () => {
     expect(componentStyle('SgSpaceButton.vue')).toMatch(/text-align:\s*start/)
     expect(componentStyle('SgFact.vue')).toMatch(/margin-inline-end:\s*3px/)
     expect(componentStyle('SgFact.vue')).toMatch(/margin-inline-start:\s*6px/)
+  })
+
+  it('applies physical safe-area insets on the matching edges after the logical padding', () => {
+    const appFrame = componentStyle('SgAppFrame.vue')
+    for (const selector of ['.frame-bar', '.frame-page']) {
+      const rules = [
+        ...appFrame.matchAll(new RegExp(`${selector.replace('.', '\\.')}\\s*\\{([^}]*)\\}`, 'g')),
+      ]
+        .map((match) => match[1] ?? '')
+        .filter((body) => /padding-inline\s*:\s*var\(--s4\)/.test(body))
+      expect(rules.length, `${selector} must keep the logical padding-inline`).toBe(1)
+      const body = rules[0] ?? ''
+      const inlineIndex = body.search(/padding-inline\s*:\s*var\(--s4\)/)
+      const leftIndex = body.search(
+        /padding-left\s*:\s*max\(\s*var\(--s4\)\s*,\s*env\(safe-area-inset-left\s*,\s*0px\)\s*\)/,
+      )
+      const rightIndex = body.search(
+        /padding-right\s*:\s*max\(\s*var\(--s4\)\s*,\s*env\(safe-area-inset-right\s*,\s*0px\)\s*\)/,
+      )
+      expect(
+        leftIndex,
+        `${selector} must declare padding-left with env(safe-area-inset-left)`,
+      ).toBeGreaterThan(inlineIndex)
+      expect(
+        rightIndex,
+        `${selector} must declare padding-right with env(safe-area-inset-right)`,
+      ).toBeGreaterThan(inlineIndex)
+    }
   })
 })
 
