@@ -6,8 +6,9 @@ import * as Stories from './SgNavRail.stories'
 # SgNavRail
 
 `SgNavRail` is floating glass side navigation. The active entry carries a raised white pill that
-slides from one entry to the next. Below 1000 px it becomes a drawer when placed inside
-`SgAppFrame`, with a close button.
+slides from one entry to the next. Above 1000 px it can collapse to an icon-only rail (`collapsed`)
+while keeping every accessible label. Below 1000 px it becomes a drawer when placed inside
+`SgAppFrame`, with a close button; the collapsed rail always shows its full labels in the drawer.
 
 ## Usage
 
@@ -47,6 +48,7 @@ const groups: NavGroup[] = [
 | `label`      | `string`         | labels `mainNavigation` | Accessible name of the `<nav>` landmark.                           |
 | `brandLabel` | `string`         | `'UNAS'`                | Label for the default brand slot.                                  |
 | `inline`     | `boolean`        | `false`                 | Places the rail in the flow (demos) instead of sticky positioning. |
+| `collapsed`  | `boolean`        | `false`                 | Icon-only rail above 1000 px (`--sg-rail-collapsed-w`).            |
 | `v-model`    | `string \| null` | `null`                  | Id of the active entry.                                            |
 
 ### `NavItem`
@@ -100,6 +102,10 @@ const groups: NavGroup[] = [
 ### Active entry
 
 <Canvas of={Stories.ProjectsActive} />
+
+### Collapsed
+
+<Canvas of={Stories.Collapsed} />
 <Controls of={Stories.Inline} />
 
 ## States and behavior
@@ -111,8 +117,14 @@ const groups: NavGroup[] = [
 - **Total**: grey informative number.
 - **Locked**: padlock plus hidden "(restricted access)"; the entry remains reachable to explain
   why access is refused.
-- The pill position is measured with `ResizeObserver` and on active/group changes, animating with
-  the `--spring` curve over `--m-slow`.
+- **Collapsed**: above 1000 px the rail uses `--sg-rail-collapsed-w` (76 px), entries are centred,
+  the default brand shows its symbol only, and each entry receives a native `title` tooltip.
+  Entry labels, group headings, the brand label, the `pendingSuffix` and the `restrictedAccess`
+  text remain in the DOM, visually hidden, so accessible names and counters are unchanged. Counts
+  become a compact badge on the icon chip corner, the padlock stays visible on the chip, and
+  informative `total` values are omitted. Group blocks are separated by a subtle rule.
+- The pill position is measured with `ResizeObserver` and on active/group/collapsed changes,
+  animating with the `--spring` curve over `--m-slow`.
 
 ## Responsive behavior
 
@@ -120,12 +132,24 @@ Inside `SgAppFrame` below 1000 px the rail becomes a fixed drawer (`width: min(3
 with strong glass and a visible close button. `SgAppFrame` manages focus trapping, inert regions
 and Escape closing.
 
+A `collapsed` rail only applies its reduced styles above 1000 px. In the mobile drawer (and in an
+`inline` rail at narrow widths) it always displays expanded labels, keeps the close button
+visible and functional, and omits the collapsed `title` tooltips. Above 1000 px, `SgAppFrame`
+detects a collapsed child with `:has(.sg-rail.is-collapsed)` and narrows its navigation column to
+`calc(var(--sg-rail-collapsed-w) + 24px)`; no API change is required on the host.
+
 ## Accessibility
 
 - Uses `<nav :aria-label>` with grouped lists labelled by heading ids.
 - Active entry sets `aria-current="page"`; counters and lock state include visually hidden text.
 - Icons are decorative (`aria-hidden="true"`); each entry always has a text label.
-- Reduced motion removes the pill slide and drawer transitions.
+- In collapsed mode labels and group headings are visually hidden with `.sg-visually-hidden`
+  (never `display: none` or `aria-hidden`), so every entry keeps its accessible name and grouped
+  lists keep a valid `aria-labelledby` target. `title` is only rendered in the icon-only layout.
+- Focus rings remain visible on the centred entries; reduced motion removes the pill slide and
+  drawer transitions; forced-colors borders are unchanged.
+- `before` and `footer` slot content is rendered as-is in collapsed mode: keep host-supplied
+  controls compact (for example an `SgSpaceButton` with initials only).
 
 ## Best practices
 

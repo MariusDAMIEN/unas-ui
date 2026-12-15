@@ -16,13 +16,15 @@ setup((app) => {
   app.use(runtime)
 })
 
-// Deterministic theme + density decorator: applies attributes synchronously before the story mounts, so
-// previews no longer depend on the OS colour scheme or on hook timing in the preview iframe.
+// Deterministic theme + density + direction decorator: applies attributes synchronously before the story
+// mounts, so previews no longer depend on the OS colour scheme or on hook timing in the preview iframe.
 const withUnasPreferences: Decorator = (storyFn, context) => {
   const theme = String(context.globals.theme || 'light')
   const density = String(context.globals.density || 'standard')
+  const direction = String(context.globals.direction || 'ltr')
   if (typeof document !== 'undefined') {
     document.documentElement.setAttribute('data-theme', theme)
+    document.documentElement.dir = direction === 'rtl' ? 'rtl' : 'ltr'
   }
   if (runtime && (density === 'compact' || density === 'standard' || density === 'comfortable')) {
     runtime.choices.density = density
@@ -58,8 +60,20 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    direction: {
+      description: 'Writing direction (left-to-right or right-to-left)',
+      toolbar: {
+        title: 'Direction',
+        icon: 'direction',
+        items: [
+          { value: 'ltr', title: 'LTR' },
+          { value: 'rtl', title: 'RTL' },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: 'light', density: 'standard' },
+  initialGlobals: { theme: 'light', density: 'standard', direction: 'ltr' },
   decorators: [withUnasPreferences],
   parameters: {
     layout: 'padded',

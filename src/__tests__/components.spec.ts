@@ -65,6 +65,81 @@ describe('SgNavRail', () => {
     })
     expect(wrapper.find('a.it').attributes('href')).toBe('#colors')
   })
+
+  it('renders expanded by default without collapsed class or title tooltips', () => {
+    const wrapper = mount(SgNavRail, { props: { groups, modelValue: 'docs' } })
+    expect(wrapper.find('.sg-rail').classes()).not.toContain('is-collapsed')
+    expect(wrapper.findAll('.it').every((el) => el.attributes('title') === undefined)).toBe(true)
+    expect(
+      wrapper.findAll('.it-n').every((el) => !el.classes().includes('sg-visually-hidden')),
+    ).toBe(true)
+    expect(wrapper.find('.rail-brand-compact').exists()).toBe(false)
+  })
+
+  it('collapses to icons while keeping accessible labels, statuses and tooltips', () => {
+    const rich: NavGroup[] = [
+      {
+        id: 'main',
+        label: 'Main',
+        items: [
+          { id: 'home', label: 'Overview', href: '#home' },
+          { id: 'docs', label: 'Documents', count: 3 },
+        ],
+      },
+      {
+        id: 'more',
+        label: 'More',
+        items: [
+          { id: 'fin', label: 'Finance', locked: true },
+          { id: 'team', label: 'Team', total: 8 },
+        ],
+      },
+    ]
+    const wrapper = mount(SgNavRail, {
+      props: { groups: rich, modelValue: 'docs', collapsed: true },
+    })
+    expect(wrapper.find('.sg-rail').classes()).toContain('is-collapsed')
+    const entries = wrapper.findAll('.it')
+    expect(entries).toHaveLength(4)
+    expect(entries.map((el) => el.attributes('title'))).toEqual([
+      'Overview',
+      'Documents',
+      'Finance',
+      'Team',
+    ])
+    for (const entry of entries) {
+      expect(entry.attributes('aria-hidden')).toBeUndefined()
+      expect(entry.text().trim().length).toBeGreaterThan(0)
+    }
+    expect(
+      wrapper.findAll('.it-n').every((el) => el.classes().includes('sg-visually-hidden')),
+    ).toBe(true)
+    expect(wrapper.text()).toContain('Documents')
+    expect(wrapper.text()).toContain('3 pending')
+    expect(wrapper.text()).toContain('(restricted access)')
+    expect(wrapper.find('[aria-current="page"]').text()).toContain('Documents')
+    expect(wrapper.find('.it-total').exists()).toBe(false)
+    const list = wrapper.find('ul[aria-labelledby]')
+    const headingId = list.attributes('aria-labelledby')!
+    const heading = wrapper.find(`[id="${headingId}"]`)
+    expect(heading.exists()).toBe(true)
+    expect(heading.classes()).toContain('sg-visually-hidden')
+    expect(heading.text()).toContain('Main')
+    expect(wrapper.find('.rail-brand-compact .sg-visually-hidden').text()).toBe('UNAS')
+  })
+
+  it('returns to the expanded rail when collapsed is toggled off', async () => {
+    const wrapper = mount(SgNavRail, { props: { groups, modelValue: 'docs', collapsed: true } })
+    expect(wrapper.find('.sg-rail').classes()).toContain('is-collapsed')
+    await wrapper.setProps({ collapsed: false })
+    expect(wrapper.find('.sg-rail').classes()).not.toContain('is-collapsed')
+    expect(wrapper.findAll('.it').every((el) => el.attributes('title') === undefined)).toBe(true)
+    expect(
+      wrapper.findAll('.it-n').every((el) => !el.classes().includes('sg-visually-hidden')),
+    ).toBe(true)
+    expect(wrapper.find('.rail-brand-compact').exists()).toBe(false)
+    expect(wrapper.find('.sg-brand').text()).toContain('UNAS')
+  })
 })
 
 describe('SgField', () => {

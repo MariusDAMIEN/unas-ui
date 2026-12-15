@@ -12,9 +12,8 @@ The package `@unas-ui/core` is framework-native to Vue 3 (it is not a multi-fram
 a host runtime for theme and accessibility preferences, self-hosted fonts, a dress-up preset for PrimeVue
 controls, and a set of accessible Vue components.
 
-> **Status: 0.2.0 (next minor release, prepared on this branch).** The API is usable and tested but
-> may evolve before 1.0.0. Minor releases before 1.0.0 may contain breaking changes documented in the
-> [changelog](CHANGELOG.md). The latest published GitHub release remains 0.1.0 until 0.2.0 is tagged.
+> **Status: 0.2.1 (released 2026-12-15).** The API is usable and tested but may evolve before 1.0.0.
+> Minor releases before 1.0.0 may contain breaking changes documented in the [changelog](CHANGELOG.md).
 
 ## Contents
 
@@ -25,6 +24,7 @@ controls, and a set of accessible Vue components.
 - [Design tokens and customization](#design-tokens-and-customization)
 - [PrimeVue controls and Content-Security-Policy](#primevue-controls-and-content-security-policy)
 - [Public exports](#public-exports)
+- [Right-to-left (RTL)](#right-to-left-rtl)
 - [Compatibility](#compatibility)
 - [Examples](#examples)
 - [Storybook](#storybook)
@@ -40,7 +40,7 @@ uses PrimeVue internals and the generated theme is validated against that exact 
 npm install vue@^3.5.0 primevue@4.5.5 @unas-ui/core
 ```
 
-### Installing the current 0.1.0 release
+### Installing the current 0.2.1 release
 
 The npm registry publication is prepared in the release workflow but the `@unas-ui` npm scope still needs
 to be claimed and an `NPM_TOKEN` secret configured (see [RELEASING.md](RELEASING.md) for the exact status).
@@ -48,12 +48,12 @@ Until the package is published on npm, install the exact version-identifiable ta
 release:
 
 ```bash
-npm install github:MariusDAMIEN/unas-ui#v0.1.0
+npm install github:MariusDAMIEN/unas-ui#v0.2.1
 # or directly the release tarball:
-npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
 ```
 
-Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.1.0"` are the standard distribution.
+Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.2.1"` are the standard distribution.
 
 ## Quick start
 
@@ -125,26 +125,32 @@ The complete, tested version of this example lives in [`examples/vite-vue`](exam
 Components are prefixed `Sg` (Soft Glass) and contain presentation and accessibility behavior only — no
 application routing, API calls, authentication or business rules.
 
-| Component           | Role                                                                                                                                    |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.          |
-| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                          |
-| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer. |
-| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                 |
-| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                       |
-| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                         |
-| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.     |
-| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                          |
-| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                             |
-| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                     |
-| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                           |
-| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot and drawer close button.                  |
-| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                          |
-| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                          |
-| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                  |
-| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                 |
-| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                 |
-| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                        |
+| Component           | Role                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.                                             |
+| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                                                             |
+| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer.                                    |
+| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                                                    |
+| `SgCodeBlock`       | Accessible code block with filename/language header, decorative aria-hidden line numbers, copy button with polite live region, keyboard scroll region and LTR code in RTL. |
+| `SgCommandPalette`  | Accessible command palette (combobox + listbox) with filtering, keyboard navigation, focus trap and localized labels.                                                      |
+| `SgContextMenu`     | Accessible context menu (right click, Shift+F10, arrow keys, type-ahead, viewport collision, RTL) with localized label and roving tabindex.                                |
+| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                                                          |
+| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                                                            |
+| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.                                        |
+| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                                                             |
+| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                                                                |
+| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                        |
+| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                              |
+| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                                   |
+| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                             |
+| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                             |
+| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                     |
+| `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                         |
+| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                                                    |
+| `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps.     |
+| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                    |
+| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                                                           |
+| `SgToolbar`         | Accessible WAI-ARIA action bar with roving tabindex, arrow-key/Home/End navigation, groups, RTL, optional loop and localized label.                                        |
 
 Dressed PrimeVue controls in the public catalog: accordion, autocomplete, avatar, breadcrumb, button,
 buttongroup, checkbox, datatable, datepicker, dialog, drawer, fileupload, iconfield, inputicon, inputnumber,
@@ -279,12 +285,36 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 | `@unas-ui/core/catalog`    | `PRIMEVUE_COMPONENTS`, `PRIMEVUE_DIRECTIVES`.                                                                                                                                                                                                                                      |
 | `@unas-ui/core/contrast`   | WCAG contrast helpers.                                                                                                                                                                                                                                                             |
 
+## Right-to-left (RTL)
+
+Unas UI components use CSS logical properties and follow the writing direction inherited from the
+document or any ancestor. Enable right-to-left layouts for Arabic, Hebrew or Persian by setting the
+direction on `<html>`:
+
+```html
+<html dir="rtl" lang="ar"></html>
+```
+
+In RTL, `SgAppFrame` anchors its navigation and mobile drawer to the right edge (the drawer slides
+in from the right), `SgNavRail` aligns items and indentation to the logical start with the collapsed
+count and lock badges on the inline-end corner, `SgStepper`, `SgSpaceButton` and `SgFact` align text
+and spacing logically, `SgCodeBlock` orders its header and actions logically while keeping the
+code surface `dir="ltr"`, and `SgSplitView` and `SgToolbar` mirror horizontal arrow keys (and
+pointer drags for `SgSplitView`). Centering
+offsets (`left: 50%` with `translateX(-50%)`) and the physical safe-area insets in `SgAppFrame`
+(`env(safe-area-inset-left/right)`), which are applied to their matching physical edges after the
+logical padding, are kept physical on purpose.
+
+Storybook includes a **Direction** (`LTR` / `RTL`) toolbar next to **Theme** and **Density**, plus a
+`Patterns/RTL` example page and documentation covering activation, mirrored behaviour, `SgSplitView`
+specifics and known limits.
+
 ## Compatibility
 
 - Vue `^3.5.0`, PrimeVue `4.5.5`, TypeScript with `moduleResolution: "bundler"`.
 - Node.js `^22.18.0` or `>=24.12.0` for building and contributing.
 - Modern evergreen browsers (Chrome, Firefox, Safari). No Internet Explorer support.
-- Client-side rendering. Server-side rendering is not validated in 0.1.0.
+- Client-side rendering. Server-side rendering is not validated in 0.2.1.
 - Icons: `lucide-vue-next` (ISC) is an installed dependency of the package.
 - Not included: routing, state management, forms validation, backend integrations, business logic.
 
@@ -295,7 +325,7 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 
 ## Storybook
 
-The public Storybook is deployed at [unas-ui.damien.pw](https://unas-ui.damien.pw). It is built from `stories/` and `.storybook/` with Storybook 11 and the official Vue 3 + Vite integration; Storybook is a development-only dependency and is excluded from the published package.
+The public Storybook is deployed at [unas-ui.damien.pw](https://unas-ui.damien.pw). It is built from `stories/` and `.storybook/` with Storybook 11 and the official Vue 3 + Vite integration; Storybook is a development-only dependency and is excluded from the published package. The preview toolbar exposes **Theme** (light/dark/system), **Density** and **Direction** (`LTR` / `RTL`, applied synchronously to `<html dir>`), so any story can be inspected in right-to-left mode.
 
 ```bash
 npm run storybook        # local development server on port 6006

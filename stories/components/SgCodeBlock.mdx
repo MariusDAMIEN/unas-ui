@@ -1,0 +1,182 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgCodeBlock.stories'
+
+<Meta of={Stories} />
+
+# SgCodeBlock
+
+`SgCodeBlock` is an accessible code block built on a semantic `<pre><code>` element. It renders an
+optional header with a file name and language badge, decorative line numbers hidden from assistive
+technologies, an accessible copy-to-clipboard button with a polite live region, and a
+keyboard-focusable horizontal scroll region. The code surface always reads left-to-right, even in
+RTL layouts, while the header and actions follow the inherited direction with logical properties.
+It uses only Soft Glass tokens and requires no additional dependency.
+
+No syntax highlighting is included by design: colours are inherited from the theme so text keeps
+WCAG 2.2 AA contrast in light, dark, reduced-transparency and forced-colours modes.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgCodeBlock } from '@unas-ui/core'
+
+const code = `const greeting = 'hello'\nconsole.log(greeting)`
+</script>
+
+<template>
+  <SgCodeBlock code="..." filename="greeting.ts" language="typescript" @copy="onCopy" />
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### With filename and language
+
+<Canvas of={Stories.WithFilename} />
+
+### Without line numbers
+
+<Canvas of={Stories.NoLineNumbers} />
+
+### Copy disabled
+
+<Canvas of={Stories.CopyDisabled} />
+
+### Wrap long lines
+
+<Canvas of={Stories.Wrap} />
+
+### Long code (horizontal scroll)
+
+<Canvas of={Stories.LongCode} />
+
+### Max height (vertical scroll)
+
+<Canvas of={Stories.MaxHeight} />
+
+### RTL
+
+<Canvas of={Stories.Rtl} />
+
+### Dark theme
+
+<Canvas of={Stories.DarkTheme} />
+
+<Controls of={Stories.Default} />
+
+## API
+
+### Props
+
+| Property      | Type      | Default            | Description                                                                                  |
+| ------------- | --------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| `code`        | `string`  | — (required)       | Raw code displayed in the block and copied as-is. A single trailing newline is not numbered. |
+| `language`    | `string`  | `undefined`        | Language name shown as a badge in the header and mirrored on the `<code>` `data-language`.   |
+| `filename`    | `string`  | `undefined`        | File name shown in the header before the language badge.                                     |
+| `lineNumbers` | `boolean` | `true`             | Renders decorative line numbers with `aria-hidden="true"`; never part of the copied text.    |
+| `copyable`    | `boolean` | `true`             | Shows the copy button in the header.                                                         |
+| `wrap`        | `boolean` | `false`            | Wraps long lines instead of scrolling horizontally; removes the horizontal tab stop.         |
+| `maxHeight`   | `string`  | `undefined`        | Maximum height of the code area (any CSS length, e.g. `12rem`); enables vertical scrolling.  |
+| `ariaLabel`   | `string`  | labels `codeBlock` | Accessible name of the focusable scroll region (`role="region"`).                            |
+
+Inherited attributes (`class`, `style`, `id`, `data-*`) are forwarded to the root `SgSurface`.
+
+### Events
+
+| Event  | Payload        | Description                                                        |
+| ------ | -------------- | ------------------------------------------------------------------ |
+| `copy` | `code: string` | Emitted after a successful copy; always the raw `code` prop value. |
+
+### Slots
+
+- `#header` — replaces the default file name and language badge. Receives `{ filename, language }`.
+- `#actions` — additional header actions rendered next to (before) the copy button. Receives
+  `{ copy, state }`, where `state` is `'idle' | 'copied' | 'error'` and `copy()` triggers the same
+  copy flow as the built-in button.
+
+## Accessibility
+
+- The code is a real `<pre><code>` block. Line numbers are separate spans marked
+  `aria-hidden="true"`, so screen readers read only the code, on one logical flow.
+- The copy control is a native `<button type="button">` with an accessible name from the localized
+  `copy` label (`Copy code`). Its icon is decorative (`aria-hidden="true"`) and the focus ring uses
+  `--focus-ring` / `--focus-ring-width`.
+- Copy feedback is rendered in an always-present `role="status"` live region with
+  `aria-live="polite"`: `Code copied` on success, `Unable to copy code` on failure. The message is
+  reset after about two seconds; the timer is restarted on a new copy and cleared on unmount.
+- If the asynchronous Clipboard API is unavailable or rejects, the component falls back to
+  `document.execCommand('copy')`. When both fail, the error is announced visibly through the icon
+  and colour state and in the live region — there is no silent failure.
+- The scroll area is a `role="region"` with an accessible name (`ariaLabel` or the localized
+  `codeBlock` label). It receives `tabindex="0"` when horizontal scrolling is possible (`wrap` is
+  `false`) or when `maxHeight` enables vertical scrolling, so keyboard users can scroll with the
+  arrow keys without a pointer.
+
+### Keyboard interaction
+
+| Key                              | Behaviour                                                      |
+| -------------------------------- | -------------------------------------------------------------- |
+| `Tab`                            | Moves focus to the copy button and the scroll region in order. |
+| Arrow keys / `PageUp`/`PageDown` | Scroll the focused code region (native browser behaviour).     |
+| `Enter` / `Space` on copy        | Copies the raw code and announces the result.                  |
+
+### RTL
+
+Header and actions use logical flex ordering and `margin-inline-start`, so in `dir="rtl"` the file
+name starts on the right and actions sit at the logical end. The code area itself carries
+`dir="ltr"` so code, indentation and line numbers stay readable in their original order.
+
+## Internationalization
+
+Default English labels live in `src/labels.ts`:
+
+| Label key   | Default                 |
+| ----------- | ----------------------- |
+| `codeBlock` | `'Code block'`          |
+| `copy`      | `'Copy code'`           |
+| `copied`    | `'Code copied'`         |
+| `copyError` | `'Unable to copy code'` |
+
+Override them through the host runtime or merged labels:
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+createSoftGlass({
+  labels: {
+    codeBlock: 'Bloc de code',
+    copy: 'Copier le code',
+    copied: 'Code copié',
+    copyError: 'Impossible de copier le code',
+  },
+})
+```
+
+## Styling
+
+The block is an `SgSurface` with the `solid` material and `m` radius, and uses `--sg-well` for the
+code area and sticky line-number gutter. The filename uses `--f-mono`, the language badge uses
+`--chip` / `--rule-soft` / `--r-xs`, and the copy button uses `--sg-field`, `--rule`,
+`--control-h-sm`, `--sg-option-px` / `--sg-option-py` and `--r-control`, so density tokens apply
+automatically. Feedback colours use `--success` and `--fault`, line numbers use `--ink-3`.
+Reduced transparency swaps the well for `--sg-solid` (no backdrop blur is used at all), reduced
+motion disables transitions, and forced-colours mode maps surfaces to `Canvas`/`CanvasText` and
+focus to `Highlight`.
+
+## Best practices and limits
+
+- Use the `filename` and `language` props to give context; when the block has a nearby heading,
+  pass a specific `ariaLabel` so the region is distinguishable from other blocks on the page.
+- Keep `code` as plain text; do not pass rendered HTML and do not rely on the block for syntax
+  highlighting (out of scope by design).
+- Use `maxHeight` for long listings; the scroll container is keyboard focusable, and its
+  `overscroll-behavior: contain` avoids scrolling the page when it reaches an edge.
+- Very long lines without `wrap` scroll inside the block, never the page; in narrow viewports
+  (down to 320 px) the header wraps and the code area keeps its own horizontal scroll.
+- Line numbers are decorative and are never copied; trailing whitespace is preserved as written in
+  `code`.

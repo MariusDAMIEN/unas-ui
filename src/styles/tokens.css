@@ -120,6 +120,8 @@
   --sg-active: #fffffff0;
   --sg-well: #29342e0e;
   --sg-blur: 30px;
+  /* Stacking: overlay layers sit above application content (skip link is 2000). */
+  --sg-z-context-menu: 1600;
   --sg-saturate: 175%;
   --sg-solid-blur: 0px;
   --sg-solid-saturate: 100%;
@@ -195,6 +197,7 @@
   --row: 44px;
   --row-dense: 36px;
   --plan-w: 264px;
+  --sg-rail-collapsed-w: 76px;
   --control-h: 40px;
   --control-h-sm: 32px;
   --control-h-lg: 48px;

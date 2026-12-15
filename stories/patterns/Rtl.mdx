@@ -1,0 +1,75 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import * as Stories from './Rtl.stories'
+
+<Meta of={Stories} />
+
+# Right-to-left (RTL)
+
+Unas UI components use CSS logical properties so they follow the writing direction of their
+container: Arabic, Hebrew and Persian interfaces mirror navigation, text alignment, spacing and
+drawer motion without extra configuration.
+
+<Canvas of={Stories.Default} />
+
+## Activation
+
+Set the direction on the document element (or on any ancestor of the Unas UI components):
+
+```html
+<html dir="rtl" lang="ar"></html>
+```
+
+Components read the inherited direction; no runtime option is required. The **Direction** toolbar
+in Storybook switches `<html dir>` between `LTR` and `RTL` synchronously for any story, alongside the
+existing **Theme** and **Density** toolbars. Use the **Theme** toolbar to inspect the RTL examples in
+light and dark themes. The stories on this page also wrap their sample in a `dir="rtl"` container so
+they render right-to-left regardless of the toolbar.
+
+## What mirrors
+
+| Area                  | Behaviour in `dir="rtl"`                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `SgAppFrame`          | Navigation column and mobile drawer anchor to the right; the closed drawer translates from the right edge.    |
+| `SgNavRail`           | Items align to the logical start, small entries indent from the start, and the rail margin sits on its start. |
+| Collapsed `SgNavRail` | Count and padlock badges stay centred on the inline-end corner of the icon (top-left in RTL).                 |
+| `SgStepper`           | Labels align to the logical start; the vertical connector sits under the marker on the start side.            |
+| `SgSpaceButton`       | Avatar, name column and chevron follow the reading direction; text aligns to the logical start.               |
+| `SgFact`              | The `≈` and status dot spacing uses logical margins; the tooltip stays clamped inside the viewport.           |
+| `SgSplitView`         | Panels follow the writing direction; horizontal arrows and pointer drags are mirrored.                        |
+
+Centering offsets (`left: 50%` with `translateX(-50%)`) are direction-independent and are kept as
+physical values. Safe-area insets (`env(safe-area-inset-left/right)`) inside `SgAppFrame` remain
+physical and are applied to their matching physical edges after the logical padding, so they line up
+with device cutouts in both LTR and RTL.
+
+## `SgSplitView` specifics
+
+When the horizontal layout is inside `dir="rtl"`, the start panel is laid out on the right. The
+separator handle sets `data-rtl="true"`, mirrors horizontal arrow keys (ArrowLeft grows the start
+panel), measures pointer drags from the right edge and updates the handle's value text accordingly.
+Vertical layouts are unaffected.
+
+## Known limits
+
+- PrimeVue controls follow the direction of their container through the shared Unas UI theme;
+  third-party overlays that use physical `position` options (for example a custom teleported menu)
+  should be checked in your application.
+- Icons with inherent direction (back/forward arrows, chevrons) are supplied by the application;
+  Unas UI does not automatically flip them.
+- `SgStepper` horizontal keyboard navigation in `clickable` mode (`ArrowLeft`/`ArrowRight`) is not
+  mirrored in RTL yet; `Home`/`End` and vertical arrows are unaffected.
+- `SgFact` and other tooltip-like surfaces stay in the viewport in both directions, but still do not
+  use the browser top layer: verify clipping inside `overflow: hidden` containers.
+- The Storybook Direction toolbar affects the whole preview iframe, including the documentation
+  chrome; switch back to `LTR` to read the documentation pages.
+
+## Verification
+
+`src/__tests__/rtl.spec.ts` includes a static guard over `src/components/*.vue` and
+`src/styles/*.css` that rejects physical direction properties (`text-align: left|right`,
+`margin-left|right`, `padding-left|right`, `border-left|right`, `float: left|right`, and
+non-centering `left`/`right` declarations), tolerates only `padding-left`/`padding-right` bound to
+`env(safe-area-inset-*)` on physical edges and checks those declarations in `SgAppFrame`, checks the
+RTL drawer closing rule and exercises `SgFact` and `SgSplitView` in a right-to-left container.
+
+<Canvas of={Stories.CollapsedRail} />

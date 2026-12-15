@@ -9,6 +9,7 @@ const meta = {
     brandLabel: 'WORKSPACE',
     label: 'Main navigation',
     inline: true,
+    collapsed: false,
     showSlots: false,
     initialActive: 'overview',
   },
@@ -26,6 +27,10 @@ const meta = {
       control: 'boolean',
       description: 'Places the rail in the flow for demos instead of sticky positioning.',
     },
+    collapsed: {
+      control: 'boolean',
+      description: 'Icon-only rail above 1000 px; labels stay available to assistive technology.',
+    },
     showSlots: {
       control: 'boolean',
       description: 'Demonstrates the brand, before and footer slots.',
@@ -40,7 +45,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Floating glass side navigation with a sliding active pill, group labels, pending counters, informative totals, locked entries and optional brand, before and footer slots.',
+          'Floating glass side navigation with a sliding active pill, group labels, pending counters, informative totals, locked entries, optional brand, before and footer slots, and an icon-only collapsed mode.',
       },
     },
   },
@@ -60,4 +65,8 @@ export const WithSlots: Story = {
 
 export const ProjectsActive: Story = {
   args: { inline: true, initialActive: 'projects' },
+}
+
+export const Collapsed: Story = {
+  args: { inline: true, collapsed: true },
 }

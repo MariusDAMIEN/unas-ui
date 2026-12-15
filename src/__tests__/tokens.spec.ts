@@ -148,3 +148,12 @@ describe('reduce motion', () => {
       expect(o[d]).toBe('0s')
   })
 })
+
+describe('layout tokens', () => {
+  it('defines a collapsed rail width smaller than the full rail', () => {
+    const collapsed = light['--sg-rail-collapsed-w']
+    expect(collapsed).toMatch(/^\d+(\.\d+)?px$/)
+    expect(parseFloat(collapsed!)).toBeGreaterThan(0)
+    expect(parseFloat(collapsed!)).toBeLessThan(parseFloat(light['--plan-w']!))
+  })
+})

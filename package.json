@@ -1,7 +1,7 @@
 {
   "name": "@unas-ui/core",
-  "version": "0.2.0",
-  "description": "Unas UI \u2014 Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
+  "version": "0.2.1",
+  "description": "Unas UI — Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://github.com/MariusDAMIEN/unas-ui#readme",

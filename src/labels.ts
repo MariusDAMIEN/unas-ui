@@ -1,6 +1,7 @@
 // Localized strings used by Unas UI components and the PrimeVue runtime. Applications can override any subset
 // through `createSoftGlass({ labels })`; components read the merged labels by injection.
 import { inject, type InjectionKey } from 'vue'
+import type { CodeBlockLabels } from './types'
 
 export interface PrimeVueLabels {
   emptyMessage: string
@@ -11,7 +12,7 @@ export interface PrimeVueLabels {
   ariaClose: string
 }
 
-export interface UnasLabels {
+export interface UnasLabels extends CodeBlockLabels {
   skipToContent: string
   mainNavigation: string
   openNavigation: string
@@ -22,6 +23,20 @@ export interface UnasLabels {
   dismiss: string
   commandKey: string
   controlKey: string
+  commandPalette: string
+  commandPalettePlaceholder: string
+  commandPaletteEmpty: string
+  stepper: string
+  stepCompleted: string
+  stepOptional: string
+  stepError: string
+  splitViewHandle: string
+  toolbar: string
+  contextMenu: string
+  codeBlock: string
+  copy: string
+  copied: string
+  copyError: string
   factVerified: string
   factToVerify: string
   factHypothesis: string
@@ -43,6 +58,20 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   dismiss: 'Dismiss',
   commandKey: 'Command',
   controlKey: 'Control',
+  commandPalette: 'Command palette',
+  commandPalettePlaceholder: 'Search commands…',
+  commandPaletteEmpty: 'No matching commands',
+  stepper: 'Steps',
+  stepCompleted: 'Completed',
+  stepOptional: 'Optional',
+  stepError: 'Error',
+  splitViewHandle: 'Resize panels',
+  toolbar: 'Toolbar',
+  contextMenu: 'Context menu',
+  codeBlock: 'Code block',
+  copy: 'Copy code',
+  copied: 'Code copied',
+  copyError: 'Unable to copy code',
   factVerified: 'Verified',
   factToVerify: 'To verify',
   factHypothesis: 'Hypothesis',

@@ -9,6 +9,7 @@ const props = withDefaults(
     brandLabel?: string
     label?: string
     inline?: boolean
+    collapsed?: boolean
     showSlots?: boolean
     initialActive?: string
   }>(),
@@ -16,6 +17,7 @@ const props = withDefaults(
     brandLabel: 'WORKSPACE',
     label: 'Main navigation',
     inline: true,
+    collapsed: false,
     showSlots: false,
     initialActive: 'overview',
   },
@@ -34,13 +36,14 @@ const activeLabel = computed(() => selected.value?.label ?? active.value ?? 'non
 </script>
 
 <template>
-  <div class="rail-demo" :class="{ 'is-inline': props.inline }">
+  <div class="rail-demo" :class="{ 'is-inline': props.inline, 'is-collapsed': props.collapsed }">
     <SgNavRail
       v-model="active"
       :groups="navGroups"
       :brand-label="props.brandLabel"
       :label="props.label"
       :inline="props.inline"
+      :collapsed="props.collapsed"
       @select="selected = $event"
       @close="closeCount += 1"
     >
@@ -97,6 +100,12 @@ const activeLabel = computed(() => selected.value?.label ?? active.value ?? 'non
   font-weight: 650;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+@media (width > 1000px) {
+  .rail-demo.is-collapsed {
+    grid-template-columns: var(--sg-rail-collapsed-w) minmax(0, 1fr);
+  }
 }
 
 @media (width <= 640px) {

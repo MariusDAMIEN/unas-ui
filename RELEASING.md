@@ -14,11 +14,11 @@ Unas UI follows Semantic Versioning. Before `1.0.0`, a minor bump may include a 
 5. The `Release` GitHub Actions workflow builds and tests the tag, attaches the npm tarball
    (`unas-ui-core-X.Y.Z.tgz`) to the GitHub release and publishes the package to the npm registry.
 
-## Current publication status (0.1.0)
+## Current publication status (0.2.1)
 
 - Repository: <https://github.com/MariusDAMIEN/unas-ui> (public).
-- GitHub release `v0.1.0` provides the installable tarball
-  `https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz`.
+- GitHub release `v0.2.1` provides the installable tarball
+  `https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz`.
 - **npm registry publication is blocked in the initial environment**:
   - the local npm client is not authenticated (`npm whoami` fails with `ENEEDAUTH`), so `npm publish`
     cannot be executed from the release workstation;
@@ -32,6 +32,6 @@ Unas UI follows Semantic Versioning. Before `1.0.0`, a minor bump may include a 
      GitHub (Settings → Secrets and variables → Actions).
   3. Push a new tag (or re-run the `Release` workflow for the tag). The workflow runs
      `npm publish --provenance --access public` and the npm package becomes the primary distribution;
-     consumers can then depend on `"@unas-ui/core": "^0.1.0"`.
+     consumers can then depend on `"@unas-ui/core": "^0.2.1"`.
 - Until then, consumers install the exact GitHub release tarball URL, which is version-identifiable and does
   not rely on a local checkout path.

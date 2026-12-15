@@ -4,19 +4,18 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Roadmap and known limits
 
-## Next steps (post-0.2.0)
+## Next steps (post-0.2.1)
 
-- **Additional components:** command palette, stepper, context menu primitives, split view /
-  resizable panels, toolbar, navigation rail icon mode. Evaluate PrimeVue wrappers before writing
-  new primitives.
-- **PrimeVue catalog:** tree, tree table, confirm dialog/confirmation service, data view, toolbar,
-  overlay badge and input group after visual validation in Storybook.
+- **Additional components:** evaluate PrimeVue wrappers before writing new primitives. The
+  accessible toolbar (`SgToolbar`, SNE-12), context menu (`SgContextMenu`, SNE-13) and code block
+  (`SgCodeBlock`, SNE-14) primitives are now delivered.
+- **PrimeVue catalog:** tree, tree table, confirm dialog/confirmation service, data view,
+  PrimeVue Toolbar control, overlay badge and input group after visual validation in Storybook.
 - **Token export:** generate a design-tool friendly token export (JSON) from `tokens.css` without
   introducing a runtime dependency.
 - **Visual regression:** store and compare Playwright screenshots in CI (Linux reference images)
   in addition to the current semantic and accessibility tests.
 - **SSR validation:** verify Vue SSR output and hydration for the runtime and components.
-- **RTL:** audit logical properties and add RTL examples.
 
 ## Deliberately not implemented
 
