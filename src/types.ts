@@ -71,3 +71,17 @@ export interface CommandGroup {
   label?: string
   items: CommandItem[]
 }
+
+export interface StepperItem {
+  id: string
+  label: string
+  description?: string
+  /** Marks the step as optional; rendered with the localized `stepOptional` label. */
+  optional?: boolean
+  /** Prevents activation in clickable mode and attenuates the step. */
+  disabled?: boolean
+  /** Shows an attention mark and the localized `stepError` status text. */
+  error?: boolean
+}
+
+export type StepperOrientation = 'horizontal' | 'vertical'

@@ -25,6 +25,10 @@ export interface UnasLabels {
   commandPalette: string
   commandPalettePlaceholder: string
   commandPaletteEmpty: string
+  stepper: string
+  stepCompleted: string
+  stepOptional: string
+  stepError: string
   factVerified: string
   factToVerify: string
   factHypothesis: string
@@ -49,6 +53,10 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   commandPalette: 'Command palette',
   commandPalettePlaceholder: 'Search commands…',
   commandPaletteEmpty: 'No matching commands',
+  stepper: 'Steps',
+  stepCompleted: 'Completed',
+  stepOptional: 'Optional',
+  stepError: 'Error',
   factVerified: 'Verified',
   factToVerify: 'To verify',
   factHypothesis: 'Hypothesis',
