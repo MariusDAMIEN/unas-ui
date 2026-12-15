@@ -1,0 +1,168 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgContextMenu.stories'
+
+<Meta of={Stories} />
+
+# SgContextMenu
+
+`SgContextMenu` is an accessible context menu following the WAI-ARIA Menu Button / Context Menu
+pattern. It opens on right click, `Shift+F10` or the `ContextMenu` key, teleports its `role="menu"`
+to the body with fixed positioning, keeps itself inside the viewport (flipping and clamping), and
+restores focus to the trigger only when focus was inside the menu when it closed. It uses only Soft
+Glass tokens, supports RTL through logical properties and mirrored positioning, and requires no
+additional dependency.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgContextMenu, type ContextMenuItem } from '@unas-ui/core'
+
+const items: ContextMenuItem[] = [
+  { id: 'copy', label: 'Copy', shortcut: 'mod+C' },
+  { id: 'paste', label: 'Paste', shortcut: 'mod+V', disabled: true },
+  { id: 'rename', label: 'Rename', separatorBefore: true },
+  { id: 'delete', label: 'Delete', danger: true },
+]
+
+const open = ref(false)
+const lastSelected = ref<string | null>(null)
+
+function onSelect(id: string) {
+  lastSelected.value = id
+}
+</script>
+
+<template>
+  <SgContextMenu v-model:open="open" :items="items" @select="onSelect">
+    <button type="button" class="my-trigger">Right-click me</button>
+  </SgContextMenu>
+</template>
+```
+
+The default slot must contain a single element. It receives the `contextmenu` and keydown listeners
+together with `aria-haspopup`, `aria-expanded` and `aria-controls`.
+
+## Examples
+
+### Playground
+
+<Canvas of={Stories.Playground} />
+
+### Keyboard example
+
+<Canvas of={Stories.Keyboard} />
+
+### Disabled and danger items
+
+<Canvas of={Stories.DisabledItems} />
+
+### Disabled menu
+
+<Canvas of={Stories.Disabled} />
+
+### RTL
+
+<Canvas of={Stories.Rtl} />
+
+### Custom item slot
+
+<Canvas of={Stories.CustomItem} />
+
+<Controls of={Stories.Playground} />
+
+## API
+
+### Props
+
+| Property    | Type                | Default              | Description                                                                  |
+| ----------- | ------------------- | -------------------- | ---------------------------------------------------------------------------- |
+| `items`     | `ContextMenuItem[]` | —                    | Menu entries in display order.                                               |
+| `disabled`  | `boolean`           | `false`              | Prevents opening by pointer and keyboard.                                    |
+| `ariaLabel` | `string`            | labels `contextMenu` | Accessible name of the `role="menu"` container.                              |
+| `open`      | `boolean`           | uncontrolled         | Open state for `v-model:open`; when omitted the component manages it itself. |
+
+`ContextMenuItem` fields: `id` (`string`), `label` (`string`), `shortcut?` (`string`, rendered
+with `SgKbd`), `disabled?` (`boolean`), `danger?` (`boolean`) and `separatorBefore?` (`boolean`,
+renders a `role="separator"` before the item).
+
+### Events
+
+| Event         | Payload                               | Description                                |
+| ------------- | ------------------------------------- | ------------------------------------------ |
+| `update:open` | `(open: boolean)`                     | Emitted whenever the menu opens or closes. |
+| `select`      | `(id: string, item: ContextMenuItem)` | Emitted when an enabled item is activated. |
+
+### Slots
+
+- Default slot — the single trigger element; it receives the context menu attributes and listeners.
+- `item` (optional, scoped: `{ item, active }`) — replaces the default label and shortcut content
+  inside the `role="menuitem"` button.
+
+### Exposed methods
+
+| Method         | Description                                                 |
+| -------------- | ----------------------------------------------------------- |
+| `openAt(x, y)` | Opens the menu at viewport coordinates (clamped on screen). |
+| `close()`      | Closes the menu; restores focus if it was inside the menu.  |
+
+### ARIA
+
+- The menu container has `role="menu"` and `aria-label` (localized `contextMenu` or `ariaLabel`).
+- Items are `role="menuitem"` buttons with roving tabindex (`0` on the active item, `-1`
+  elsewhere) and `aria-disabled="true"` when disabled.
+- Separators use `role="separator"`; shortcuts render through `SgKbd` with an accessible
+  spoken form.
+
+## Keyboard interaction
+
+| Key                                   | Behaviour                                                                              |
+| ------------------------------------- | -------------------------------------------------------------------------------------- |
+| `Shift+F10` / `ContextMenu` (trigger) | Open at the trigger and focus the first enabled item.                                  |
+| `ArrowDown` / `ArrowUp`               | Move to the next / previous enabled item, wrapping around and skipping disabled items. |
+| `Home` / `End`                        | Move to the first / last enabled item.                                                 |
+| Printable characters                  | Type-ahead on the item label, ignoring case and diacritics and disabled items.         |
+| `Enter` / `Space`                     | Activate the active item, emit `select` then close.                                    |
+| `Escape`                              | Close and return focus to the trigger.                                                 |
+| `Tab`                                 | Close without trapping focus (the default Tab behaviour is preserved).                 |
+
+Outside pointer down and any scroll or resize close the menu without moving focus. Pointer clicks
+on an outside element keep focus on that element.
+
+## Positioning
+
+The menu is teleported to `<body>` and uses `position: fixed`. When it would overflow the viewport
+it flips horizontally (mirrored in RTL) and vertically, then clamps to an 8 px margin. The menu
+direction is detected from the closest `[dir]` ancestor of the trigger (falling back to
+`<html dir>`) so logical padding, separators and text alignment follow the surrounding direction.
+
+## Accessibility and best practices
+
+- Provide an accessible name through `ariaLabel` when the menu has no visible context heading.
+- Keep labels short and unique enough for type-ahead; set `shortcut` only as a hint (keyboard
+  handling stays owned by the application).
+- Use `danger` for destructive actions so colour is paired with the action wording.
+- Do not nest submenus, checkboxes or radio items — outside the scope of this primitive.
+
+## Internationalization
+
+| Label key     | Default          |
+| ------------- | ---------------- |
+| `contextMenu` | `'Context menu'` |
+
+```ts
+import { createSoftGlass } from '@unas-ui/core/host'
+
+createSoftGlass({ labels: { contextMenu: 'Menu contextuel' } })
+```
+
+## Styling
+
+The menu uses `--sg-glass-strong` with `--sg-blur` / `--sg-saturate`, `--elevation-floating`,
+`--rule` borders, `--r-m` radius, `--r-control` item radius, density-aware `--sg-option-px` /
+`--sg-option-py` padding and `--s1` separators. Hover uses `--now-wash`, pressed `--sg-active`,
+danger `--fault` / `--fault-wash`, disabled `--ink-disabled`, focus `--focus-ring-*` and the
+stacking layer uses the `--sg-z-context-menu` token. Reduced motion neutralizes transitions,
+reduced transparency swaps to `--sg-solid` without backdrop blur, forced colours use `Canvas` /
+`CanvasText` / `Highlight` / `GrayText`, and all spacing and alignment use logical properties.

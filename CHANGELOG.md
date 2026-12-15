@@ -8,6 +8,19 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgContextMenu` accessible context menu (WAI-ARIA Menu Button / Context Menu pattern):
+  `items` (`ContextMenuItem[]` with `id`, `label`, `shortcut`, `disabled`, `danger`,
+  `separatorBefore`), `disabled`, `ariaLabel` and optional `open` (`v-model:open`) props;
+  `update:open` and `select(id, item)` events; default trigger slot receiving the contextmenu and
+  keyboard listeners, optional scoped `item` slot and exposed `openAt(x, y)` / `close()` methods;
+  opening on right click, `Shift+F10` and the `ContextMenu` key with focus on the first enabled
+  item; `role="menu"` / `role="menuitem"` / `role="separator"`, `aria-disabled`, roving tabindex
+  and localized `contextMenu` label; arrow keys with wrap-around, Home/End, case- and
+  diacritic-insensitive type-ahead, Enter/Space activation, Escape focus restoration and Tab
+  release; closing on outside pointer down, scroll, resize and selection; teleported fixed
+  positioning with viewport flipping, clamping and RTL mirroring; `--sg-z-context-menu` token,
+  density, reduced motion, reduced transparency and forced colours support. Storybook stories,
+  documentation and tests added.
 - `SgToolbar` accessible action bar (WAI-ARIA Toolbar pattern): `orientation` (`horizontal` /
   `vertical`), `ariaLabel` and `loop` props; `role="toolbar"` with `aria-orientation` and
   `aria-label`, `role="group"` containers and native focusable item controls; roving tabindex with a
