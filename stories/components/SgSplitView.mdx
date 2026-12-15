@@ -22,18 +22,16 @@ const split = ref(50)
 </script>
 
 <template>
-  <div class="workspace" style="height: 360px">
-    <SgSplitView v-model="split" :min="20" :max="80">
-      <template #start>
-        <h3>Document</h3>
-        <p>Scrollable editor content.</p>
-      </template>
-      <template #end>
-        <h3>Preview</h3>
-        <p>Rendered output.</p>
-      </template>
-    </SgSplitView>
-  </div>
+  <SgSplitView v-model="split" :min="20" :max="80" style="height: 360px">
+    <template #start>
+      <h3>Document</h3>
+      <p>Scrollable editor content.</p>
+    </template>
+    <template #end>
+      <h3>Preview</h3>
+      <p>Rendered output.</p>
+    </template>
+  </SgSplitView>
 </template>
 ```
 
@@ -59,9 +57,9 @@ const split = ref(50)
 
 <Canvas of={Stories.CustomHandle} />
 
-### Compact / scrollable content
+### Scrollable content
 
-<Canvas of={Stories.CompactContent} />
+<Canvas of={Stories.ScrollableContent} />
 
 <Controls of={Stories.Default} />
 

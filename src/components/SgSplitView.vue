@@ -230,6 +230,7 @@ function onPointerDown(event: PointerEvent): void {
   const pointerId = typeof event.pointerId === 'number' ? event.pointerId : null
   dragPointerId = pointerId
   dragging.value = true
+  handleEl.value?.focus()
   if (handleEl.value && pointerId !== null) capturePointer(handleEl.value, pointerId)
   addDragListeners()
   syncRtl()

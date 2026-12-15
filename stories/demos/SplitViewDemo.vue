@@ -25,16 +25,27 @@ const props = withDefaults(
   },
 )
 
-const current = ref(props.modelValue)
+function normalize(value: number, fallback: number): number {
+  return Number.isFinite(value) ? Math.round(value) : fallback
+}
 
-watch(
-  () => props.modelValue,
-  (value) => {
-    current.value = value
-  },
+function clamp(value: number, low: number, high: number): number {
+  if (!Number.isFinite(value)) return low
+  return Math.min(high, Math.max(low, Math.round(value)))
+}
+
+const effectiveMin = computed(() => Math.min(100, Math.max(0, normalize(props.min, 15))))
+const effectiveMax = computed(() =>
+  Math.max(effectiveMin.value, Math.min(100, Math.max(0, normalize(props.max, 85)))),
 )
 
-const resetValue = computed(() => Math.max(props.min, Math.min(props.max, props.defaultValue)))
+const current = ref(clamp(props.modelValue, effectiveMin.value, effectiveMax.value))
+
+watch([() => props.modelValue, effectiveMin, effectiveMax], ([value, low, high]) => {
+  current.value = clamp(value, low, high)
+})
+
+const resetValue = computed(() => clamp(props.defaultValue, effectiveMin.value, effectiveMax.value))
 
 const orientationLabel = computed(() =>
   props.orientation === 'horizontal' ? 'horizontal split' : 'vertical split',
@@ -69,13 +80,14 @@ const editorLines = Array.from({ length: 14 }, (_, index) => ({
     <div class="split-view-demo-frame" :data-orientation="props.orientation">
       <SgSplitView
         v-model="current"
-        :min="props.min"
-        :max="props.max"
+        :min="effectiveMin"
+        :max="effectiveMax"
         :orientation="props.orientation"
         :step="props.step"
-        :default-value="props.defaultValue"
+        :default-value="resetValue"
         :disabled="props.disabled"
         :aria-label="props.ariaLabel"
+        style="height: 100%"
       >
         <template #start>
           <div class="split-view-demo-panel">
