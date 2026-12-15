@@ -88,6 +88,32 @@ export type StepperOrientation = 'horizontal' | 'vertical'
 
 export type SplitViewOrientation = 'horizontal' | 'vertical'
 
+export interface CodeBlockProps {
+  /** Raw code shown in the block and copied as-is (without line numbers). */
+  code: string
+  /** Language name shown as a badge and optionally exposed to the code element. */
+  language?: string
+  /** File name shown in the header before the language badge. */
+  filename?: string
+  /** Render line numbers (decorative, hidden from assistive technologies). */
+  lineNumbers?: boolean
+  /** Show the copy-to-clipboard button in the header. */
+  copyable?: boolean
+  /** Wrap long lines instead of scrolling horizontally. */
+  wrap?: boolean
+  /** Maximum block size of the scrollable code area (any CSS length, for example `12rem`). */
+  maxHeight?: string
+  /** Accessible name of the scrollable code region; defaults to the localized `codeBlock` label. */
+  ariaLabel?: string
+}
+
+export interface CodeBlockLabels {
+  codeBlock: string
+  copy: string
+  copied: string
+  copyError: string
+}
+
 export interface ContextMenuItem {
   id: string
   label: string

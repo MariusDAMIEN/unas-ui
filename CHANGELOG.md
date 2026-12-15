@@ -8,6 +8,16 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgCodeBlock` accessible code block: `code` (required), `language`, `filename`, `lineNumbers`
+  (default `true`), `copyable` (default `true`), `wrap` (default `false`), `maxHeight` and
+  `ariaLabel` props; `copy(code)` event and `#header` / `#actions` slots; semantic `<pre><code>`
+  with decorative `aria-hidden` line numbers, accessible copy button with localized labels
+  (`codeBlock`, `copy`, `copied`, `copyError`), `role="status"` polite live region with ~2 s reset
+  and timer cleanup on unmount, Clipboard API with `execCommand` fallback and visible error state,
+  keyboard-focusable scroll region (`role="region"`, `tabindex="0"` when horizontal scrolling is
+  possible), CSS wrap and `maxHeight` vertical scrolling, LTR code content inside RTL layouts,
+  tokens only (reduced motion, reduced transparency, forced colours) and no new dependency.
+  Storybook stories, MDX documentation, tests and README/Roadmap entries added.
 - `SgContextMenu` accessible context menu (WAI-ARIA Menu Button / Context Menu pattern):
   `items` (`ContextMenuItem[]` with `id`, `label`, `shortcut`, `disabled`, `danger`,
   `separatorBefore`), `disabled`, `ariaLabel` and optional `open` (`v-model:open`) props;
