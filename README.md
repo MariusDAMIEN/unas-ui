@@ -149,6 +149,7 @@ application routing, API calls, authentication or business rules.
 | `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps. |
 | `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                |
 | `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                                                       |
+| `SgToolbar`         | Accessible WAI-ARIA action bar with roving tabindex, arrow-key/Home/End navigation, groups, RTL, optional loop and localized label.                                    |
 
 Dressed PrimeVue controls in the public catalog: accordion, autocomplete, avatar, breadcrumb, button,
 buttongroup, checkbox, datatable, datepicker, dialog, drawer, fileupload, iconfield, inputicon, inputnumber,
@@ -296,7 +297,8 @@ direction on `<html>`:
 In RTL, `SgAppFrame` anchors its navigation and mobile drawer to the right edge (the drawer slides
 in from the right), `SgNavRail` aligns items and indentation to the logical start with the collapsed
 count and lock badges on the inline-end corner, `SgStepper`, `SgSpaceButton` and `SgFact` align text
-and spacing logically, and `SgSplitView` mirrors horizontal arrow keys and pointer drags. Centering
+and spacing logically, and `SgSplitView` and `SgToolbar` mirror horizontal arrow keys (and pointer
+drags for `SgSplitView`). Centering
 offsets (`left: 50%` with `translateX(-50%)`) and the physical safe-area insets in `SgAppFrame`
 (`env(safe-area-inset-left/right)`), which are applied to their matching physical edges after the
 logical padding, are kept physical on purpose.

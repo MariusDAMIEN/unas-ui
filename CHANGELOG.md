@@ -8,6 +8,14 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgToolbar` accessible action bar (WAI-ARIA Toolbar pattern): `orientation` (`horizontal` /
+  `vertical`), `ariaLabel` and `loop` props; `role="toolbar"` with `aria-orientation` and
+  `aria-label`, `role="group"` containers and native focusable item controls; roving tabindex with a
+  single tab stop, dynamic updates on focus, disabled, `aria-disabled`, `hidden` and item changes;
+  arrow keys (reversed in RTL), Home/End, wrap-around, skipping unavailable items and no interception
+  inside inputs, textareas or contenteditable elements; localized `toolbar` label; tokens, density,
+  reduced motion, reduced transparency, forced colours and logical properties. Storybook stories,
+  documentation and tests added.
 - Right-to-left (RTL) support: `SgAppFrame`, `SgNavRail`, `SgStepper`, `SgSpaceButton` and `SgFact`
   use CSS logical properties so text alignment, spacing, margins and borders follow `dir="rtl"` on
   the document or any ancestor. The `SgAppFrame` mobile drawer anchors to the inline-start edge and
