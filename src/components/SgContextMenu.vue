@@ -277,6 +277,22 @@ function typeahead(character: string): void {
   }
 }
 
+function itemFromEventTarget(event: KeyboardEvent): ContextMenuItem | undefined {
+  // A focused disabled item does not update activeId: resolve the item from the event target so
+  // Enter/Space cannot activate the previously active item by mistake.
+  const target = event.target
+  if (target instanceof Element) {
+    const itemEl = target.closest('[role="menuitem"]')
+    if (itemEl) {
+      const id = itemEl.getAttribute('data-item-id')
+      const item = props.items.find((entry) => entry.id === id)
+      if (item) return item
+      return undefined
+    }
+  }
+  return props.items.find((entry) => entry.id === activeId.value)
+}
+
 function onMenuKeydown(event: KeyboardEvent): void {
   const key = event.key
   if (key === 'ArrowDown') {
@@ -293,8 +309,7 @@ function onMenuKeydown(event: KeyboardEvent): void {
     moveToEdge('last')
   } else if (key === 'Enter' || key === ' ') {
     event.preventDefault()
-    const item = props.items.find((entry) => entry.id === activeId.value)
-    activate(item)
+    activate(itemFromEventTarget(event))
   } else if (key === 'Escape') {
     event.preventDefault()
     event.stopPropagation()
@@ -316,7 +331,12 @@ function onDocumentPointerDown(event: Event): void {
   closeMenu({ restoreFocus: false })
 }
 
-function onViewportChange(): void {
+function onViewportChange(event: Event): void {
+  if (event.type === 'scroll') {
+    const target = event.target
+    // Ignore scrolling inside the (scrollable) menu itself, e.g. wheel or focus() moves.
+    if (target instanceof Node && menuEl.value?.contains(target)) return
+  }
   closeMenu({ restoreFocus: false })
 }
 
@@ -416,6 +436,7 @@ defineExpose({ openAt, close: closeMenu })
           type="button"
           class="sg-context-menu-item"
           role="menuitem"
+          :data-item-id="entry.item.id"
           :tabindex="activeId === entry.item.id ? 0 : -1"
           :aria-disabled="entry.item.disabled ? 'true' : undefined"
           :data-danger="entry.item.danger ? '' : undefined"

@@ -357,6 +357,26 @@ describe('SgContextMenu keyboard navigation', () => {
     expect(menu()).not.toBeNull()
   })
 
+  it('does not activate the previous item when a focused disabled item receives Enter or Space', async () => {
+    const wrapper = mountMenu()
+    await openByContextmenu(wrapper)
+    expect(document.activeElement).toBe(menuItems()[0]!)
+    const disabled = menuItems()[2]!
+    disabled.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    disabled.focus()
+    await settle()
+    expect(document.activeElement).toBe(disabled)
+
+    const enter = await press(disabled, 'Enter')
+    expect(enter.defaultPrevented).toBe(true)
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(menu()).not.toBeNull()
+
+    await press(disabled, ' ')
+    expect(wrapper.emitted('select')).toBeUndefined()
+    expect(menu()).not.toBeNull()
+  })
+
   it('closes on Escape and returns focus to the trigger', async () => {
     const wrapper = mountMenu()
     await press(trigger(wrapper), 'F10', { shiftKey: true })
@@ -416,6 +436,23 @@ describe('SgContextMenu closing', () => {
 
     await openByContextmenu(wrapper)
     window.dispatchEvent(new Event('resize'))
+    await settle()
+    expect(menu()).toBeNull()
+  })
+
+  it('ignores scroll events originating inside the menu but closes on window scroll', async () => {
+    const wrapper = mountMenu()
+    await openByContextmenu(wrapper)
+    menu()!.dispatchEvent(new Event('scroll'))
+    await settle()
+    expect(menu()).not.toBeNull()
+
+    const item = menuItems()[1]!
+    item.dispatchEvent(new Event('scroll'))
+    await settle()
+    expect(menu()).not.toBeNull()
+
+    window.dispatchEvent(new Event('scroll'))
     await settle()
     expect(menu()).toBeNull()
   })
