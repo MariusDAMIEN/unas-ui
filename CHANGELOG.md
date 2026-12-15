@@ -8,6 +8,14 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- Right-to-left (RTL) support: `SgAppFrame`, `SgNavRail`, `SgStepper`, `SgSpaceButton` and `SgFact`
+  use CSS logical properties so text alignment, spacing, margins and borders follow `dir="rtl"` on
+  the document or any ancestor. The `SgAppFrame` mobile drawer anchors to the inline-start edge and
+  slides out from the right in RTL; collapsed `SgNavRail` count and lock badges move to the icon's
+  inline-end corner. Storybook adds a **Direction** (`LTR` / `RTL`) toolbar applied synchronously to
+  `<html dir>`, an RTL example page (`Patterns/RTL`) with Arabic labels and dark/light support, RTL
+  documentation (`stories/patterns/Rtl.mdx`, README) and static/behavioural guards in
+  `src/__tests__/rtl.spec.ts`.
 - `SgSplitView` accessible split view / resizable panels: `modelValue` (`v-model`, optional,
   default `50`), `min` (default `15`), `max` (default `85`, raised to `min` when `min > max`),
   `orientation` (`horizontal` / `vertical`), `step` (default `5`), `defaultValue` (default `50`),

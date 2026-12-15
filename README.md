@@ -25,6 +25,7 @@ controls, and a set of accessible Vue components.
 - [Design tokens and customization](#design-tokens-and-customization)
 - [PrimeVue controls and Content-Security-Policy](#primevue-controls-and-content-security-policy)
 - [Public exports](#public-exports)
+- [Right-to-left (RTL)](#right-to-left-rtl)
 - [Compatibility](#compatibility)
 - [Examples](#examples)
 - [Storybook](#storybook)
@@ -139,7 +140,7 @@ application routing, API calls, authentication or business rules.
 | `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                                                            |
 | `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                    |
 | `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                          |
-| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot and drawer close button.                                                 |
+| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                               |
 | `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                         |
 | `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                         |
 | `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                 |
@@ -282,6 +283,28 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 | `@unas-ui/core/catalog`    | `PRIMEVUE_COMPONENTS`, `PRIMEVUE_DIRECTIVES`.                                                                                                                                                                                                                                      |
 | `@unas-ui/core/contrast`   | WCAG contrast helpers.                                                                                                                                                                                                                                                             |
 
+## Right-to-left (RTL)
+
+Unas UI components use CSS logical properties and follow the writing direction inherited from the
+document or any ancestor. Enable right-to-left layouts for Arabic, Hebrew or Persian by setting the
+direction on `<html>`:
+
+```html
+<html dir="rtl" lang="ar"></html>
+```
+
+In RTL, `SgAppFrame` anchors its navigation and mobile drawer to the right edge (the drawer slides
+in from the right), `SgNavRail` aligns items and indentation to the logical start with the collapsed
+count and lock badges on the inline-end corner, `SgStepper`, `SgSpaceButton` and `SgFact` align text
+and spacing logically, and `SgSplitView` mirrors horizontal arrow keys and pointer drags. Centering
+offsets (`left: 50%` with `translateX(-50%)`) and the physical safe-area insets in `SgAppFrame`
+(`env(safe-area-inset-left/right)`), which are applied to their matching physical edges after the
+logical padding, are kept physical on purpose.
+
+Storybook includes a **Direction** (`LTR` / `RTL`) toolbar next to **Theme** and **Density**, plus a
+`Patterns/RTL` example page and documentation covering activation, mirrored behaviour, `SgSplitView`
+specifics and known limits.
+
 ## Compatibility
 
 - Vue `^3.5.0`, PrimeVue `4.5.5`, TypeScript with `moduleResolution: "bundler"`.
@@ -298,7 +321,7 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 
 ## Storybook
 
-The public Storybook is deployed at [unas-ui.damien.pw](https://unas-ui.damien.pw). It is built from `stories/` and `.storybook/` with Storybook 11 and the official Vue 3 + Vite integration; Storybook is a development-only dependency and is excluded from the published package.
+The public Storybook is deployed at [unas-ui.damien.pw](https://unas-ui.damien.pw). It is built from `stories/` and `.storybook/` with Storybook 11 and the official Vue 3 + Vite integration; Storybook is a development-only dependency and is excluded from the published package. The preview toolbar exposes **Theme** (light/dark/system), **Density** and **Direction** (`LTR` / `RTL`, applied synchronously to `<html dir>`), so any story can be inspected in right-to-left mode.
 
 ```bash
 npm run storybook        # local development server on port 6006

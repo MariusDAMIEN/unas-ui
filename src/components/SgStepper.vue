@@ -239,7 +239,7 @@ function onKeydown(event: KeyboardEvent, index: number, item: StepperItem) {
   background: transparent;
   color: inherit;
   font: inherit;
-  text-align: left;
+  text-align: start;
   transition:
     background var(--m-fast) var(--ease),
     color var(--m-fast) var(--ease);
@@ -386,7 +386,8 @@ function onKeydown(event: KeyboardEvent, index: number, item: StepperItem) {
   width: 2px;
   min-width: 0;
   height: var(--s4);
-  margin: calc(-1 * var(--s1)) 0 var(--s1) calc(var(--s2) + var(--sg-stepper-marker) / 2 - 1px);
+  margin-block: calc(-1 * var(--s1)) var(--s1);
+  margin-inline: calc(var(--s2) + var(--sg-stepper-marker) / 2 - 1px) 0;
 }
 
 @media (max-width: 640px) {
@@ -407,7 +408,8 @@ function onKeydown(event: KeyboardEvent, index: number, item: StepperItem) {
     width: 2px;
     min-width: 0;
     height: var(--s4);
-    margin: calc(-1 * var(--s1)) 0 var(--s1) calc(var(--s2) + var(--sg-stepper-marker) / 2 - 1px);
+    margin-block: calc(-1 * var(--s1)) var(--s1);
+    margin-inline: calc(var(--s2) + var(--sg-stepper-marker) / 2 - 1px) 0;
   }
 }
 

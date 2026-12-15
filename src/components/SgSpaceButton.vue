@@ -42,7 +42,7 @@ defineProps<{ name: string; initials: string; detail: string; expanded?: boolean
   border-radius: var(--r-l);
   background: var(--sg-well);
   color: var(--ink);
-  text-align: left;
+  text-align: start;
   transition: background var(--m-fast) var(--ease);
 }
 
