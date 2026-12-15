@@ -126,31 +126,32 @@ The complete, tested version of this example lives in [`examples/vite-vue`](exam
 Components are prefixed `Sg` (Soft Glass) and contain presentation and accessibility behavior only — no
 application routing, API calls, authentication or business rules.
 
-| Component           | Role                                                                                                                                                                   |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.                                         |
-| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                                                         |
-| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer.                                |
-| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                                                |
-| `SgCommandPalette`  | Accessible command palette (combobox + listbox) with filtering, keyboard navigation, focus trap and localized labels.                                                  |
-| `SgContextMenu`     | Accessible context menu (right click, Shift+F10, arrow keys, type-ahead, viewport collision, RTL) with localized label and roving tabindex.                            |
-| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                                                      |
-| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                                                        |
-| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.                                    |
-| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                                                         |
-| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                                                            |
-| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                    |
-| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                          |
-| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                               |
-| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                         |
-| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                         |
-| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                 |
-| `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                     |
-| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                                                |
-| `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps. |
-| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                |
-| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                                                       |
-| `SgToolbar`         | Accessible WAI-ARIA action bar with roving tabindex, arrow-key/Home/End navigation, groups, RTL, optional loop and localized label.                                    |
+| Component           | Role                                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.                                             |
+| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                                                             |
+| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer.                                    |
+| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                                                    |
+| `SgCodeBlock`       | Accessible code block with filename/language header, decorative aria-hidden line numbers, copy button with polite live region, keyboard scroll region and LTR code in RTL. |
+| `SgCommandPalette`  | Accessible command palette (combobox + listbox) with filtering, keyboard navigation, focus trap and localized labels.                                                      |
+| `SgContextMenu`     | Accessible context menu (right click, Shift+F10, arrow keys, type-ahead, viewport collision, RTL) with localized label and roving tabindex.                                |
+| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                                                          |
+| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                                                            |
+| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.                                        |
+| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                                                             |
+| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                                                                |
+| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                        |
+| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                              |
+| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                                   |
+| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                             |
+| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                             |
+| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                     |
+| `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                         |
+| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                                                    |
+| `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps.     |
+| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                    |
+| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                                                           |
+| `SgToolbar`         | Accessible WAI-ARIA action bar with roving tabindex, arrow-key/Home/End navigation, groups, RTL, optional loop and localized label.                                        |
 
 Dressed PrimeVue controls in the public catalog: accordion, autocomplete, avatar, breadcrumb, button,
 buttongroup, checkbox, datatable, datepicker, dialog, drawer, fileupload, iconfield, inputicon, inputnumber,
@@ -298,8 +299,9 @@ direction on `<html>`:
 In RTL, `SgAppFrame` anchors its navigation and mobile drawer to the right edge (the drawer slides
 in from the right), `SgNavRail` aligns items and indentation to the logical start with the collapsed
 count and lock badges on the inline-end corner, `SgStepper`, `SgSpaceButton` and `SgFact` align text
-and spacing logically, and `SgSplitView` and `SgToolbar` mirror horizontal arrow keys (and pointer
-drags for `SgSplitView`). Centering
+and spacing logically, `SgCodeBlock` orders its header and actions logically while keeping the
+code surface `dir="ltr"`, and `SgSplitView` and `SgToolbar` mirror horizontal arrow keys (and
+pointer drags for `SgSplitView`). Centering
 offsets (`left: 50%` with `translateX(-50%)`) and the physical safe-area insets in `SgAppFrame`
 (`env(safe-area-inset-left/right)`), which are applied to their matching physical edges after the
 logical padding, are kept physical on purpose.
