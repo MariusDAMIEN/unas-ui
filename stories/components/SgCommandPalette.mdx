@@ -1,0 +1,191 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgCommandPalette.stories'
+
+<Meta of={Stories} />
+
+# SgCommandPalette
+
+`SgCommandPalette` is an accessible command launcher for dense applications: it filters grouped
+commands as the user types and selects one with the keyboard or the mouse. It uses the WAI-ARIA
+combobox + listbox pattern, follows the Soft Glass overlay material (light and dark themes), and
+composes existing bricks (`SgKbd`, `SgEmptyState`, design tokens) with no additional dependency.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgCommandPalette, type CommandGroup, type CommandItem } from '@unas-ui/core'
+
+const open = ref(false)
+const groups: CommandGroup[] = [
+  {
+    id: 'navigation',
+    label: 'Navigation',
+    items: [
+      {
+        id: 'dashboard',
+        label: 'Dashboard',
+        description: 'Workspace overview',
+        keywords: ['home'],
+      },
+      { id: 'settings', label: 'Settings', shortcut: ['mod', ','] },
+    ],
+  },
+  {
+    id: 'actions',
+    label: 'Actions',
+    items: [{ id: 'new-document', label: 'New document', disabled: true }],
+  },
+]
+
+function onSelect(item: CommandItem) {
+  console.log('selected', item.id)
+}
+</script>
+
+<template>
+  <button type="button" @click="open = true">Open command palette</button>
+  <SgCommandPalette v-model:open="open" :groups="groups" @select="onSelect" />
+</template>
+```
+
+## Examples
+
+### Default
+
+<Canvas of={Stories.Default} />
+
+### Grouped
+
+<Canvas of={Stories.Grouped} />
+
+### Disabled items
+
+<Canvas of={Stories.DisabledItems} />
+
+### Empty / No results
+
+<Canvas of={Stories.Empty} />
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property      | Type             | Default                            | Description                                       |
+| ------------- | ---------------- | ---------------------------------- | ------------------------------------------------- |
+| `open`        | `boolean`        | — (required, `v-model:open`)       | Whether the palette dialog is shown.              |
+| `groups`      | `CommandGroup[]` | — (required)                       | Groups and their commands, rendered in order.     |
+| `placeholder` | `string`         | labels `commandPalettePlaceholder` | Search input placeholder.                         |
+| `emptyText`   | `string`         | labels `commandPaletteEmpty`       | Message shown when no command matches.            |
+| `ariaLabel`   | `string`         | labels `commandPalette`            | Accessible name of the dialog and combobox input. |
+
+### `CommandItem`
+
+| Field         | Type        | Description                                                          |
+| ------------- | ----------- | -------------------------------------------------------------------- |
+| `id`          | `string`    | Unique identifier within its group (used for stable option ids).     |
+| `label`       | `string`    | Visible command text, also searched.                                 |
+| `description` | `string`    | Secondary text, also searched.                                       |
+| `icon`        | `Component` | Decorative Lucide icon.                                              |
+| `shortcut`    | `string[]`  | Key sequence displayed with `SgKbd`, e.g. `['mod', 'K']`.            |
+| `keywords`    | `string[]`  | Extra search terms (case and diacritic insensitive).                 |
+| `disabled`    | `boolean`   | Rendered with `aria-disabled="true"`, skipped by keyboard and click. |
+
+### `CommandGroup`
+
+| Field   | Type            | Description                                             |
+| ------- | --------------- | ------------------------------------------------------- |
+| `id`    | `string`        | Identifier of the group (also names unlabelled groups). |
+| `label` | `string`        | Optional heading; referenced by `aria-labelledby`.      |
+| `items` | `CommandItem[]` | Commands in display order.                              |
+
+## Events and slots
+
+| Event          | Payload               | Description                                                  |
+| -------------- | --------------------- | ------------------------------------------------------------ |
+| `update:open`  | `boolean`             | Emitted with `false` on selection, Escape or backdrop click. |
+| `select`       | `(item: CommandItem)` | Emitted when an enabled command is activated.                |
+| `empty` (slot) | `{ query: string }`   | Replaces the default `SgEmptyState` when no result matches.  |
+
+## Host integration: Ctrl/Cmd+K
+
+Registering the global shortcut is the host's responsibility. Listen on `window` and drive
+`v-model:open`:
+
+```vue
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { SgCommandPalette, type CommandGroup } from '@unas-ui/core'
+
+const open = ref(false)
+const groups: CommandGroup[] = []
+
+function onKeydown(event: KeyboardEvent) {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault()
+    open.value = !open.value
+  }
+}
+
+onMounted(() => window.addEventListener('keydown', onKeydown))
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
+</script>
+
+<template>
+  <SgCommandPalette v-model:open="open" :groups="groups" />
+</template>
+```
+
+Use `<SgKbd keys="mod+K" />` next to the trigger to display ⌘ K on Apple platforms and Ctrl K
+elsewhere.
+
+## Behavior
+
+- **Filtering**: case and diacritic insensitive across `label`, `description` and `keywords`.
+  Space-separated words combine with a logical AND; groups and items keep their order, empty groups
+  are hidden and the query resets when the palette closes.
+- **Keyboard**: Arrow Down / Arrow Up move the active option with wrapping and skip disabled items;
+  Home / End jump to the first / last enabled option; Enter selects the active option; Escape closes.
+  Focus stays in the input and the active option is kept in view (`scrollIntoView({ block: 'nearest' })`).
+- **Pointer**: hovering an option moves the same active state; clicking an enabled option selects it.
+- **Modal dialog**: the palette is teleported to `<body>`, focuses the input on open, traps Tab focus,
+  makes the rest of the page inert, locks page scrolling, closes on backdrop click and returns focus
+  to the element that was focused before opening.
+- **Motion**: transitions use the `--m-*` tokens and are disabled under `prefers-reduced-motion` and
+  the runtime's forced reduced-motion preference (`sg-reduce-motion`).
+
+## Accessibility
+
+- The input carries `role="combobox"`, `aria-expanded="true"`, `aria-controls`,
+  `aria-autocomplete="list"` and `aria-activedescendant` pointing to the active option id.
+- The list carries `role="listbox"`; each group is `role="group"` named with `aria-labelledby` (or
+  `aria-label` when it has no visible label); each option is `role="option"` with a stable id,
+  `aria-selected` and `aria-disabled`.
+- No result is announced through `role="status"` on the localized empty state.
+- All colors, radii, spacing and motion come from design tokens; the surface matches the PrimeVue
+  dialog preset in light and dark themes.
+
+## Internationalization
+
+Default English labels live in `src/labels.ts`:
+
+| Label key                   | Default                |
+| --------------------------- | ---------------------- |
+| `commandPalette`            | `Command palette`      |
+| `commandPalettePlaceholder` | `Search commands…`     |
+| `commandPaletteEmpty`       | `No matching commands` |
+
+Override them globally through the host runtime, or per instance using the `placeholder`,
+`emptyText` and `ariaLabel` props:
+
+```ts
+app.use(
+  createSoftGlass({
+    labels: {
+      commandPalette: 'Palette de commandes',
+      commandPalettePlaceholder: 'Rechercher une commande…',
+      commandPaletteEmpty: 'Aucune commande trouvée',
+    },
+  }),
+)
+```

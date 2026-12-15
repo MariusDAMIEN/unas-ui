@@ -53,3 +53,21 @@ export interface DescriptionItem {
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger'
 export type DeltaTone = 'positive' | 'negative' | 'neutral'
+
+export interface CommandItem {
+  id: string
+  label: string
+  description?: string
+  icon?: Component
+  /** Key sequence; `mod` renders ⌘ on Apple platforms and Ctrl elsewhere. */
+  shortcut?: string[]
+  /** Extra search terms (case and diacritic insensitive). */
+  keywords?: string[]
+  disabled?: boolean
+}
+
+export interface CommandGroup {
+  id: string
+  label?: string
+  items: CommandItem[]
+}

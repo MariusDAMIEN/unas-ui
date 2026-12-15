@@ -66,6 +66,7 @@ const config = {
           'SgAmbientLight',
           'SgAppFrame',
           'SgBrand',
+          'SgCommandPalette',
           'SgDescriptionList',
           'SgEmptyState',
           'SgFact',

@@ -8,6 +8,12 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgCommandPalette` accessible command launcher (`combobox` + `listbox` ARIA pattern): `open`
+  (`v-model:open`), `groups`, `placeholder`, `emptyText` and `ariaLabel` props; `update:open` and
+  `select` events; localized empty slot and labels (`commandPalette`, `commandPalettePlaceholder`,
+  `commandPaletteEmpty`); case- and diacritic-insensitive AND filtering; keyboard navigation with
+  wrapping and disabled-item skipping; teleported modal dialog with focus trap, background inert,
+  scroll lock and focus restoration. Storybook stories, documentation and tests added.
 - `SgNavRail` collapsed icon-only mode: `collapsed` boolean prop (default `false`), compact
   `--sg-rail-collapsed-w` layout token, native `title` tooltips, visually hidden accessible labels,
   group separators, icon-corner count badges and padlocks, and automatic `SgAppFrame` navigation
