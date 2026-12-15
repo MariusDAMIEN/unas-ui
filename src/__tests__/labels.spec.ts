@@ -51,4 +51,42 @@ describe('labels', () => {
     expect(runtime.labels.mainNavigation).toBe('Main navigation')
     runtime.dispose()
   })
+
+  it('provides default stepper labels and merges overrides', () => {
+    expect(DEFAULT_LABELS.stepper).toBe('Steps')
+    expect(DEFAULT_LABELS.stepCompleted).toBe('Completed')
+    expect(DEFAULT_LABELS.stepOptional).toBe('Optional')
+    expect(DEFAULT_LABELS.stepError).toBe('Error')
+
+    const labels = mergeLabels({
+      stepper: 'Étapes',
+      stepCompleted: 'Terminée',
+      stepOptional: 'Facultative',
+      stepError: 'Erreur',
+    })
+    expect(labels.stepper).toBe('Étapes')
+    expect(labels.stepCompleted).toBe('Terminée')
+    expect(labels.stepOptional).toBe('Facultative')
+    expect(labels.stepError).toBe('Erreur')
+    expect(labels.mainNavigation).toBe('Main navigation')
+  })
+
+  it('propagates stepper label overrides through createSoftGlass', () => {
+    const runtime = createSoftGlass({
+      root: document.createElement('div'),
+      storage: null,
+      labels: {
+        stepper: 'Étapes',
+        stepCompleted: 'Terminée',
+        stepOptional: 'Facultative',
+        stepError: 'Erreur',
+      },
+    })
+    expect(runtime.labels.stepper).toBe('Étapes')
+    expect(runtime.labels.stepCompleted).toBe('Terminée')
+    expect(runtime.labels.stepOptional).toBe('Facultative')
+    expect(runtime.labels.stepError).toBe('Erreur')
+    expect(runtime.labels.commandPalette).toBe('Command palette')
+    runtime.dispose()
+  })
 })
