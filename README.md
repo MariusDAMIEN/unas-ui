@@ -131,6 +131,7 @@ application routing, API calls, authentication or business rules.
 | `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                          |
 | `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer. |
 | `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                 |
+| `SgCommandPalette`  | Accessible command palette (combobox + listbox) with filtering, keyboard navigation, focus trap and localized labels.                   |
 | `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                       |
 | `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                         |
 | `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.     |

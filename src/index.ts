@@ -23,6 +23,8 @@ export type {
   DescriptionItem,
   AlertTone,
   DeltaTone,
+  CommandItem,
+  CommandGroup,
 } from './types'
 export { DEFAULT_LABELS, type UnasLabels, type UnasLabelOverrides } from './labels'
 export { displayedFactStatus } from './facts'
@@ -31,6 +33,7 @@ export { default as SgAlert } from './components/SgAlert.vue'
 export { default as SgAmbientLight } from './components/SgAmbientLight.vue'
 export { default as SgAppFrame } from './components/SgAppFrame.vue'
 export { default as SgBrand } from './components/SgBrand.vue'
+export { default as SgCommandPalette } from './components/SgCommandPalette.vue'
 export { default as SgDescriptionList } from './components/SgDescriptionList.vue'
 export { default as SgEmptyState } from './components/SgEmptyState.vue'
 export { default as SgFact } from './components/SgFact.vue'
