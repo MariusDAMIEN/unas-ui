@@ -1,0 +1,144 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgSplitView.stories'
+
+<Meta of={Stories} />
+
+# SgSplitView
+
+`SgSplitView` provides two resizable panels separated by an accessible handle. It is designed for
+master-detail views, editor + preview layouts and dense dashboards. The handle follows the WAI-ARIA
+`separator` pattern with value attributes, works with keyboard, pointer and touch, enforces min/max
+bounds, resets on double-click or `Enter`, and mirrors its layout and horizontal arrow keys in RTL.
+It uses only existing Soft Glass tokens and primitives, with no additional dependency.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SgSplitView } from '@unas-ui/core'
+
+const split = ref(50)
+</script>
+
+<template>
+  <SgSplitView v-model="split" :min="20" :max="80" style="height: 360px">
+    <template #start>
+      <h3>Document</h3>
+      <p>Scrollable editor content.</p>
+    </template>
+    <template #end>
+      <h3>Preview</h3>
+      <p>Rendered output.</p>
+    </template>
+  </SgSplitView>
+</template>
+```
+
+## Examples
+
+### Default / Horizontal
+
+<Canvas of={Stories.Default} />
+
+### Vertical
+
+<Canvas of={Stories.Vertical} />
+
+### Constraints min/max
+
+<Canvas of={Stories.MinMax} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+### Custom handle
+
+<Canvas of={Stories.CustomHandle} />
+
+### Scrollable content
+
+<Canvas of={Stories.ScrollableContent} />
+
+<Controls of={Stories.Default} />
+
+## API
+
+### Props
+
+| Property       | Type                         | Default                  | Description                                                                                                                    |
+| -------------- | ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `modelValue`   | `number`                     | `50`                     | Percentage of space allocated to the `start` panel (`v-model`), clamped to `[min, max]`. Can be omitted to use internal state. |
+| `min`          | `number`                     | `15`                     | Minimum percentage for the start panel.                                                                                        |
+| `max`          | `number`                     | `85`                     | Maximum percentage for the start panel. When `min > max`, `max` is raised to `min`.                                            |
+| `orientation`  | `'horizontal' \| 'vertical'` | `'horizontal'`           | `horizontal`: panels side by side (start left in LTR). `vertical`: panels stacked (start on top).                              |
+| `step`         | `number`                     | `5`                      | Keyboard step in percentage points; `Shift` + arrow uses `step * 2`.                                                           |
+| `defaultValue` | `number`                     | `50`                     | Value restored by double-click on the handle or `Enter`, clamped to `[min, max]`.                                              |
+| `disabled`     | `boolean`                    | `false`                  | Handle gets `tabindex="-1"` and `aria-disabled="true"`; keyboard, pointer and reset are ignored.                               |
+| `ariaLabel`    | `string`                     | labels `splitViewHandle` | Accessible name of the separator handle.                                                                                       |
+
+### Events
+
+| Event               | Payload  | Description                                                       |
+| ------------------- | -------- | ----------------------------------------------------------------- |
+| `update:modelValue` | `number` | New rounded percentage after a keyboard, pointer or reset change. |
+| `resize`            | `number` | Same value, for consumers listening to a business event.          |
+
+### Slots
+
+| Slot     | Props                            | Description                                                                |
+| -------- | -------------------------------- | -------------------------------------------------------------------------- |
+| `start`  | —                                | Content of the start panel (left in LTR horizontal, top in vertical).      |
+| `end`    | —                                | Content of the end panel.                                                  |
+| `handle` | `{ value: number; orientation }` | Optional visual content of the handle; ARIA and events stay on the handle. |
+
+## Accessibility
+
+- The handle is `<div role="separator" tabindex="0">` (or `tabindex="-1"` when disabled) with
+  `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, an integer `aria-valuetext` such as `50%`,
+  `aria-label`, `aria-controls` pointing to the start panel id (generated with `useId()`), and
+  `aria-orientation` describing the **separator**: `vertical` for horizontal panels and `horizontal`
+  for vertical panels.
+- Horizontal layout: `ArrowLeft` / `ArrowRight` change the start panel size by `step` (or `step * 2`
+  with `Shift`). Vertical layout: `ArrowUp` / `ArrowDown`. `Home` jumps to `min`, `End` to `max`,
+  and `Enter` resets to `defaultValue`. Handled keys call `preventDefault()` so the page does not
+  scroll.
+- RTL: the inherited direction (`dir` attribute or computed direction) is detected. In horizontal
+  RTL, the start panel is rendered on the right and the horizontal arrows follow the visual
+  direction (`ArrowLeft` grows the start panel).
+- Pointer and touch: `pointerdown` starts a drag (text selection prevented), `pointermove` computes
+  the percentage from the container `getBoundingClientRect()`, and `pointerup` / `pointercancel`
+  end it. `setPointerCapture` is used when available but is not required. The handle has
+  `touch-action: none` and a 24 px effective target, with a thin line and grip as visual affordance.
+  Moving without a prior `pointerdown` never changes the size. Double-click resets to `defaultValue`.
+- Panels have `min-width: 0` / `min-height: 0` and scroll internally, so content wraps rather than
+  overflowing the page at 320 px.
+
+## Internationalization
+
+Default English labels live in `src/labels.ts`:
+
+| Label key         | Default         |
+| ----------------- | --------------- |
+| `splitViewHandle` | `Resize panels` |
+
+Override it globally through the host runtime, or name a specific handle with `ariaLabel`:
+
+```ts
+app.use(
+  createSoftGlass({
+    labels: { splitViewHandle: 'Redimensionner les panneaux' },
+  }),
+)
+```
+
+## Theme, motion and responsive behavior
+
+- Every colour, radius, spacing and transition comes from Soft Glass tokens; there are no hard-coded
+  colours. The surface uses `--sg-solid`, so it is opaque under `sg-reduce-transparency` and
+  `prefers-reduced-transparency`; no backdrop filter is used.
+- No size transition is applied to panels, including while dragging. Handle hover/focus transitions
+  use `--m-fast` and are removed under `prefers-reduced-motion: reduce` and `sg-reduce-motion`.
+- The handle line and grip use `--sg-control-border` / `--rule` (3:1) and `--focus-ring` tokens; a
+  `forced-colors` block keeps the border, line, grip and focus outline visible in high-contrast mode.

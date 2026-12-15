@@ -85,3 +85,5 @@ export interface StepperItem {
 }
 
 export type StepperOrientation = 'horizontal' | 'vertical'
+
+export type SplitViewOrientation = 'horizontal' | 'vertical'

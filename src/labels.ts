@@ -29,6 +29,7 @@ export interface UnasLabels {
   stepCompleted: string
   stepOptional: string
   stepError: string
+  splitViewHandle: string
   factVerified: string
   factToVerify: string
   factHypothesis: string
@@ -57,6 +58,7 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   stepCompleted: 'Completed',
   stepOptional: 'Optional',
   stepError: 'Error',
+  splitViewHandle: 'Resize panels',
   factVerified: 'Verified',
   factToVerify: 'To verify',
   factHypothesis: 'Hypothesis',

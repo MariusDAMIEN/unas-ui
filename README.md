@@ -143,6 +143,7 @@ application routing, API calls, authentication or business rules.
 | `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                         |
 | `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                         |
 | `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                 |
+| `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                     |
 | `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                                                |
 | `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps. |
 | `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                |
