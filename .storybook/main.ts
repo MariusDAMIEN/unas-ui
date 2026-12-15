@@ -79,6 +79,7 @@ const config = {
           'SgSectionHeader',
           'SgSpaceButton',
           'SgStat',
+          'SgStepper',
           'SgSurface',
           'SgTimeline',
         ],
