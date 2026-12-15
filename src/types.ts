@@ -87,3 +87,16 @@ export interface StepperItem {
 export type StepperOrientation = 'horizontal' | 'vertical'
 
 export type SplitViewOrientation = 'horizontal' | 'vertical'
+
+export interface ContextMenuItem {
+  id: string
+  label: string
+  /** Shortcut hint rendered with `SgKbd` (for example `mod+C`). */
+  shortcut?: string
+  /** Keeps the item visible but unreachable and ignored by the keyboard. */
+  disabled?: boolean
+  /** Destructive action: tinted with the fault colour tokens. */
+  danger?: boolean
+  /** Renders a `role="separator"` immediately before the item. */
+  separatorBefore?: boolean
+}
