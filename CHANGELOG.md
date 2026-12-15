@@ -8,6 +8,16 @@ All notable changes to Unas UI are documented in this file. The format follows
 
 ### Added
 
+- `SgSplitView` accessible split view / resizable panels: `modelValue` (`v-model`, optional,
+  default `50`), `min` (default `15`), `max` (default `85`, raised to `min` when `min > max`),
+  `orientation` (`horizontal` / `vertical`), `step` (default `5`), `defaultValue` (default `50`),
+  `disabled` and `ariaLabel` props; `update:modelValue` and `resize` events; `start`, `end` and
+  `handle` slots; `role="separator"` handle with `aria-valuemin/max/now/valuetext`,
+  `aria-orientation` mapped to the separator axis, `aria-controls` pointing to the start panel;
+  keyboard arrows (Shift doubles the step), Home, End and Enter reset; pointer/touch dragging with
+  pointer capture when available; double-click reset; RTL-aware layout and horizontal arrows;
+  localized `splitViewHandle` label; tokens, reduced motion, reduced transparency and forced
+  colours support. Storybook stories, interactive demo, documentation and tests added.
 - `SgStepper` accessible multi-step progress indicator: `items`, `modelValue` (`v-model`),
   `orientation` (`horizontal` / `vertical`), `clickable` and `ariaLabel` props; derived completed,
   current, upcoming, error and disabled states; `<nav>` + ordered list semantics with

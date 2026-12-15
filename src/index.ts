@@ -27,6 +27,7 @@ export type {
   CommandGroup,
   StepperItem,
   StepperOrientation,
+  SplitViewOrientation,
 } from './types'
 export { DEFAULT_LABELS, type UnasLabels, type UnasLabelOverrides } from './labels'
 export { displayedFactStatus } from './facts'
@@ -47,6 +48,7 @@ export { default as SgNavRail } from './components/SgNavRail.vue'
 export { default as SgPageHeader } from './components/SgPageHeader.vue'
 export { default as SgSectionHeader } from './components/SgSectionHeader.vue'
 export { default as SgSpaceButton } from './components/SgSpaceButton.vue'
+export { default as SgSplitView } from './components/SgSplitView.vue'
 export { default as SgStat } from './components/SgStat.vue'
 export { default as SgStepper } from './components/SgStepper.vue'
 export { default as SgSurface } from './components/SgSurface.vue'

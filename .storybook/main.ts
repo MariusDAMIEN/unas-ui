@@ -78,6 +78,7 @@ const config = {
           'SgPageHeader',
           'SgSectionHeader',
           'SgSpaceButton',
+          'SgSplitView',
           'SgStat',
           'SgStepper',
           'SgSurface',
