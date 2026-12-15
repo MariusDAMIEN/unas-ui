@@ -4,6 +4,16 @@ All notable changes to Unas UI are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `SgNavRail` collapsed icon-only mode: `collapsed` boolean prop (default `false`), compact
+  `--sg-rail-collapsed-w` layout token, native `title` tooltips, visually hidden accessible labels,
+  group separators, icon-corner count badges and padlocks, and automatic `SgAppFrame` navigation
+  column sizing via `:has(.sg-rail.is-collapsed)`. The mobile drawer always renders the rail
+  expanded. Storybook story `Collapsed` and documentation added.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

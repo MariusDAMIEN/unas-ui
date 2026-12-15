@@ -212,6 +212,12 @@ defineExpose({ contentId: props.contentId })
   opacity: 0;
 }
 
+@media (width > 1000px) {
+  .sg-frame:has(.sg-rail.is-collapsed) {
+    grid-template-columns: calc(var(--sg-rail-collapsed-w) + var(--s5)) minmax(0, 1fr);
+  }
+}
+
 @media (width <= 1000px) {
   .sg-frame {
     grid-template-columns: minmax(0, 1fr);
