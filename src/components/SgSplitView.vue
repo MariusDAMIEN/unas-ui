@@ -302,7 +302,12 @@ onBeforeUnmount(() => {
     :data-rtl="rtl ? 'true' : undefined"
     :data-disabled="disabled ? 'true' : undefined"
   >
-    <div :id="startId" class="sg-split-view-panel sg-split-view-start" :style="startStyle">
+    <div
+      :id="startId"
+      class="sg-split-view-panel sg-split-view-start"
+      tabindex="0"
+      :style="startStyle"
+    >
       <slot name="start" />
     </div>
     <div
@@ -334,7 +339,7 @@ onBeforeUnmount(() => {
         </span>
       </slot>
     </div>
-    <div :id="endId" class="sg-split-view-panel sg-split-view-end" :style="endStyle">
+    <div :id="endId" class="sg-split-view-panel sg-split-view-end" tabindex="0" :style="endStyle">
       <slot name="end" />
     </div>
   </div>
@@ -353,13 +358,14 @@ onBeforeUnmount(() => {
   color: var(--ink);
 }
 
-/* Vertical panels stack; horizontal panels mirror the start panel to the right in RTL. */
-.sg-split-view[data-orientation='vertical'] {
-  flex-direction: column;
+/* Vertical panels stack; horizontal panels follow the writing direction, so in RTL the first
+   (start) panel is laid out on the right without an extra row-reverse inversion. */
+.sg-split-view[data-orientation='horizontal'] {
+  flex-direction: row;
 }
 
-.sg-split-view[data-orientation='horizontal'][data-rtl='true'] {
-  flex-direction: row-reverse;
+.sg-split-view[data-orientation='vertical'] {
+  flex-direction: column;
 }
 
 .sg-split-view-panel {
@@ -368,6 +374,12 @@ onBeforeUnmount(() => {
   min-height: 0;
   overflow: auto;
   padding: var(--s4);
+}
+
+/* Panels are focusable scroll regions (WCAG 2.1.1 / 2.1.3): keep the focus ring visible inside
+   the clipping container. */
+.sg-split-view-panel:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-offset));
 }
 
 .sg-split-view-handle {

@@ -148,6 +148,9 @@ describe('SgSplitView public surface and semantics', () => {
     expect(handle.getAttribute('aria-controls')).toBe(start.attributes('id'))
     expect(start.attributes('id')).toBeTruthy()
     expect(start.attributes('id')).not.toBe(end.attributes('id'))
+    // Scrollable panels are keyboard-focusable scroll regions (WCAG 2.1.1 / 2.1.3).
+    expect(start.attributes('tabindex')).toBe('0')
+    expect(end.attributes('tabindex')).toBe('0')
   })
 
   it('maps orientation to the WAI-ARIA separator orientation', () => {

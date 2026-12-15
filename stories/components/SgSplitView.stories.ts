@@ -102,6 +102,48 @@ const panelStyle = {
 
 const copyStyle = { margin: '0', color: 'var(--ink-2)', fontSize: 'var(--t-s)' }
 
+const titleStyle = {
+  margin: '0',
+  color: 'var(--ink)',
+  fontSize: 'var(--t-m)',
+  fontWeight: 'var(--w-semibold)',
+  lineHeight: 'var(--lh-ui)',
+}
+
+const customHandleStyle = {
+  display: 'inline-flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: '4px',
+  color: 'var(--ink-3)',
+}
+
+const customBarStyle = {
+  display: 'block',
+  inlineSize: '2px',
+  blockSize: '28px',
+  borderRadius: 'var(--r-pill)',
+  background: 'var(--sg-control-border)',
+}
+
+const customDotsStyle = {
+  fontSize: '10px',
+  lineHeight: '1',
+  letterSpacing: '1px',
+}
+
+const linesStyle = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '2px',
+  margin: '0',
+  padding: '0',
+  listStyle: 'none',
+  color: 'var(--ink-2)',
+  fontSize: 'var(--t-xs)',
+  lineHeight: 'var(--lh-ui)',
+}
+
 export const CustomHandle: Story = {
   name: 'Custom handle',
   args: { modelValue: 55 },
@@ -112,7 +154,7 @@ export const CustomHandle: Story = {
       {
         start: () =>
           h('div', { style: panelStyle }, [
-            h('h3', { class: 'story-title' }, 'Document'),
+            h('h3', { style: titleStyle }, 'Document'),
             h(
               'p',
               { style: copyStyle },
@@ -121,13 +163,13 @@ export const CustomHandle: Story = {
           ]),
         end: () =>
           h('div', { style: panelStyle }, [
-            h('h3', { class: 'story-title' }, 'Preview'),
+            h('h3', { style: titleStyle }, 'Preview'),
             h('p', { style: copyStyle }, 'Drag the custom handle or use the arrow keys.'),
           ]),
         handle: () =>
-          h('span', { class: 'story-custom-handle', 'aria-hidden': 'true' }, [
-            h('span', { class: 'story-custom-bar' }),
-            h('span', { class: 'story-custom-dots' }, '•••'),
+          h('span', { style: customHandleStyle, 'aria-hidden': 'true' }, [
+            h('span', { style: customBarStyle }),
+            h('span', { style: customDotsStyle }, '•••'),
           ]),
       },
     ),
@@ -146,12 +188,12 @@ export const ScrollableContent: Story = {
       {
         start: () =>
           h('div', { style: panelStyle }, [
-            h('h3', { class: 'story-title' }, 'Scrollable start panel'),
-            h('ol', { class: 'story-lines' }, lines),
+            h('h3', { style: titleStyle }, 'Scrollable start panel'),
+            h('ol', { style: linesStyle }, lines),
           ]),
         end: () =>
           h('div', { style: panelStyle }, [
-            h('h3', { class: 'story-title' }, 'End panel'),
+            h('h3', { style: titleStyle }, 'End panel'),
             h(
               'p',
               { style: copyStyle },
