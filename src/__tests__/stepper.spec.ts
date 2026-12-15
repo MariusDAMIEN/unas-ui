@@ -215,6 +215,24 @@ describe('SgStepper clickable mode and roving tabindex', () => {
     expect(document.activeElement).toBe(button(wrapper, 'profile'))
   })
 
+  it('keeps the roving tab stop on the focused step when items are replaced', async () => {
+    const wrapper = mountStepper({ clickable: true, modelValue: 'profile', attachTo: true })
+    const profile = button(wrapper, 'profile')
+    profile.focus()
+
+    await key(profile, 'ArrowRight')
+    expect(document.activeElement).toBe(button(wrapper, 'billing'))
+    expect(button(wrapper, 'billing').getAttribute('tabindex')).toBe('0')
+
+    await wrapper.setProps({ items: items.map((item) => ({ ...item })) })
+    await flushPromises()
+
+    expect(document.activeElement).toBe(button(wrapper, 'billing'))
+    expect(button(wrapper, 'billing').getAttribute('tabindex')).toBe('0')
+    expect(button(wrapper, 'profile').getAttribute('tabindex')).toBe('-1')
+    expect(wrapper.findAll('button[tabindex="0"]')).toHaveLength(1)
+  })
+
   it('supports Home and End across enabled steps', async () => {
     const wrapper = mountStepper({ clickable: true, modelValue: 'profile', attachTo: true })
     const profile = button(wrapper, 'profile')

@@ -50,9 +50,23 @@ const effectiveTabStopId = computed<string | null>(() => {
   return fallbackTabStopId.value
 })
 
-watch([() => props.modelValue, () => props.items], () => {
-  tabStopId.value = null
-})
+watch(
+  () => props.modelValue,
+  () => {
+    tabStopId.value = null
+  },
+)
+
+// Keep the roving tab stop on the focused step when the parent re-renders `items`;
+// only drop it if that step disappeared or became disabled.
+watch(
+  () => props.items,
+  (nextItems) => {
+    if (!tabStopId.value) return
+    const candidate = nextItems.find((item) => item.id === tabStopId.value)
+    if (!candidate || candidate.disabled) tabStopId.value = null
+  },
+)
 
 function stateFor(index: number): StepState {
   if (currentIndex.value < 0) return 'upcoming'
@@ -306,7 +320,7 @@ function onKeydown(event: KeyboardEvent, index: number, item: StepperItem) {
   flex: 1 1 var(--s4);
   min-width: var(--s3);
   height: 2px;
-  margin-top: calc(var(--sg-stepper-marker) / 2 - 1px);
+  margin-top: calc(var(--s1) + var(--sg-stepper-marker) / 2 - 1px);
   border-radius: var(--r-pill);
   background: var(--sg-control-border);
   transition: background var(--m-fast) var(--ease);

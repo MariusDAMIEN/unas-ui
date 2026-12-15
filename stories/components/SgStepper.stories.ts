@@ -68,6 +68,7 @@ export const Vertical: Story = {
 }
 
 export const Clickable: Story = {
+  name: 'Clickable (activation)',
   args: { clickable: true, modelValue: 'profile' },
 }
 
