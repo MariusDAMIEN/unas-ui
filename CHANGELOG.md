@@ -4,7 +4,7 @@ All notable changes to Unas UI are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.2.1] - 2026-12-15
 
 ### Added
 
@@ -117,6 +117,7 @@ All notable changes to Unas UI are documented in this file. The format follows
 - Forms pattern no longer overflows at 320 px.
 - Storybook preview no longer depends on the operating-system colour scheme for explicit themes.
 
+[0.2.1]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.0
 
 ## [0.1.0] - 2026-12-14

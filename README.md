@@ -12,9 +12,8 @@ The package `@unas-ui/core` is framework-native to Vue 3 (it is not a multi-fram
 a host runtime for theme and accessibility preferences, self-hosted fonts, a dress-up preset for PrimeVue
 controls, and a set of accessible Vue components.
 
-> **Status: 0.2.0 (next minor release, prepared on this branch).** The API is usable and tested but
-> may evolve before 1.0.0. Minor releases before 1.0.0 may contain breaking changes documented in the
-> [changelog](CHANGELOG.md). The latest published GitHub release remains 0.1.0 until 0.2.0 is tagged.
+> **Status: 0.2.1 (released 2026-12-15).** The API is usable and tested but may evolve before 1.0.0.
+> Minor releases before 1.0.0 may contain breaking changes documented in the [changelog](CHANGELOG.md).
 
 ## Contents
 
@@ -41,7 +40,7 @@ uses PrimeVue internals and the generated theme is validated against that exact 
 npm install vue@^3.5.0 primevue@4.5.5 @unas-ui/core
 ```
 
-### Installing the current 0.1.0 release
+### Installing the current 0.2.1 release
 
 The npm registry publication is prepared in the release workflow but the `@unas-ui` npm scope still needs
 to be claimed and an `NPM_TOKEN` secret configured (see [RELEASING.md](RELEASING.md) for the exact status).
@@ -49,12 +48,12 @@ Until the package is published on npm, install the exact version-identifiable ta
 release:
 
 ```bash
-npm install github:MariusDAMIEN/unas-ui#v0.1.0
+npm install github:MariusDAMIEN/unas-ui#v0.2.1
 # or directly the release tarball:
-npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.1.0/unas-ui-core-0.1.0.tgz
+npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
 ```
 
-Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.1.0"` are the standard distribution.
+Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.2.1"` are the standard distribution.
 
 ## Quick start
 
@@ -315,7 +314,7 @@ specifics and known limits.
 - Vue `^3.5.0`, PrimeVue `4.5.5`, TypeScript with `moduleResolution: "bundler"`.
 - Node.js `^22.18.0` or `>=24.12.0` for building and contributing.
 - Modern evergreen browsers (Chrome, Firefox, Safari). No Internet Explorer support.
-- Client-side rendering. Server-side rendering is not validated in 0.1.0.
+- Client-side rendering. Server-side rendering is not validated in 0.2.1.
 - Icons: `lucide-vue-next` (ISC) is an installed dependency of the package.
 - Not included: routing, state management, forms validation, backend integrations, business logic.
 
