@@ -71,3 +71,17 @@ export interface CommandGroup {
   label?: string
   items: CommandItem[]
 }
+
+export interface StepperItem {
+  id: string
+  label: string
+  description?: string
+  /** The step can be skipped (shown with the localized "Optional" label). */
+  optional?: boolean
+  /** The step cannot be activated; keyboard navigation skips it. */
+  disabled?: boolean
+  /** Attention state: alert mark and localized "Error" text, never colour alone. */
+  error?: boolean
+}
+
+export type StepperOrientation = 'horizontal' | 'vertical'

@@ -157,3 +157,25 @@ describe('layout tokens', () => {
     expect(parseFloat(collapsed!)).toBeLessThan(parseFloat(light['--plan-w']!))
   })
 })
+
+describe.each([
+  ['light', light],
+  ['dark', dark],
+])('stepper state tokens, %s theme', (_, t) => {
+  it.each(['--ink', '--now', '--fault'])(
+    '%s marker text reaches 4.5:1 on its filled marker',
+    (fill) => {
+      expect(contrastRatio(t['--on-ink']!, t[fill]!)).toBeGreaterThanOrEqual(AA_TEXT)
+    },
+  )
+
+  it.each(['--sg-control-border', '--now'])(
+    '%s connector reaches 3:1 on the ground and solid surface',
+    (token) => {
+      expect(contrastRatio(t[token]!, t['--ground']!)).toBeGreaterThanOrEqual(AA_LARGE)
+      expect(
+        contrastRatio(t[token]!, flatten([t['--ground']!, t['--sg-solid']!])),
+      ).toBeGreaterThanOrEqual(AA_LARGE)
+    },
+  )
+})
