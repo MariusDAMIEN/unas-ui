@@ -173,7 +173,7 @@ onBeforeUnmount(clearResetTimer)
     >
       <pre
         class="sg-code-block-pre"
-      ><code class="sg-code-block-code" :data-language="language || undefined"><span v-for="(line, index) in lines" :key="index" class="sg-code-block-line"><span v-if="lineNumbers" class="sg-code-block-gutter" aria-hidden="true">{{ index + 1 }}</span><span class="sg-code-block-text">{{ line }}</span></span></code></pre>
+      ><code class="sg-code-block-code" :data-language="language || undefined"><span v-for="(line, index) in lines" :key="index" class="sg-code-block-line"><span v-if="lineNumbers" class="sg-code-block-gutter" aria-hidden="true">{{ index + 1 }}</span><span class="sg-code-block-text">{{ line }}</span><span class="sg-code-block-newline" v-if="index < lines.length - 1">{{ '\n' }}</span></span></code></pre>
     </div>
   </SgSurface>
 </template>

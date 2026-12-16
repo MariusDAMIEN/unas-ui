@@ -93,6 +93,34 @@ describe('SgCodeBlock rendering', () => {
     expect(wrapper.findAll('.sg-code-block-gutter').map((node) => node.text())).toEqual(['1', '2'])
   })
 
+  it('separates every line in the semantic content, empty lines included', () => {
+    const wrapper = mountBlock({ props: { code: 'a\nb', lineNumbers: false } })
+    expect(wrapper.find('code.sg-code-block-code').text()).toBe('a\nb')
+  })
+
+  it('keeps a separator between empty lines too', () => {
+    const wrapper = mountBlock({ props: { code: 'a\n\nb', lineNumbers: false } })
+    expect(wrapper.find('code.sg-code-block-code').text()).toBe('a\n\nb')
+  })
+
+  it('does not add a separator after the last line', () => {
+    const wrapper = mountBlock({ props: { code: 'a\nb\n', lineNumbers: false } })
+    expect(wrapper.find('code.sg-code-block-code').text()).toBe('a\nb')
+  })
+
+  it('still separates lines when line numbers are shown, gutters stay hidden', () => {
+    const wrapper = mountBlock({ props: { code: 'a\n\nb' } })
+    expect(wrapper.find('code.sg-code-block-code').text()).toBe('1a\n2\n3b')
+    const gutters = wrapper.findAll('.sg-code-block-gutter')
+    expect(gutters).toHaveLength(3)
+    expect(gutters.every((node) => node.attributes('aria-hidden') === 'true')).toBe(true)
+  })
+
+  it('renders a single line without any separator', () => {
+    const wrapper = mountBlock({ props: { code: 'a', lineNumbers: false } })
+    expect(wrapper.find('code.sg-code-block-code').text()).toBe('a')
+  })
+
   it('renders filename, language badge and the copy button in the header', () => {
     const wrapper = mountBlock({ props: { filename: 'hello.ts', language: 'typescript' } })
     expect(wrapper.find('.sg-code-block-filename').text()).toBe('hello.ts')
