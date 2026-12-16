@@ -4,7 +4,7 @@ import { SgSurface } from '@unas-ui/core'
 const FAMILIES = [
   { token: '--f-text', label: 'Geist Variable', sample: 'Timeless design, built for reading.' },
   { token: '--f-mono', label: 'Geist Mono Variable', sample: 'const theme = "soft-glass"' },
-  { token: '--f-serif', label: 'Instrument Serif', sample: 'Instrument Serif display' },
+  { token: '--f-display', label: 'Belleza', sample: 'Belleza display' },
 ]
 const SCALE = [
   ['--t-xs', '12 px', 'Metadata and captions'],
@@ -24,7 +24,7 @@ const SCALE = [
       <h1 class="sg-title">Typography</h1>
       <p class="sg-lead">
         Three self-hosted families: Geist for interface text, Geist Mono for code and figures, and
-        Instrument Serif for display headings.
+        Belleza for display headings.
       </p>
     </header>
 

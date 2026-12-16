@@ -162,7 +162,10 @@
     'Geist Variable', 'Geist', -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
   --f-mono:
     'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --f-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  /* Keep legacy font overrides effective through the semantic display token. */
+  --f-serif: 'Belleza', 'Trebuchet MS', sans-serif;
+  --f-display: var(--f-serif);
+  --tracking-display: 0.005em;
   --t-xs: 12px;
   --t-s: 13px;
   --t-m: 15px;

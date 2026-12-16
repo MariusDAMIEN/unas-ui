@@ -12,7 +12,7 @@ The package `@unas-ui/core` is framework-native to Vue 3 (it is not a multi-fram
 a host runtime for theme and accessibility preferences, self-hosted fonts, a dress-up preset for PrimeVue
 controls, and a set of accessible Vue components.
 
-> **Status: 0.2.1 (released 2026-12-15).** The API is usable and tested but may evolve before 1.0.0.
+> **Status: 0.2.2 (released 2026-12-16).** The API is usable and tested but may evolve before 1.0.0.
 > Minor releases before 1.0.0 may contain breaking changes documented in the [changelog](CHANGELOG.md).
 
 ## Contents
@@ -40,7 +40,7 @@ uses PrimeVue internals and the generated theme is validated against that exact 
 npm install vue@^3.5.0 primevue@4.5.5 @unas-ui/core
 ```
 
-### Installing the current 0.2.1 release
+### Installing the current 0.2.2 release
 
 The npm registry publication is prepared in the release workflow but the `@unas-ui` npm scope still needs
 to be claimed and an `NPM_TOKEN` secret configured (see [RELEASING.md](RELEASING.md) for the exact status).
@@ -48,12 +48,12 @@ Until the package is published on npm, install the exact version-identifiable ta
 release:
 
 ```bash
-npm install github:MariusDAMIEN/unas-ui#v0.2.1
+npm install github:MariusDAMIEN/unas-ui#v0.2.2
 # or directly the release tarball:
-npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
+npm install https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.2/unas-ui-core-0.2.2.tgz
 ```
 
-Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.2.1"` are the standard distribution.
+Once published, `npm install @unas-ui/core` and `"@unas-ui/core": "^0.2.2"` are the standard distribution.
 
 ## Quick start
 
@@ -142,7 +142,7 @@ application routing, API calls, authentication or business rules.
 | `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                        |
 | `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                              |
 | `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                                   |
-| `SgPageHeader`      | Editorial page header with eyebrow, serif title, lead description, actions and metadata slots.                                                                             |
+| `SgPageHeader`      | Editorial page header with eyebrow, Belleza title, lead description, actions and metadata slots.                                                                           |
 | `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                             |
 | `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                     |
 | `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                         |
@@ -242,7 +242,7 @@ Base utility classes (`sg-glass`, `sg-glass-strong`, `sg-solid`, `sg-well`, `sg-
 `sg-heading`, `sg-eyebrow`, `sg-label`, `sg-caption`, `sg-lead`, `sg-meta`, `sg-mono`, `sg-numeric`,
 `sg-link`, `sg-stack`, `sg-cluster`, `sg-divider`, `sg-visually-hidden`, `sg-skip`) live in `base.css`.
 
-Fonts (Geist, Geist Mono, Instrument Serif) are self-hosted and bundled with the package; no external font
+Fonts (Geist, Geist Mono, Belleza) are self-hosted and bundled with the package; no external font
 service is contacted.
 
 Contrast utilities are available from `@unas-ui/core/contrast` (`contrastRatio`, `parseColor`, `flatten`,
@@ -314,7 +314,7 @@ specifics and known limits.
 - Vue `^3.5.0`, PrimeVue `4.5.5`, TypeScript with `moduleResolution: "bundler"`.
 - Node.js `^22.18.0` or `>=24.12.0` for building and contributing.
 - Modern evergreen browsers (Chrome, Firefox, Safari). No Internet Explorer support.
-- Client-side rendering. Server-side rendering is not validated in 0.2.1.
+- Client-side rendering. Server-side rendering is not validated in 0.2.2.
 - Icons: `lucide-vue-next` (ISC) is an installed dependency of the package.
 - Not included: routing, state management, forms validation, backend integrations, business logic.
 

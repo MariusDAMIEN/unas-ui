@@ -7,11 +7,13 @@ import * as Stories from './Typography.stories'
 
 Unas UI bundles three self-hosted font families; no external font service is contacted.
 
-| Family              | Token       | Usage                                             |
-| ------------------- | ----------- | ------------------------------------------------- |
-| Geist Variable      | `--f-text`  | Interface text, labels, inputs and body copy.     |
-| Geist Mono Variable | `--f-mono`  | Code, shortcuts, identifiers and tabular figures. |
-| Instrument Serif    | `--f-serif` | Display and page titles.                          |
+| Family              | Token         | Usage                                             |
+| ------------------- | ------------- | ------------------------------------------------- |
+| Geist Variable      | `--f-text`    | Interface text, labels, inputs and body copy.     |
+| Geist Mono Variable | `--f-mono`    | Code, shortcuts, identifiers and tabular figures. |
+| Belleza             | `--f-display` | Display and page titles.                          |
+
+`--f-display` defaults to the legacy `--f-serif` token, so existing font overrides remain effective. Belleza is used at its native 400 weight; do not synthesize bold or italic display styles.
 
 ## Type scale
 
@@ -35,27 +37,30 @@ Unas UI bundles three self-hosted font families; no external font service is con
 | `--w-label`                            | 550               | Field labels, navigation, buttons and marks. |
 | `--w-semibold`                         | 600               | Headings and emphasis.                       |
 | `--w-bold`                             | 650               | Brand marks and compact uppercase labels.    |
-| `--w-display`                          | 400               | Serif display and titles.                    |
+| `--w-display`                          | 400               | Belleza display and titles.                  |
 | `--lh-display` / `--lh-tight`          | 1 / 1.1           | Display and titles.                          |
 | `--lh-ui`                              | 1.4               | Controls, labels and compact UI.             |
 | `--lh-read`                            | 1.55              | Lead paragraphs and long descriptions.       |
 | `--tracking-tight` / `--tracking-wide` | -0.015em / 0.16em | Display headings / brand and eyebrow marks.  |
 
+`--tracking-display` is `0.005em`, giving Belleza titles a little breathing room.
+
 ## Utility classes
 
-| Class        | Description                                             |
-| ------------ | ------------------------------------------------------- |
-| `sg-display` | Serif display heading (56 px, 42 px on small screens).  |
-| `sg-title`   | Serif page title (48 px, 36 px on small screens).       |
-| `sg-heading` | Sans section heading (17 px, weight 600).               |
-| `sg-eyebrow` | Small section label (13 px, weight 550).                |
-| `sg-label`   | Form and UI label (13 px, weight 550).                  |
-| `sg-caption` | Caption (12 px, tertiary ink).                          |
-| `sg-lead`    | Lead paragraph (17 px, secondary ink, 64ch max).        |
-| `sg-meta`    | Metadata (13 px, tertiary ink).                         |
-| `sg-mono`    | Monospace inline text.                                  |
-| `sg-numeric` | Tabular figures for aligned prices, metrics and tables. |
-| `sg-serif`   | Serif accent text.                                      |
+| Class             | Description                                              |
+| ----------------- | -------------------------------------------------------- |
+| `sg-display`      | Belleza display heading (56 px, 42 px on small screens). |
+| `sg-title`        | Belleza page title (48 px, 36 px on small screens).      |
+| `sg-heading`      | Sans section heading (17 px, weight 600).                |
+| `sg-eyebrow`      | Small section label (13 px, weight 550).                 |
+| `sg-label`        | Form and UI label (13 px, weight 550).                   |
+| `sg-caption`      | Caption (12 px, tertiary ink).                           |
+| `sg-lead`         | Lead paragraph (17 px, secondary ink, 64ch max).         |
+| `sg-meta`         | Metadata (13 px, tertiary ink).                          |
+| `sg-mono`         | Monospace inline text.                                   |
+| `sg-numeric`      | Tabular figures for aligned prices, metrics and tables.  |
+| `sg-display-font` | Belleza accent text.                                     |
+| `sg-serif`        | Legacy alias for display accent text.                    |
 
 ## Live specimen
 
