@@ -52,6 +52,10 @@ import { SgToolbar } from '@unas-ui/core'
 
 <Canvas of={Stories.Disabled} />
 
+### Hidden group
+
+<Canvas of={Stories.HiddenGroup} />
+
 ### RTL
 
 <Canvas of={Stories.Rtl} />
@@ -107,10 +111,12 @@ movement keep working.
 - The first enabled item is the initial tab stop. Focusing an item with pointer or programmatic focus
   moves the tab stop to it.
 - `disabled`, `aria-disabled="true"`, `hidden`, `inert` and CSS-hidden controls are skipped and
-  removed from the tab sequence.
-- Items added or removed dynamically and state changes are observed with a `MutationObserver` and
-  reapplied on component updates. When the active item disappears or becomes unavailable, the tab
-  stop falls back to the first enabled item.
+  removed from the tab sequence. A control is also considered hidden when `display:none` or
+  `visibility:hidden` is set on one of its ancestors — such a control never receives `tabindex="0"`
+  and can never be the keyboard entry point of the toolbar.
+- Items added or removed dynamically and state changes (including showing or hiding a whole group)
+  are observed with a `MutationObserver` and reapplied on component updates. When the active item
+  disappears or becomes unavailable, the tab stop falls back to the first enabled item.
 
 ## Accessibility and best practices
 

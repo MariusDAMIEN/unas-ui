@@ -1,4 +1,4 @@
-import { h, type VNode } from 'vue'
+import { h, ref, type VNode } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import Button from 'primevue/button'
 import { SgToolbar } from '@unas-ui/core'
@@ -116,6 +116,42 @@ export const Disabled: Story = {
       ]),
       group('Selection', [{ label: 'Select all' }, { label: 'Clear' }]),
     ]),
+}
+
+export const HiddenGroup: Story = {
+  name: 'Hidden group',
+  render: (args) => {
+    const showDraft = ref(true)
+    return () =>
+      h('div', { style: 'display:flex; flex-direction:column; gap:var(--s2)' }, [
+        h(SgToolbar, args, {
+          default: () => [
+            h('div', { role: 'group', 'aria-label': 'History' }, [
+              h(Button, { label: 'Undo', size: 'small', rounded: true }),
+              h(Button, { label: 'Redo', size: 'small', rounded: true }),
+            ]),
+            h(
+              'div',
+              {
+                role: 'group',
+                'aria-label': 'Draft',
+                style: showDraft.value ? undefined : { display: 'none' },
+              },
+              [h(Button, { label: 'Publish draft', size: 'small', rounded: true })],
+            ),
+            h('div', { role: 'group', 'aria-label': 'Publish' }, [
+              h(Button, { label: 'Publish', severity: 'primary', size: 'small', rounded: true }),
+            ]),
+          ],
+        }),
+        h(Button, {
+          label: showDraft.value ? 'Hide "Draft" group' : 'Show "Draft" group',
+          onClick: () => {
+            showDraft.value = !showDraft.value
+          },
+        }),
+      ])
+  },
 }
 
 export const Rtl: Story = {
