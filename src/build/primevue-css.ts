@@ -1,21 +1,18 @@
-// Build-time generation of PrimeVue CSS. Runs in Node through Vite configurations and tests; never shipped
-// to the browser.
-//
-// En mode stylé, PrimeVue calcule son CSS à partir du preset puis l'injecte par des balises <style>, que la CSP de
-// production (`style-src 'self'`) refuse. Ce module rejoue la même séquence de calcul que le runtime de PrimeVue
-// (`config.setupConfig` pour le thème commun, `BaseComponent`/`BaseDirective` pour le CSS structurel et le thème de
-// chaque composant), avec le même preset et les mêmes options, et renvoie le résultat sous forme de feuille unique.
-// Le runtime (softglass.ts) configure PrimeVue sans thème (`theme: 'none'`) et neutralise le chargement du CSS
-// structurel des modules de style listés dans `coreSpecifiers` : PrimeVue n'injecte plus rien. (Un registre des
-// styles chargés existe, mais PrimeVue le vide à chaque montage de composant : il ne peut pas servir ici.)
+// Build-time generation of PrimeVue CSS. Runs in Node during Vite builds and unit tests; never shipped to the browser.
+// Replays PrimeVue's styled-mode theme computation at build time so applications satisfy strict CSP (`style-src 'self'`)
+// without runtime `<style>` tag injection. Supports filtering by component subset for custom consumer builds.
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join, sep } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
+import { dirname, sep } from 'node:path'
 
 import { UnasSoftGlass } from '../preset.ts'
-import { PRIMEVUE_COMPONENTS, PRIMEVUE_DIRECTIVES } from '../primevue-catalog.ts'
+import {
+  PRIMEVUE_COMPONENTS,
+  PRIMEVUE_DIRECTIVES,
+  type PrimeVueComponentName,
+  type PrimeVueDirectiveName,
+} from '../primevue-catalog.ts'
 
-/** Options de thème transmises à PrimeVue ; partagées avec le runtime. */
 export const PRIMEVUE_THEME_OPTIONS = { darkModeSelector: '.unas-dark' } as const
 
 interface LoadedStyle {
@@ -37,20 +34,28 @@ interface StyleModule {
   getDirectiveTheme(): { css?: string; style?: string } | undefined
 }
 
+export interface PrimeVueCssOptions {
+  /** Optional subset of PrimeVue components to emit (defaults to all `PRIMEVUE_COMPONENTS`). */
+  components?: readonly PrimeVueComponentName[]
+  /** Optional subset of PrimeVue directives to emit (defaults to all `PRIMEVUE_DIRECTIVES`). */
+  directives?: readonly PrimeVueDirectiveName[]
+}
+
 export interface PrimeVueCss {
-  /** Feuille unique, dans l'ordre de chargement du runtime. */
+  /** Combined single stylesheet in runtime load order. */
   readonly css: string
-  /** Contenu par identifiant `data-primevue-style-id`, pour la comparaison avec l'injection réelle. */
+  /** Map keyed by `data-primevue-style-id`, validated against live PrimeVue injection. */
   readonly sheets: ReadonlyMap<string, string>
-  /** Modules de style (`<spécificateur>/style`) dont le CSS structurel est servi par la feuille générée. */
+  /** Style module specifiers (`<spec>/style`) whose structural CSS is pre-bundled. */
   readonly coreSpecifiers: readonly string[]
 }
 
-// Chemin construit sans `new URL(…, import.meta.url)`, que Vite (Vitest) réécrit en adresse de ressource.
-const NODE_MODULES = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules') + sep
-const DEPENDENCY = /from '((?:primevue|@primevue\/icons|@primevue\/core)\/[a-z]+)'/g
+const require = createRequire(import.meta.url)
+// Resolve node_modules resiliently via Node module resolution (works in flat and hoisted workspaces).
+const PRIMEVUE_ROOT = dirname(require.resolve('primevue'))
+const NODE_MODULES = dirname(PRIMEVUE_ROOT) + sep
+const DEPENDENCY = /from\s+['"]((?:primevue|@primevue\/icons|@primevue\/core)\/[a-z0-9-]+)['"]/g
 
-/** Sous-composants rendus par un contrôle (bouton de fermeture d'une fenêtre, pictogrammes…), parent d'abord. */
 function closure(roots: readonly string[]): string[] {
   const seen: string[] = []
   const visit = (spec: string) => {
@@ -65,14 +70,16 @@ function closure(roots: readonly string[]): string[] {
   return seen.filter((spec) => existsSync(`${NODE_MODULES}${spec}/style/index.mjs`))
 }
 
-export function primeVueStyleSpecifiers(): string[] {
+export function primeVueStyleSpecifiers(options: PrimeVueCssOptions = {}): string[] {
+  const components = options.components ?? PRIMEVUE_COMPONENTS
+  const directives = options.directives ?? PRIMEVUE_DIRECTIVES
   return closure([
-    ...PRIMEVUE_COMPONENTS.map((name) => `primevue/${name}`),
-    ...PRIMEVUE_DIRECTIVES.map((name) => `primevue/${name}`),
+    ...components.map((name) => `primevue/${name}`),
+    ...directives.map((name) => `primevue/${name}`),
   ])
 }
 
-export async function buildPrimeVueCss(): Promise<PrimeVueCss> {
+export async function buildPrimeVueCss(options: PrimeVueCssOptions = {}): Promise<PrimeVueCss> {
   const { Theme } = await import('@primeuix/styled')
   const { default: BaseStyle } = (await import('@primevue/core/base/style')) as unknown as {
     default: StyleModule
@@ -85,7 +92,6 @@ export async function buildPrimeVueCss(): Promise<PrimeVueCss> {
     if (css && !sheets.has(name)) sheets.set(name, css)
   }
 
-  // CSS structurel commun (BaseComponent._load), puis thème commun (config.setupConfig).
   add('base', BaseStyle.loadCSS())
   const common = BaseStyle.getCommonTheme()
   add('primitive-variables', BaseStyle.load(common.primitive?.css, { name: 'primitive-variables' }))
@@ -94,16 +100,13 @@ export async function buildPrimeVueCss(): Promise<PrimeVueCss> {
   add('global-style', BaseStyle.loadStyle({ name: 'global-style' }, common.style))
 
   const coreSpecifiers = ['@primevue/core/base']
-  for (const spec of primeVueStyleSpecifiers()) {
+  for (const spec of primeVueStyleSpecifiers(options)) {
     const style = ((await import(`${spec}/style`)) as { default: StyleModule }).default
-    // _loadCoreStyles : CSS structurel du composant.
     if (style.css && style.loadCSS().css?.value) {
       add(style.name, style.loadCSS())
       if (!coreSpecifiers.includes(spec)) coreSpecifiers.push(spec)
     }
-    // Les classes de base de @primevue/core ne sont jamais rendues : aucun thème propre.
     if (spec.startsWith('@primevue/core/')) continue
-    // _loadThemeStyles : variables et style du composant (ou de la directive) selon le preset.
     const theme = style.name.endsWith('-directive')
       ? style.getDirectiveTheme()
       : style.getComponentTheme()

@@ -1,55 +1,31 @@
 /*
  * PrimeVue 4.5.5 preset "UnasSoftGlass", derived from Aura (MIT).
- * Component values reference CSS custom properties from src/styles/tokens.css so that themes, reduced motion,
- * reduced transparency, density and radius customization apply to both Unas UI components and PrimeVue controls.
+ * Every colour, radius, border, shadow, spacing and duration references CSS custom properties from
+ * `src/styles/tokens.css`, so light/dark themes, scoped themes, custom brand identities, reduced motion,
+ * reduced transparency, high contrast, and density modes apply uniformly across all 51 dressed controls.
  */
 import { definePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 
-import { graphite, sage, sand, stone } from './palette.ts'
+import { amber, azure, crimson, emerald, graphite, sage, sand, stone } from './foundations/palette.ts'
 
-export { graphite, sage, sand, stone }
+export { amber, azure, crimson, emerald, graphite, sage, sand, stone }
 
-// Overlay glass: injected through each component's `css` key, never a global rule.
 const glass =
   'backdrop-filter: blur(var(--sg-blur)) saturate(var(--sg-saturate)); -webkit-backdrop-filter: blur(var(--sg-blur)) saturate(var(--sg-saturate));'
-// Resting overlay shadow; overlay.*.shadow tokens carry the floating shadow.
 const glassOverlay = (selector: string) =>
-  `${selector}{${glass} box-shadow: var(--elevation-raised);}`
+  `${selector}{${glass} box-shadow: var(--elevation-floating); border: 1px solid var(--border-subtle);}`
 
 const muted = 'var(--ink-3)'
 const focus = 'var(--focus-ring)'
 
-// PrimeVue reads colorScheme per theme; token values are shared CSS variables, so both themes stay in sync.
-const formFieldLight = {
-  background: 'var(--sg-field)',
-  disabledBackground: 'rgba(231,232,226,0.6)',
-  filledBackground: 'rgba(255,255,255,0.5)',
-  filledHoverBackground: 'rgba(255,255,255,0.6)',
-  filledFocusBackground: 'rgba(255,255,255,0.8)',
-  borderColor: 'var(--sg-field-border)',
-  hoverBorderColor: 'var(--sg-field-border-hover)',
-  focusBorderColor: 'var(--focus-ring)',
-  invalidBorderColor: 'var(--fault)',
-  color: 'var(--ink)',
-  disabledColor: 'var(--ink-disabled)',
-  placeholderColor: muted,
-  invalidPlaceholderColor: 'var(--fault)',
-  floatLabelColor: 'var(--ink-3)',
-  floatLabelFocusColor: 'var(--now)',
-  floatLabelActiveColor: 'var(--ink-2)',
-  floatLabelInvalidColor: 'var(--fault)',
-  iconColor: muted,
-  shadow: 'none',
-}
-
-const formFieldDark = {
+const formFieldShared = {
   focusRing: { color: focus },
   background: 'var(--sg-field)',
-  disabledBackground: 'rgba(255,255,255,0.04)',
-  filledBackground: 'rgba(255,255,255,0.06)',
-  filledHoverBackground: 'rgba(255,255,255,0.08)',
-  filledFocusBackground: 'rgba(255,255,255,0.1)',
+  disabledBackground: 'var(--sg-field-disabled)',
+  filledBackground: 'var(--sg-field-filled)',
+  filledHoverBackground: 'var(--sg-field)',
+  filledFocusBackground: 'var(--sg-field)',
   borderColor: 'var(--sg-field-border)',
   hoverBorderColor: 'var(--sg-field-border-hover)',
   focusBorderColor: 'var(--focus-ring)',
@@ -59,17 +35,16 @@ const formFieldDark = {
   placeholderColor: muted,
   invalidPlaceholderColor: 'var(--fault)',
   floatLabelColor: 'var(--ink-3)',
-  floatLabelFocusColor: 'var(--now)',
+  floatLabelFocusColor: 'var(--accent)',
   floatLabelActiveColor: 'var(--ink-2)',
   floatLabelInvalidColor: 'var(--fault)',
   iconColor: muted,
-  shadow: 'none',
+  shadow: 'var(--elevation-xs)',
 }
 
-// Semantic message tones, reused for PrimeVue Message / Tag / InlineMessage-like feedback.
 const tone = (color: string, wash: string, borderColor: string) => ({
   background: `color-mix(in srgb, ${color} 10%, var(--sg-solid))`,
-  borderColor: `color-mix(in srgb, ${color} 34%, transparent)`,
+  borderColor: `color-mix(in srgb, ${color} 32%, transparent)`,
   color,
   shadow: 'none',
   closeButton: {
@@ -80,7 +55,7 @@ const tone = (color: string, wash: string, borderColor: string) => ({
   simple: { color },
 })
 
-const messageLight = {
+const messageScheme = {
   info: tone('var(--info)', 'var(--info-wash)', 'var(--info)'),
   success: tone('var(--success)', 'var(--success-wash)', 'var(--success)'),
   warn: tone('var(--attn)', 'var(--attn-wash)', 'var(--attn-mark)'),
@@ -111,33 +86,215 @@ const messageLight = {
   },
 }
 
-const messageDark = {
-  info: messageLight.info,
-  success: messageLight.success,
-  warn: messageLight.warn,
-  error: messageLight.error,
-  secondary: messageLight.secondary,
-  contrast: messageLight.contrast,
+const tagTone = (background: string, color: string) => ({ background, color })
+const tagScheme = {
+  primary: tagTone('var(--primary)', 'var(--primary-fg)'),
+  secondary: tagTone('var(--chip)', 'var(--ink-2)'),
+  success: tagTone('var(--success-wash)', 'var(--success)'),
+  info: tagTone('var(--info-wash)', 'var(--info)'),
+  warn: tagTone('var(--attn-wash)', 'var(--attn)'),
+  danger: tagTone('var(--fault-wash)', 'var(--fault)'),
+  contrast: tagTone('var(--ink)', 'var(--on-ink)'),
 }
 
-const tagTone = (background: string, color: string) => ({ background, color })
-const tagLight = {
-  primary: tagTone('var(--ink)', 'var(--on-ink)'),
-  secondary: tagTone('var(--chip)', 'var(--ink-2)'),
-  success: tagTone('var(--success-wash)', 'var(--success)'),
-  info: tagTone('var(--info-wash)', 'var(--info)'),
-  warn: tagTone('var(--attn-wash)', 'var(--attn)'),
-  danger: tagTone('var(--fault-wash)', 'var(--fault)'),
-  contrast: tagTone('var(--ink)', 'var(--on-ink)'),
+const toastTone = (accentColor: string, wash: string) => ({
+  background: 'var(--sg-overlay-toast)',
+  borderColor: `color-mix(in srgb, ${accentColor} 32%, var(--rule))`,
+  color: accentColor,
+  detailColor: 'var(--ink-2)',
+  shadow: 'var(--elevation-floating)',
+  closeButton: {
+    hoverBackground: wash,
+    focusRing: { color: focus, shadow: 'none' },
+  },
+})
+
+const toastScheme = {
+  info: toastTone('var(--info)', 'var(--info-wash)'),
+  success: toastTone('var(--success)', 'var(--success-wash)'),
+  warn: toastTone('var(--attn)', 'var(--attn-wash)'),
+  error: toastTone('var(--fault)', 'var(--fault-wash)'),
+  secondary: {
+    background: 'var(--sg-overlay-toast)',
+    borderColor: 'var(--rule)',
+    color: 'var(--ink)',
+    detailColor: 'var(--ink-2)',
+    shadow: 'var(--elevation-floating)',
+    closeButton: {
+      hoverBackground: 'var(--chip)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+  },
+  contrast: {
+    background: 'var(--ink)',
+    borderColor: 'var(--ink)',
+    color: 'var(--on-ink)',
+    detailColor: 'var(--on-ink)',
+    shadow: 'var(--elevation-floating)',
+    closeButton: {
+      hoverBackground: 'var(--sg-glass-hover)',
+      focusRing: { color: 'var(--on-ink)', shadow: 'none' },
+    },
+  },
 }
-const tagDark = {
-  primary: tagTone('var(--ink)', 'var(--on-ink)'),
-  secondary: tagTone('var(--chip)', 'var(--ink-2)'),
-  success: tagTone('var(--success-wash)', 'var(--success)'),
-  info: tagTone('var(--info-wash)', 'var(--info)'),
-  warn: tagTone('var(--attn-wash)', 'var(--attn)'),
-  danger: tagTone('var(--fault-wash)', 'var(--fault)'),
-  contrast: tagTone('var(--ink)', 'var(--on-ink)'),
+
+const buttonSeverities = {
+  root: {
+    primary: {
+      background: 'var(--primary)',
+      hoverBackground: 'var(--primary-hover)',
+      activeBackground: 'var(--primary-active)',
+      borderColor: 'var(--primary)',
+      hoverBorderColor: 'var(--primary-hover)',
+      activeBorderColor: 'var(--primary-active)',
+      color: 'var(--primary-fg)',
+      hoverColor: 'var(--primary-fg)',
+      activeColor: 'var(--primary-fg)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    secondary: {
+      background: 'var(--secondary)',
+      hoverBackground: 'var(--secondary-hover)',
+      activeBackground: 'var(--secondary-active)',
+      borderColor: 'var(--secondary-border)',
+      hoverBorderColor: 'var(--secondary-border-hover)',
+      activeBorderColor: 'var(--secondary-border-hover)',
+      color: 'var(--secondary-fg)',
+      hoverColor: 'var(--ink)',
+      activeColor: 'var(--ink)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    success: {
+      background: 'var(--success)',
+      hoverBackground: 'color-mix(in srgb, var(--success) 86%, var(--ink))',
+      activeBackground: 'color-mix(in srgb, var(--success) 76%, var(--ink))',
+      borderColor: 'var(--success)',
+      hoverBorderColor: 'var(--success)',
+      activeBorderColor: 'var(--success)',
+      color: 'var(--on-ink)',
+      hoverColor: 'var(--on-ink)',
+      activeColor: 'var(--on-ink)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    info: {
+      background: 'var(--info)',
+      hoverBackground: 'color-mix(in srgb, var(--info) 86%, var(--ink))',
+      activeBackground: 'color-mix(in srgb, var(--info) 76%, var(--ink))',
+      borderColor: 'var(--info)',
+      hoverBorderColor: 'var(--info)',
+      activeBorderColor: 'var(--info)',
+      color: 'var(--on-ink)',
+      hoverColor: 'var(--on-ink)',
+      activeColor: 'var(--on-ink)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    warn: {
+      background: 'var(--attn-mark)',
+      hoverBackground: 'color-mix(in srgb, var(--attn-mark) 88%, var(--ink))',
+      activeBackground: 'color-mix(in srgb, var(--attn-mark) 78%, var(--ink))',
+      borderColor: 'var(--attn-mark)',
+      hoverBorderColor: 'var(--attn-mark)',
+      activeBorderColor: 'var(--attn-mark)',
+      color: 'var(--on-attn-mark)',
+      hoverColor: 'var(--on-attn-mark)',
+      activeColor: 'var(--on-attn-mark)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    danger: {
+      background: 'var(--fault)',
+      hoverBackground: 'color-mix(in srgb, var(--fault) 86%, var(--ink))',
+      activeBackground: 'color-mix(in srgb, var(--fault) 76%, var(--ink))',
+      borderColor: 'var(--fault)',
+      hoverBorderColor: 'var(--fault)',
+      activeBorderColor: 'var(--fault)',
+      color: 'var(--on-ink)',
+      hoverColor: 'var(--on-ink)',
+      activeColor: 'var(--on-ink)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+    contrast: {
+      background: 'var(--ink)',
+      hoverBackground: 'var(--ink-2)',
+      activeBackground: 'var(--ink)',
+      borderColor: 'var(--ink)',
+      hoverBorderColor: 'var(--ink-2)',
+      activeBorderColor: 'var(--ink)',
+      color: 'var(--on-ink)',
+      hoverColor: 'var(--on-ink)',
+      activeColor: 'var(--on-ink)',
+      focusRing: { color: focus, shadow: 'none' },
+    },
+  },
+  outlined: {
+    primary: {
+      hoverBackground: 'var(--bg-hover)',
+      activeBackground: 'var(--chip)',
+      borderColor: 'var(--sg-field-border)',
+      color: 'var(--ink)',
+    },
+    secondary: {
+      hoverBackground: 'var(--bg-hover)',
+      activeBackground: 'var(--chip)',
+      borderColor: 'var(--rule)',
+      color: 'var(--ink-2)',
+    },
+    danger: {
+      hoverBackground: 'var(--fault-wash)',
+      activeBackground: 'var(--fault-wash)',
+      borderColor: 'color-mix(in srgb, var(--fault) 45%, transparent)',
+      color: 'var(--fault)',
+    },
+    warn: {
+      hoverBackground: 'var(--attn-wash)',
+      activeBackground: 'var(--attn-wash)',
+      borderColor: 'color-mix(in srgb, var(--attn-mark) 45%, transparent)',
+      color: 'var(--attn)',
+    },
+    success: {
+      hoverBackground: 'var(--success-wash)',
+      activeBackground: 'var(--success-wash)',
+      borderColor: 'color-mix(in srgb, var(--success) 45%, transparent)',
+      color: 'var(--success)',
+    },
+    info: {
+      hoverBackground: 'var(--info-wash)',
+      activeBackground: 'var(--info-wash)',
+      borderColor: 'color-mix(in srgb, var(--info) 45%, transparent)',
+      color: 'var(--info)',
+    },
+  },
+  text: {
+    primary: {
+      hoverBackground: 'var(--bg-hover)',
+      activeBackground: 'var(--chip)',
+      color: 'var(--ink)',
+    },
+    secondary: {
+      hoverBackground: 'var(--bg-hover)',
+      activeBackground: 'var(--chip)',
+      color: 'var(--ink-2)',
+    },
+    danger: {
+      hoverBackground: 'var(--fault-wash)',
+      activeBackground: 'var(--fault-wash)',
+      color: 'var(--fault)',
+    },
+    warn: {
+      hoverBackground: 'var(--attn-wash)',
+      activeBackground: 'var(--attn-wash)',
+      color: 'var(--attn)',
+    },
+    success: {
+      hoverBackground: 'var(--success-wash)',
+      activeBackground: 'var(--success-wash)',
+      color: 'var(--success)',
+    },
+    info: {
+      hoverBackground: 'var(--info-wash)',
+      activeBackground: 'var(--info-wash)',
+      color: 'var(--info)',
+    },
+  },
 }
 
 const tabsBase = {
@@ -149,17 +306,17 @@ const tabsBase = {
   },
   tab: {
     background: 'transparent',
-    hoverBackground: 'transparent',
+    hoverBackground: 'var(--bg-hover)',
     activeBackground: 'transparent',
-    borderWidth: '0 0 1px 0',
+    borderWidth: '0 0 2px 0',
     borderColor: 'transparent',
-    hoverBorderColor: 'transparent',
-    activeBorderColor: 'var(--ink)',
+    hoverBorderColor: 'var(--rule)',
+    activeBorderColor: 'var(--primary)',
     color: 'var(--ink-3)',
     hoverColor: 'var(--ink)',
     activeColor: 'var(--ink)',
-    padding: '0.625rem 0.25rem',
-    fontWeight: '550',
+    padding: '0.55rem 0.875rem',
+    fontWeight: 'var(--w-label)',
     margin: '0 0 -1px 0',
     gap: '0.5rem',
     focusRing: { color: focus, shadow: 'none' },
@@ -167,9 +324,85 @@ const tabsBase = {
   tabpanel: {
     background: 'transparent',
     color: 'var(--ink)',
-    padding: '1rem 0 0 0',
+    padding: 'var(--s4) 0 0 0',
   },
-  activeBar: { background: 'var(--ink)' },
+  activeBar: { height: '2px', bottom: '-1px', background: 'var(--primary)' },
+  css: () =>
+    '.p-tablist-tab-list{gap:var(--s1)}.p-tab{border-start-start-radius:var(--r-s);border-start-end-radius:var(--r-s)}',
+}
+
+const sharedSemanticScheme = {
+  surface: stone,
+  focusRing: { color: focus },
+  primary: {
+    color: 'var(--primary)',
+    contrastColor: 'var(--primary-fg)',
+    hoverColor: 'var(--primary-hover)',
+    activeColor: 'var(--primary-active)',
+  },
+  highlight: {
+    background: 'var(--sg-highlight-bg)',
+    focusBackground: 'var(--sg-highlight-focus-bg)',
+    color: 'var(--sg-highlight-fg)',
+    focusColor: 'var(--ink)',
+  },
+  mask: { background: 'var(--sg-mask-bg)', color: 'var(--ink)' },
+  formField: formFieldShared,
+  text: {
+    color: 'var(--ink)',
+    hoverColor: 'var(--ink)',
+    mutedColor: muted,
+    hoverMutedColor: 'var(--ink-2)',
+  },
+  content: {
+    background: 'var(--sg-solid)',
+    hoverBackground: 'var(--bg-hover)',
+    borderColor: 'var(--rule)',
+    color: 'var(--ink)',
+    hoverColor: 'var(--ink)',
+  },
+  overlay: {
+    select: {
+      background: 'var(--sg-overlay)',
+      borderColor: 'var(--border-subtle)',
+      color: 'var(--ink)',
+    },
+    popover: {
+      background: 'var(--sg-overlay)',
+      borderColor: 'var(--border-subtle)',
+      color: 'var(--ink)',
+    },
+    modal: {
+      background: 'var(--sg-overlay-modal)',
+      borderColor: 'var(--border-subtle)',
+      color: 'var(--ink)',
+    },
+  },
+  list: {
+    option: {
+      focusBackground: 'var(--sg-option-hover-bg)',
+      selectedBackground: 'var(--sg-highlight-bg)',
+      selectedFocusBackground: 'var(--sg-highlight-focus-bg)',
+      color: 'var(--ink)',
+      focusColor: 'var(--ink)',
+      selectedColor: 'var(--ink)',
+      selectedFocusColor: 'var(--ink)',
+      icon: { color: muted, focusColor: 'var(--ink-2)' },
+    },
+    optionGroup: { background: 'transparent', color: muted },
+  },
+  navigation: {
+    item: {
+      focusBackground: 'var(--sg-option-hover-bg)',
+      activeBackground: 'var(--sg-active)',
+      color: 'var(--ink-2)',
+      focusColor: 'var(--ink)',
+      activeColor: 'var(--ink)',
+      icon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
+    },
+    submenuLabel: { background: 'transparent', color: muted },
+    submenuIcon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
+  },
 }
 
 export const UnasSoftGlass = definePreset(Aura, {
@@ -178,7 +411,18 @@ export const UnasSoftGlass = definePreset(Aura, {
     stone,
     sage,
     sand,
-    borderRadius: { none: '0', xs: '6px', sm: '8px', md: '12px', lg: '16px', xl: '20px' },
+    emerald,
+    amber,
+    crimson,
+    azure,
+    borderRadius: {
+      none: 'var(--r-none)',
+      xs: 'var(--r-xs)',
+      sm: 'var(--r-s)',
+      md: 'var(--r-control)',
+      lg: 'var(--r-l)',
+      xl: 'var(--r-xl)',
+    },
   },
   semantic: {
     primary: graphite,
@@ -188,14 +432,24 @@ export const UnasSoftGlass = definePreset(Aura, {
       style: 'solid',
       color: focus,
       offset: 'var(--focus-ring-offset, 2px)',
-      shadow: '0 0 0 4px color-mix(in srgb, var(--now) 18%, transparent)',
+      shadow: '0 0 0 4px color-mix(in srgb, var(--focus-ring) 16%, transparent)',
     },
     formField: {
       paddingX: 'var(--sg-control-px)',
       paddingY: 'var(--sg-control-py)',
+      sm: {
+        fontSize: 'var(--t-s)',
+        paddingX: 'calc(var(--sg-control-px) * 0.85)',
+        paddingY: 'calc(var(--sg-control-py) * 0.78)',
+      },
+      lg: {
+        fontSize: 'var(--t-prose)',
+        paddingX: 'calc(var(--sg-control-px) * 1.18)',
+        paddingY: 'calc(var(--sg-control-py) * 1.24)',
+      },
       borderRadius: 'var(--r-control)',
       focusRing: {
-        width: '2px',
+        width: 'var(--focus-ring-width, 2px)',
         style: 'solid',
         color: focus,
         offset: '1px',
@@ -203,25 +457,25 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
     },
     list: {
-      padding: '0.375rem',
+      padding: '0.3125rem',
       gap: '2px',
       option: {
         padding: 'var(--sg-option-py) var(--sg-option-px)',
         borderRadius: 'var(--r-s)',
       },
-      optionGroup: { padding: '0.75rem 0.75rem 0.25rem', fontWeight: '500' },
+      optionGroup: { padding: '0.625rem 0.6875rem 0.25rem', fontWeight: 'var(--w-semibold)' },
     },
     navigation: {
-      list: { padding: '0.375rem', gap: '2px' },
+      list: { padding: '0.3125rem', gap: '2px' },
       item: {
         padding: 'var(--sg-option-py) var(--sg-option-px)',
         borderRadius: 'var(--r-s)',
-        gap: '0.625rem',
+        gap: '0.5rem',
       },
     },
     content: { borderRadius: 'var(--r-l)' },
     overlay: {
-      select: { borderRadius: 'var(--r-l)', shadow: 'var(--elevation-floating)' },
+      select: { borderRadius: 'var(--r-m)', shadow: 'var(--elevation-floating)' },
       popover: {
         borderRadius: 'var(--r-l)',
         padding: 'var(--s3)',
@@ -235,151 +489,8 @@ export const UnasSoftGlass = definePreset(Aura, {
       navigation: { shadow: 'var(--elevation-floating)' },
     },
     colorScheme: {
-      light: {
-        surface: stone,
-        primary: {
-          color: '{graphite.800}',
-          contrastColor: 'var(--on-ink)',
-          hoverColor: '{graphite.900}',
-          activeColor: '{graphite.950}',
-        },
-        highlight: {
-          background: 'rgba(255,255,255,0.92)',
-          focusBackground: '#ffffff',
-          color: 'var(--ink)',
-          focusColor: 'var(--ink)',
-        },
-        mask: { background: 'rgba(36, 44, 39, 0.26)', color: '{stone.100}' },
-        formField: formFieldLight,
-        text: {
-          color: 'var(--ink)',
-          hoverColor: 'var(--ink)',
-          mutedColor: muted,
-          hoverMutedColor: 'var(--ink-2)',
-        },
-        content: {
-          background: 'var(--sg-solid)',
-          hoverBackground: 'rgba(120,142,131,0.08)',
-          borderColor: 'var(--rule)',
-          color: 'var(--ink)',
-          hoverColor: 'var(--ink)',
-        },
-        overlay: {
-          select: {
-            background: 'var(--sg-overlay)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-          popover: {
-            background: 'var(--sg-overlay)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-          modal: {
-            background: 'var(--sg-overlay-modal)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-        },
-        list: {
-          option: {
-            focusBackground: 'rgba(41,52,46,0.06)',
-            selectedBackground: '{highlight.background}',
-            selectedFocusBackground: '{highlight.focus.background}',
-            color: 'var(--ink)',
-            focusColor: 'var(--ink)',
-            selectedColor: '{highlight.color}',
-            selectedFocusColor: '{highlight.focus.color}',
-            icon: { color: muted, focusColor: 'var(--ink-2)' },
-          },
-          optionGroup: { background: 'transparent', color: muted },
-        },
-        navigation: {
-          item: {
-            focusBackground: 'rgba(41,52,46,0.06)',
-            activeBackground: 'rgba(255,255,255,0.9)',
-            color: 'var(--ink-2)',
-            focusColor: 'var(--ink)',
-            activeColor: 'var(--ink)',
-            icon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
-          },
-          submenuLabel: { background: 'transparent', color: muted },
-          submenuIcon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
-        },
-      },
-      dark: {
-        surface: stone,
-        focusRing: { color: focus },
-        primary: {
-          color: '{stone.100}',
-          contrastColor: '{graphite.900}',
-          hoverColor: '#ffffff',
-          activeColor: '{stone.200}',
-        },
-        highlight: {
-          background: 'rgba(255,255,255,0.16)',
-          focusBackground: 'rgba(255,255,255,0.22)',
-          color: '#f3f2ee',
-          focusColor: '#ffffff',
-        },
-        mask: { background: 'rgba(0,0,0,0.46)', color: '{stone.200}' },
-        formField: formFieldDark,
-        text: {
-          color: 'var(--ink)',
-          hoverColor: 'var(--ink)',
-          mutedColor: muted,
-          hoverMutedColor: 'var(--ink-2)',
-        },
-        content: {
-          background: 'var(--sg-solid)',
-          hoverBackground: 'rgba(255,255,255,0.05)',
-          borderColor: 'var(--rule)',
-          color: 'var(--ink)',
-          hoverColor: 'var(--ink)',
-        },
-        overlay: {
-          select: {
-            background: 'var(--sg-overlay)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-          popover: {
-            background: 'var(--sg-overlay)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-          modal: {
-            background: 'var(--sg-overlay-modal)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-          },
-        },
-        list: {
-          option: {
-            focusBackground: 'rgba(255,255,255,0.07)',
-            selectedBackground: '{highlight.background}',
-            selectedFocusBackground: '{highlight.focus.background}',
-            color: 'var(--ink)',
-            focusColor: 'var(--ink)',
-            selectedColor: '{highlight.color}',
-            selectedFocusColor: '{highlight.focus.color}',
-            icon: { color: muted, focusColor: 'var(--ink-2)' },
-          },
-          optionGroup: { background: 'transparent', color: muted },
-        },
-        navigation: {
-          item: {
-            focusBackground: 'rgba(255,255,255,0.07)',
-            activeBackground: 'rgba(255,255,255,0.16)',
-            color: 'var(--ink-2)',
-            focusColor: 'var(--ink)',
-            activeColor: 'var(--ink)',
-            icon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
-          },
-          submenuLabel: { background: 'transparent', color: muted },
-          submenuIcon: { color: muted, focusColor: 'var(--ink)', activeColor: 'var(--ink)' },
-        },
-      },
+      light: sharedSemanticScheme,
+      dark: sharedSemanticScheme,
     },
   },
   components: {
@@ -389,218 +500,187 @@ export const UnasSoftGlass = definePreset(Aura, {
         roundedBorderRadius: 'var(--r-pill)',
         paddingX: 'var(--sg-button-px)',
         paddingY: 'var(--sg-button-py)',
-        label: { fontWeight: '550' },
-        sm: { fontSize: '0.8125rem', paddingX: '0.75rem', paddingY: '0.375rem' },
+        gap: '0.45rem',
+        iconOnlyWidth: 'var(--control-h)',
+        label: { fontWeight: 'var(--w-label)' },
+        sm: {
+          fontSize: 'var(--t-s)',
+          paddingX: 'calc(var(--sg-button-px) * 0.82)',
+          paddingY: 'calc(var(--sg-button-py) * 0.76)',
+          iconOnlyWidth: 'var(--control-h-sm)',
+        },
+        lg: {
+          fontSize: 'var(--t-prose)',
+          paddingX: 'calc(var(--sg-button-px) * 1.2)',
+          paddingY: 'calc(var(--sg-button-py) * 1.24)',
+          iconOnlyWidth: 'var(--control-h-lg)',
+        },
       },
       colorScheme: {
-        light: {
-          root: {
-            secondary: {
-              background: 'rgba(255,255,255,0.62)',
-              hoverBackground: 'rgba(255,255,255,0.86)',
-              activeBackground: '#ffffff',
-              borderColor: 'rgba(41,52,46,0.08)',
-              hoverBorderColor: 'rgba(41,52,46,0.12)',
-              activeBorderColor: 'rgba(41,52,46,0.14)',
-              color: 'var(--ink)',
-              hoverColor: 'var(--ink)',
-              activeColor: 'var(--ink)',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-            warn: {
-              background: '{sand.700}',
-              hoverBackground: '{sand.800}',
-              activeBackground: '{sand.900}',
-              borderColor: '{sand.700}',
-              hoverBorderColor: '{sand.800}',
-              activeBorderColor: '{sand.900}',
-              color: '#fffaf4',
-              hoverColor: '#ffffff',
-              activeColor: '#ffffff',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-          },
-          text: {
-            secondary: {
-              hoverBackground: 'rgba(41,52,46,0.06)',
-              activeBackground: 'rgba(41,52,46,0.1)',
-              color: 'var(--ink-2)',
-            },
-            primary: {
-              hoverBackground: 'rgba(41,52,46,0.06)',
-              activeBackground: 'rgba(41,52,46,0.1)',
-              color: 'var(--ink)',
-            },
-          },
-        },
-        dark: {
-          root: {
-            secondary: {
-              background: 'rgba(255,255,255,0.08)',
-              hoverBackground: 'rgba(255,255,255,0.14)',
-              activeBackground: 'rgba(255,255,255,0.2)',
-              borderColor: 'rgba(236,238,232,0.10)',
-              hoverBorderColor: 'rgba(236,238,232,0.16)',
-              activeBorderColor: 'rgba(236,238,232,0.2)',
-              color: 'var(--ink)',
-              hoverColor: 'var(--ink)',
-              activeColor: 'var(--ink)',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-            warn: {
-              background: '{sand.400}',
-              hoverBackground: '{sand.300}',
-              activeBackground: '{sand.200}',
-              borderColor: '{sand.400}',
-              hoverBorderColor: '{sand.300}',
-              activeBorderColor: '{sand.200}',
-              color: '{graphite.950}',
-              hoverColor: '{graphite.950}',
-              activeColor: '{graphite.950}',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-          },
-          text: {
-            secondary: {
-              hoverBackground: 'rgba(255,255,255,0.07)',
-              activeBackground: 'rgba(255,255,255,0.12)',
-              color: 'var(--ink-2)',
-            },
-            primary: {
-              hoverBackground: 'rgba(255,255,255,0.07)',
-              activeBackground: 'rgba(255,255,255,0.12)',
-              color: 'var(--ink)',
-            },
-          },
-        },
+        light: buttonSeverities,
+        dark: buttonSeverities,
       },
+      css: () =>
+        '.p-button svg{flex-shrink:0}.p-button-icon-only{padding-inline:0!important;justify-content:center;flex-shrink:0}',
+    },
+    buttongroup: {
+      css: () => '.p-buttongroup{display:inline-flex;flex-wrap:wrap}',
+    },
+    splitbutton: {
+      root: { borderRadius: 'var(--r-control)', roundedBorderRadius: 'var(--r-pill)' },
     },
     togglebutton: {
-      root: { padding: '3px', borderRadius: 'var(--r-control)', fontWeight: '550' },
+      root: {
+        padding: '3px',
+        borderRadius: 'var(--r-control)',
+        fontWeight: 'var(--w-label)',
+      },
       content: {
-        padding: '0.3rem 0.8rem',
-        borderRadius: 'calc(var(--r-control) - 4px)',
-        checkedShadow: '0 1px 2px rgba(41,52,46,0.14), 0 0 0 0.5px rgba(41,52,46,0.06)',
+        padding: '0.28rem 0.75rem',
+        borderRadius: 'calc(var(--r-control) - 3px)',
+        checkedShadow: 'var(--sg-press)',
       },
       colorScheme: {
         light: {
           root: {
-            background: 'rgba(41,52,46,0.065)',
-            checkedBackground: 'rgba(41,52,46,0.065)',
-            hoverBackground: 'rgba(41,52,46,0.065)',
+            background: 'var(--sg-well)',
+            checkedBackground: 'var(--sg-well)',
+            hoverBackground: 'var(--sg-well)',
             borderColor: 'transparent',
             color: 'var(--ink-2)',
             hoverColor: 'var(--ink)',
             checkedColor: 'var(--ink)',
             checkedBorderColor: 'transparent',
           },
-          content: { checkedBackground: '#ffffff' },
+          content: { checkedBackground: 'var(--sg-active)' },
           icon: { color: 'var(--ink-2)', hoverColor: 'var(--ink)', checkedColor: 'var(--ink)' },
         },
         dark: {
           root: {
-            background: 'rgba(255,255,255,0.07)',
-            checkedBackground: 'rgba(255,255,255,0.07)',
-            hoverBackground: 'rgba(255,255,255,0.07)',
+            background: 'var(--sg-well)',
+            checkedBackground: 'var(--sg-well)',
+            hoverBackground: 'var(--sg-well)',
             borderColor: 'transparent',
             color: 'var(--ink-2)',
             hoverColor: 'var(--ink)',
             checkedColor: 'var(--ink)',
             checkedBorderColor: 'transparent',
           },
-          content: { checkedBackground: 'rgba(255,255,255,0.18)' },
+          content: { checkedBackground: 'var(--sg-active)' },
           icon: { color: 'var(--ink-2)', hoverColor: 'var(--ink)', checkedColor: 'var(--ink)' },
         },
       },
     },
     selectbutton: {
       root: { borderRadius: 'var(--r-control)' },
-      // Sur un écran étroit, les segments passent à la ligne au lieu de faire déborder la page.
-      css: () => '.p-selectbutton{flex-wrap:wrap;max-width:100%}',
+      css: () => '.p-selectbutton{flex-wrap:wrap;max-inline-size:100%}',
     },
     checkbox: {
-      root: { borderRadius: '50%', width: '1.375rem', height: '1.375rem' },
+      // Rounded square (6px) to preserve clear shape distinction from circular RadioButton.
+      root: {
+        borderRadius: 'var(--r-xs)',
+        width: '1.125rem',
+        height: '1.125rem',
+      },
       icon: { size: '0.75rem' },
       colorScheme: {
         light: {
           root: {
-            background: 'rgba(255,255,255,0.7)',
-            checkedBackground: '{graphite.800}',
-            checkedHoverBackground: '{graphite.900}',
+            background: 'var(--sg-field)',
+            checkedBackground: 'var(--primary)',
+            checkedHoverBackground: 'var(--primary-hover)',
             borderColor: 'var(--sg-control-border)',
             hoverBorderColor: 'var(--sg-control-border-hover)',
             focusBorderColor: 'var(--sg-control-border)',
-            checkedBorderColor: '{graphite.800}',
-            checkedHoverBorderColor: '{graphite.900}',
-            checkedFocusBorderColor: '{graphite.800}',
+            checkedBorderColor: 'var(--primary)',
+            checkedHoverBorderColor: 'var(--primary-hover)',
+            checkedFocusBorderColor: 'var(--primary)',
+            invalidBorderColor: 'var(--fault)',
           },
-          icon: { checkedColor: 'var(--on-ink)', checkedHoverColor: '#ffffff' },
+          icon: { checkedColor: 'var(--primary-fg)', checkedHoverColor: 'var(--primary-fg)' },
         },
         dark: {
           root: {
-            background: 'rgba(255,255,255,0.05)',
-            checkedBackground: '{stone.100}',
-            checkedHoverBackground: '#ffffff',
+            background: 'var(--sg-field)',
+            checkedBackground: 'var(--primary)',
+            checkedHoverBackground: 'var(--primary-hover)',
             borderColor: 'var(--sg-control-border)',
             hoverBorderColor: 'var(--sg-control-border-hover)',
             focusBorderColor: 'var(--sg-control-border)',
-            checkedBorderColor: '{stone.100}',
-            checkedHoverBorderColor: '#ffffff',
-            checkedFocusBorderColor: '{stone.100}',
+            checkedBorderColor: 'var(--primary)',
+            checkedHoverBorderColor: 'var(--primary-hover)',
+            checkedFocusBorderColor: 'var(--primary)',
+            invalidBorderColor: 'var(--fault)',
           },
-          icon: { checkedColor: '{graphite.900}', checkedHoverColor: '{graphite.950}' },
+          icon: { checkedColor: 'var(--primary-fg)', checkedHoverColor: 'var(--primary-fg)' },
         },
       },
     },
     radiobutton: {
       root: {
-        width: '1.25rem',
-        height: '1.25rem',
+        width: '1.125rem',
+        height: '1.125rem',
         background: 'var(--sg-field)',
-        checkedBackground: 'var(--ink)',
-        checkedHoverBackground: 'var(--ink-2)',
-        borderColor: 'var(--sg-field-border)',
-        hoverBorderColor: 'var(--sg-field-border-hover)',
-        focusBorderColor: 'var(--sg-field-border)',
-        checkedBorderColor: 'var(--ink)',
-        checkedHoverBorderColor: 'var(--ink-2)',
-        checkedFocusBorderColor: 'var(--ink)',
-        checkedDisabledBorderColor: 'var(--sg-field-border)',
+        checkedBackground: 'var(--primary)',
+        checkedHoverBackground: 'var(--primary-hover)',
+        borderColor: 'var(--sg-control-border)',
+        hoverBorderColor: 'var(--sg-control-border-hover)',
+        focusBorderColor: 'var(--sg-control-border)',
+        checkedBorderColor: 'var(--primary)',
+        checkedHoverBorderColor: 'var(--primary-hover)',
+        checkedFocusBorderColor: 'var(--primary)',
+        checkedDisabledBorderColor: 'var(--sg-control-border)',
         invalidBorderColor: 'var(--fault)',
         focusRing: { color: focus, shadow: 'none' },
       },
-      icon: { checkedColor: 'var(--on-ink)', checkedHoverColor: 'var(--on-ink)' },
+      icon: { size: '0.5rem', checkedColor: 'var(--primary-fg)', checkedHoverColor: 'var(--primary-fg)' },
     },
     toggleswitch: {
+      root: { width: '2.35rem', height: '1.35rem', borderRadius: 'var(--r-pill)' },
+      handle: { size: '0.95rem', borderRadius: '50%' },
       colorScheme: {
         light: {
           root: {
-            background: '{graphite.500}',
-            hoverBackground: '{graphite.600}',
-            checkedBackground: '{sage.600}',
-            checkedHoverBackground: '{sage.700}',
+            background: 'var(--sg-control-border)',
+            hoverBackground: 'var(--sg-control-border-hover)',
+            checkedBackground: 'var(--accent)',
+            checkedHoverBackground: 'var(--accent-hover)',
           },
           handle: {
             background: '#ffffff',
             hoverBackground: '#ffffff',
-            checkedBackground: '#ffffff',
-            checkedHoverBackground: '#ffffff',
+            checkedBackground: 'var(--accent-fg)',
+            checkedHoverBackground: 'var(--accent-fg)',
           },
         },
         dark: {
           root: {
-            background: '#6c7f73',
-            hoverBackground: '{sage.500}',
-            checkedBackground: '{sage.500}',
-            checkedHoverBackground: '{sage.500}',
+            background: 'var(--sg-control-border)',
+            hoverBackground: 'var(--sg-control-border-hover)',
+            checkedBackground: 'var(--accent)',
+            checkedHoverBackground: 'var(--accent-hover)',
           },
           handle: {
-            background: '#f3f2ee',
+            background: 'var(--ink)',
             hoverBackground: '#ffffff',
-            checkedBackground: '#ffffff',
-            checkedHoverBackground: '#ffffff',
+            checkedBackground: 'var(--accent-fg)',
+            checkedHoverBackground: 'var(--accent-fg)',
           },
         },
+      },
+    },
+    iconfield: {
+      css: () =>
+        '.p-iconfield{display:inline-block;max-inline-size:100%}.p-iconfield>.p-inputtext{inline-size:100%;min-inline-size:0;box-sizing:border-box}',
+    },
+    inputgroup: {
+      addon: {
+        background: 'var(--sg-well)',
+        borderColor: 'var(--sg-field-border)',
+        color: 'var(--ink-2)',
+        borderRadius: 'var(--r-control)',
+        padding: '0 var(--s3)',
+        minWidth: '2.35rem',
       },
     },
     slider: {
@@ -610,32 +690,56 @@ export const UnasSoftGlass = definePreset(Aura, {
         borderRadius: 'var(--r-pill)',
         size: '4px',
       },
-      range: { background: 'var(--now)' },
+      range: { background: 'var(--accent)' },
       handle: {
-        width: '20px',
-        height: '20px',
+        width: '18px',
+        height: '18px',
         borderRadius: '50%',
         background: 'var(--sg-solid)',
         hoverBackground: 'var(--sg-solid)',
         content: {
           borderRadius: '50%',
-          width: '12px',
-          height: '12px',
-          background: 'var(--now)',
-          hoverBackground: 'var(--now)',
+          width: '10px',
+          height: '10px',
+          background: 'var(--accent)',
+          hoverBackground: 'var(--accent-hover)',
           shadow: 'none',
         },
         focusRing: { color: focus, shadow: 'none' },
       },
       colorScheme: {
-        light: { handle: { content: { background: 'var(--now)' } } },
-        dark: { handle: { content: { background: 'var(--now)' } } },
+        light: { handle: { content: { background: 'var(--accent)' } } },
+        dark: { handle: { content: { background: 'var(--accent)' } } },
       },
+    },
+    rating: {
+      root: { gap: 'var(--s1)', transitionDuration: 'var(--m-pv)' },
+      icon: {
+        size: '1.125rem',
+        color: 'var(--sg-control-border)',
+        hoverColor: 'var(--attn-mark)',
+        activeColor: 'var(--attn-mark)',
+      },
+    },
+    colorpicker: {
+      preview: {
+        width: '2rem',
+        height: '2rem',
+        borderRadius: 'var(--r-s)',
+        focusRing: { color: focus, shadow: 'none' },
+      },
+      panel: {
+        background: 'var(--sg-overlay)',
+        borderColor: 'var(--border-subtle)',
+        borderRadius: 'var(--r-m)',
+        shadow: 'var(--elevation-floating)',
+      },
+      css: () => glassOverlay('.p-colorpicker-panel'),
     },
     inputnumber: {
       root: { transitionDuration: 'var(--m-pv)' },
       button: {
-        width: '2.5rem',
+        width: '2.25rem',
         borderRadius: 'var(--r-control)',
         verticalPadding: 'var(--sg-control-py)',
       },
@@ -670,17 +774,17 @@ export const UnasSoftGlass = definePreset(Aura, {
     },
     inputotp: {
       root: { gap: 'var(--s2)' },
-      input: { width: '2.75rem', sm: { width: '2.25rem' }, lg: { width: '3.25rem' } },
+      input: { width: '2.6rem', sm: { width: '2.15rem' }, lg: { width: '3.1rem' } },
       css: () =>
-        '@media (width <= 420px){.p-inputotp{width:100%}.p-inputotp-input{flex:1 1 0;width:auto;min-width:0;padding-inline:.25rem}}',
+        '@media (width <= 420px){.p-inputotp{inline-size:100%}.p-inputotp-input{flex:1 1 0;inline-size:auto;min-inline-size:0;padding-inline:.25rem}}',
     },
     password: {
       meter: { background: 'var(--sg-well)', borderRadius: 'var(--r-pill)', height: '0.25rem' },
       icon: { color: 'var(--ink-3)' },
       overlay: {
         background: 'var(--sg-overlay)',
-        borderColor: 'transparent',
-        borderRadius: 'var(--r-l)',
+        borderColor: 'var(--border-subtle)',
+        borderRadius: 'var(--r-m)',
         color: 'var(--ink)',
         padding: 'var(--s3)',
         shadow: 'var(--elevation-floating)',
@@ -702,6 +806,7 @@ export const UnasSoftGlass = definePreset(Aura, {
           },
         },
       },
+      css: () => glassOverlay('.p-password-overlay'),
     },
     textarea: {
       root: {
@@ -718,18 +823,19 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
       chip: { borderRadius: 'var(--r-pill)' },
       overlay: {
-        borderRadius: 'var(--r-l)',
+        borderRadius: 'var(--r-m)',
         background: 'var(--sg-overlay)',
-        borderColor: 'transparent',
+        borderColor: 'var(--border-subtle)',
         color: 'var(--ink)',
         shadow: 'var(--elevation-floating)',
       },
       option: {
         borderRadius: 'var(--r-s)',
         color: 'var(--ink)',
-        focusBackground: 'var(--hover-glass)',
-        selectedBackground: 'var(--sg-active)',
+        focusBackground: 'var(--sg-option-hover-bg)',
+        selectedBackground: 'var(--sg-highlight-bg)',
       },
+      css: () => glassOverlay('.p-multiselect-overlay'),
     },
     autocomplete: {
       root: {
@@ -738,29 +844,30 @@ export const UnasSoftGlass = definePreset(Aura, {
         paddingY: 'var(--sg-control-py)',
       },
       overlay: {
-        borderRadius: 'var(--r-l)',
+        borderRadius: 'var(--r-m)',
         background: 'var(--sg-overlay)',
-        borderColor: 'transparent',
+        borderColor: 'var(--border-subtle)',
         color: 'var(--ink)',
         shadow: 'var(--elevation-floating)',
       },
       option: { borderRadius: 'var(--r-s)', color: 'var(--ink)' },
       chip: { borderRadius: 'var(--r-pill)' },
+      css: () => glassOverlay('.p-autocomplete-overlay'),
     },
     datepicker: {
       root: { transitionDuration: 'var(--m-pv)' },
       panel: {
         background: 'var(--sg-overlay)',
-        borderColor: 'transparent',
+        borderColor: 'var(--border-subtle)',
         color: 'var(--ink)',
         borderRadius: 'var(--r-l)',
         shadow: 'var(--elevation-floating)',
         padding: 'var(--s4)',
       },
       header: { background: 'transparent', borderColor: 'var(--rule)', color: 'var(--ink)' },
-      title: { gap: 'var(--s2)', fontWeight: '600' },
+      title: { gap: 'var(--s2)', fontWeight: 'var(--w-semibold)' },
       dropdown: {
-        width: '2.5rem',
+        width: '2.35rem',
         borderColor: 'var(--sg-field-border)',
         hoverBorderColor: 'var(--sg-field-border-hover)',
         activeBorderColor: 'var(--sg-field-border-hover)',
@@ -771,8 +878,8 @@ export const UnasSoftGlass = definePreset(Aura, {
       date: {
         borderRadius: 'var(--r-s)',
         color: 'var(--ink)',
-        hoverBackground: 'var(--hover-glass)',
-        rangeSelectedBackground: 'var(--chip)',
+        hoverBackground: 'var(--bg-hover)',
+        rangeSelectedBackground: 'var(--now-wash)',
         rangeSelectedColor: 'var(--ink)',
       },
       colorScheme: {
@@ -793,6 +900,29 @@ export const UnasSoftGlass = definePreset(Aura, {
           },
         },
       },
+      css: () => glassOverlay('.p-datepicker-panel:not(.p-datepicker-panel-inline)'),
+    },
+    fieldset: {
+      root: {
+        background: 'var(--sg-solid)',
+        borderColor: 'var(--rule)',
+        borderRadius: 'var(--r-l)',
+        color: 'var(--ink)',
+        padding: 'var(--s4)',
+      },
+      legend: {
+        background: 'var(--sg-solid)',
+        borderRadius: 'var(--r-s)',
+        borderWidth: '1px',
+        borderColor: 'var(--rule)',
+        color: 'var(--ink)',
+        padding: '0.25rem 0.625rem',
+        fontWeight: 'var(--w-semibold)',
+      },
+    },
+    divider: {
+      root: { borderColor: 'var(--rule)' },
+      content: { background: 'var(--sg-solid)', color: 'var(--ink-3)' },
     },
     fileupload: {
       root: {
@@ -804,7 +934,7 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
       header: { padding: 'var(--s4)', gap: 'var(--s2)' },
       content: {
-        highlightBorderColor: 'var(--now)',
+        highlightBorderColor: 'var(--accent)',
         padding: '0 var(--s4) var(--s4)',
         gap: 'var(--s3)',
       },
@@ -816,7 +946,7 @@ export const UnasSoftGlass = definePreset(Aura, {
     tooltip: {
       root: {
         maxWidth: '20rem',
-        padding: 'var(--s2) var(--s3)',
+        padding: '0.4rem 0.65rem',
         borderRadius: 'var(--r-s)',
         shadow: 'var(--sg-tooltip-shadow)',
       },
@@ -828,7 +958,7 @@ export const UnasSoftGlass = definePreset(Aura, {
           root: { background: 'var(--sg-tooltip-background)', color: 'var(--sg-tooltip-text)' },
         },
       },
-      css: () => `.p-tooltip-text{${glass} font-size: var(--t-s); line-height: var(--lh-ui);}`,
+      css: () => `.p-tooltip-text{${glass} font-size: var(--t-xs); line-height: var(--lh-ui);}`,
     },
     accordion: {
       root: { transitionDuration: 'var(--m-pv)' },
@@ -843,7 +973,7 @@ export const UnasSoftGlass = definePreset(Aura, {
         hoverColor: 'var(--ink)',
         activeColor: 'var(--ink)',
         activeHoverColor: 'var(--ink)',
-        fontWeight: '550',
+        fontWeight: 'var(--w-label)',
         borderWidth: '0',
         borderColor: 'transparent',
         toggleIcon: {
@@ -870,8 +1000,8 @@ export const UnasSoftGlass = definePreset(Aura, {
       item: {
         color: 'var(--ink-3)',
         hoverColor: 'var(--ink)',
-        borderRadius: 'var(--r-s)',
-        gap: 'var(--s2)',
+        borderRadius: 'var(--r-xs)',
+        gap: 'var(--s1-5)',
         icon: { color: 'var(--ink-3)', hoverColor: 'var(--ink)' },
         focusRing: { color: focus, shadow: 'none' },
       },
@@ -889,12 +1019,12 @@ export const UnasSoftGlass = definePreset(Aura, {
       navButton: {
         background: 'transparent',
         hoverBackground: 'var(--chip)',
-        selectedBackground: 'var(--ink)',
+        selectedBackground: 'var(--primary)',
         color: 'var(--ink-2)',
         hoverColor: 'var(--ink)',
-        selectedColor: 'var(--on-ink)',
-        width: '2.25rem',
-        height: '2.25rem',
+        selectedColor: 'var(--primary-fg)',
+        width: '2rem',
+        height: '2rem',
         borderRadius: 'var(--r-s)',
         focusRing: { color: focus, shadow: 'none' },
       },
@@ -903,38 +1033,81 @@ export const UnasSoftGlass = definePreset(Aura, {
     },
     message: {
       root: { borderRadius: 'var(--r-m)', borderWidth: '1px', transitionDuration: 'var(--m-pv)' },
-      content: { padding: '0.875rem var(--s4)', gap: '0.625rem' },
-      text: { fontSize: '0.9375rem', fontWeight: '500' },
-      icon: { size: '1.125rem' },
-      colorScheme: { light: messageLight, dark: messageDark },
+      content: { padding: '0.75rem var(--s4)', gap: '0.625rem' },
+      text: { fontSize: 'var(--t-m)', fontWeight: 'var(--w-medium)' },
+      icon: { size: '1.05rem' },
+      colorScheme: { light: messageScheme, dark: messageScheme },
     },
     tag: {
       root: {
         fontSize: 'var(--t-xs)',
-        fontWeight: '550',
+        fontWeight: 'var(--w-label)',
         padding: '0.15rem 0.55rem',
         gap: '0.35rem',
         borderRadius: 'var(--r-pill)',
         roundedBorderRadius: 'var(--r-pill)',
       },
       icon: { size: '0.75rem' },
-      colorScheme: { light: tagLight, dark: tagDark },
+      colorScheme: { light: tagScheme, dark: tagScheme },
+    },
+    badge: {
+      root: {
+        borderRadius: 'var(--r-pill)',
+        fontSize: 'var(--t-2xs)',
+        fontWeight: 'var(--w-semibold)',
+        minWidth: '1.25rem',
+        height: '1.25rem',
+        padding: '0 0.35rem',
+      },
+      colorScheme: { light: tagScheme, dark: tagScheme },
+    },
+    chip: {
+      root: {
+        borderRadius: 'var(--r-pill)',
+        background: 'var(--chip)',
+        color: 'var(--ink)',
+        paddingX: '0.6875rem',
+        paddingY: '0.25rem',
+        gap: '0.375rem',
+      },
+      icon: { color: 'var(--ink-2)', size: '0.875rem' },
+      removeIcon: { color: 'var(--ink-3)', focusRing: { color: focus, shadow: 'none' } },
     },
     avatar: {
       root: {
-        width: '2.25rem',
-        height: '2.25rem',
-        fontSize: 'var(--t-s)',
+        width: '2.125rem',
+        height: '2.125rem',
+        fontSize: 'var(--t-xs)',
         background: 'var(--chip)',
         color: 'var(--ink-2)',
         borderRadius: '50%',
       },
-      icon: { size: '1rem' },
+      icon: { size: '0.95rem' },
     },
     progressbar: {
       root: { background: 'var(--sg-well)', borderRadius: 'var(--r-pill)', height: '0.5rem' },
-      value: { background: 'var(--now)' },
-      label: { color: 'var(--on-ink)', fontWeight: '600', fontSize: 'var(--t-xs)' },
+      value: { background: 'var(--accent)' },
+      label: { color: 'var(--accent-fg)', fontWeight: 'var(--w-semibold)', fontSize: 'var(--t-2xs)' },
+    },
+    progressspinner: {
+      colorScheme: {
+        light: {
+          root: {
+            colorOne: 'var(--accent)',
+            colorTwo: 'var(--ink)',
+            colorThree: 'var(--accent)',
+            colorFour: 'var(--ink-3)',
+          },
+        },
+        dark: {
+          root: {
+            colorOne: 'var(--accent)',
+            colorTwo: 'var(--ink)',
+            colorThree: 'var(--accent)',
+            colorFour: 'var(--ink-3)',
+          },
+        },
+      },
     },
     skeleton: {
       root: { borderRadius: 'var(--r-s)' },
@@ -946,38 +1119,66 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
     },
     timeline: {
-      event: { minHeight: '4rem' },
-      vertical: { eventContent: { padding: '0 0 1.5rem 0' } },
+      event: { minHeight: '3.5rem' },
+      vertical: { eventContent: { padding: '0 0 1.25rem 0' } },
       eventMarker: {
-        size: '1rem',
+        size: '0.875rem',
         borderRadius: '50%',
         borderWidth: '2px',
         background: 'var(--sg-solid)',
-        borderColor: 'var(--now)',
+        borderColor: 'var(--accent)',
         content: {
           borderRadius: '50%',
-          size: '0.375rem',
-          background: 'var(--now)',
+          size: '0.35rem',
+          background: 'var(--accent)',
           insetShadow: 'none',
         },
       },
       eventConnector: { color: 'var(--rule)', size: '2px' },
     },
+    tree: {
+      root: {
+        background: 'transparent',
+        color: 'var(--ink)',
+        padding: 'var(--s2)',
+        gap: '2px',
+      },
+      node: {
+        padding: '0.35rem 0.5rem',
+        borderRadius: 'var(--r-s)',
+        gap: '0.375rem',
+        color: 'var(--ink)',
+        hoverBackground: 'var(--bg-hover)',
+        selectedBackground: 'var(--sg-highlight-bg)',
+        hoverColor: 'var(--ink)',
+        selectedColor: 'var(--ink)',
+        focusRing: { color: focus, shadow: 'none' },
+      },
+      nodeIcon: { color: 'var(--ink-3)', hoverColor: 'var(--ink)', selectedColor: 'var(--accent)' },
+      nodeToggleButton: {
+        borderRadius: 'var(--r-xs)',
+        size: '1.5rem',
+        hoverBackground: 'var(--chip)',
+        color: 'var(--ink-3)',
+        hoverColor: 'var(--ink)',
+        focusRing: { color: focus, shadow: 'none' },
+      },
+    },
     datatable: {
-      headerCell: { padding: 'var(--s2) var(--sg-option-px)', gap: '0.375rem' },
-      bodyCell: { padding: '0.65rem var(--sg-option-px)' },
-      columnTitle: { fontWeight: '550' },
+      headerCell: { padding: '0.55rem var(--sg-option-px)', gap: '0.375rem' },
+      bodyCell: { padding: 'var(--sg-option-py) var(--sg-option-px)' },
+      columnTitle: { fontWeight: 'var(--w-label)' },
       colorScheme: {
         light: {
           root: { borderColor: 'var(--rule)' },
           headerCell: {
             background: 'transparent',
             color: 'var(--ink-3)',
-            hoverBackground: 'var(--hover-glass)',
+            hoverBackground: 'var(--bg-hover)',
           },
           row: {
             background: 'transparent',
-            hoverBackground: 'rgba(120,142,131,0.09)',
+            hoverBackground: 'var(--bg-hover)',
             stripedBackground: 'var(--weekend)',
           },
           bodyCell: { borderColor: 'var(--rule-soft)' },
@@ -988,11 +1189,11 @@ export const UnasSoftGlass = definePreset(Aura, {
           headerCell: {
             background: 'transparent',
             color: 'var(--ink-3)',
-            hoverBackground: 'var(--hover-glass)',
+            hoverBackground: 'var(--bg-hover)',
           },
           row: {
             background: 'transparent',
-            hoverBackground: 'rgba(255,255,255,0.05)',
+            hoverBackground: 'var(--bg-hover)',
             stripedBackground: 'var(--weekend)',
           },
           bodyCell: { borderColor: 'var(--rule-soft)' },
@@ -1001,13 +1202,17 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
     },
     dialog: {
-      title: { fontSize: 'var(--t-xl)', fontWeight: '600' },
+      title: { fontSize: 'var(--t-l)', fontWeight: 'var(--w-semibold)' },
       css: () => glassOverlay('.p-dialog'),
     },
+    confirmdialog: {
+      icon: { size: '1.5rem', color: 'var(--attn-mark)' },
+      content: { gap: 'var(--s3)' },
+    },
     drawer: {
-      title: { fontSize: 'var(--t-l)', fontWeight: '600' },
+      title: { fontSize: 'var(--t-l)', fontWeight: 'var(--w-semibold)' },
       css: () =>
-        `${glassOverlay('.p-drawer')} .p-drawer-right .p-drawer{margin:var(--s3);height:calc(100% - 2 * var(--s3));border-radius:var(--r-xl);border:0}`,
+        `${glassOverlay('.p-drawer')} .p-drawer-right .p-drawer,.p-drawer-left .p-drawer{margin:var(--s3);block-size:calc(100% - 2 * var(--s3));border-radius:var(--r-xl)} .p-drawer-top .p-drawer,.p-drawer-bottom .p-drawer{margin:var(--s3);inline-size:calc(100% - 2 * var(--s3));border-radius:var(--r-xl)}`,
     },
     popover: {
       css: () => `${glassOverlay('.p-popover')} .p-popover:before,.p-popover:after{display:none}`,
@@ -1016,43 +1221,19 @@ export const UnasSoftGlass = definePreset(Aura, {
     menu: {
       css: () => glassOverlay('.p-menu-overlay'),
       colorScheme: {
-        light: { root: { background: 'var(--sg-overlay)', borderColor: 'transparent' } },
-        dark: { root: { background: 'var(--sg-overlay)', borderColor: 'transparent' } },
+        light: { root: { background: 'var(--sg-overlay)', borderColor: 'var(--border-subtle)' } },
+        dark: { root: { background: 'var(--sg-overlay)', borderColor: 'var(--border-subtle)' } },
       },
     },
     toast: {
-      root: { width: '24rem', borderRadius: 'var(--r-l)', borderWidth: '0' },
-      summary: { fontWeight: '600', fontSize: '0.9375rem' },
-      detail: { fontWeight: '400', fontSize: '0.8125rem' },
+      root: { width: 'min(23rem, calc(100vw - 24px))', borderRadius: 'var(--r-l)', borderWidth: '1px' },
+      summary: { fontWeight: 'var(--w-semibold)', fontSize: 'var(--t-m)' },
+      detail: { fontWeight: 'var(--w-regular)', fontSize: 'var(--t-s)' },
       colorScheme: {
-        light: {
-          secondary: {
-            background: 'var(--sg-overlay-toast)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-            detailColor: 'var(--ink-2)',
-            shadow: 'var(--elevation-floating)',
-            closeButton: {
-              hoverBackground: 'var(--chip)',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-          },
-        },
-        dark: {
-          secondary: {
-            background: 'var(--sg-overlay-toast)',
-            borderColor: 'transparent',
-            color: 'var(--ink)',
-            detailColor: 'var(--ink-2)',
-            shadow: 'var(--elevation-floating)',
-            closeButton: {
-              hoverBackground: 'var(--chip)',
-              focusRing: { color: focus, shadow: 'none' },
-            },
-          },
-        },
+        light: toastScheme,
+        dark: toastScheme,
       },
-      css: () => `.p-toast-message-secondary{${glass}}`,
+      css: () => `.p-toast-message{${glass}}`,
     },
     tabs: {
       ...tabsBase,

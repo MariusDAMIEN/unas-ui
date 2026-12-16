@@ -1,20 +1,17 @@
-// Unas UI Vite plugin: serves PrimeVue CSS generated at build time (primevue-css.ts) as an application
-// stylesheet, plus the PrimeVue style modules whose structural CSS is already served (neutralized by the
-// runtime). Used by the test suite and local development. A preset change modifies a configuration dependency:
-// Vite restarts.
+// Unas UI Vite plugin: serves PrimeVue CSS generated at build time (`primevue-css.ts`) as a static stylesheet,
+// plus the PrimeVue style modules whose structural CSS is pre-bundled (neutralized at runtime for strict CSP).
 import type { Plugin } from 'vite'
 
-import { buildPrimeVueCss, type PrimeVueCss } from './primevue-css.ts'
+import { buildPrimeVueCss, type PrimeVueCss, type PrimeVueCssOptions } from './primevue-css.ts'
 
 const CSS_ID = 'virtual:unas-primevue.css'
 const NAMES_ID = 'virtual:unas-primevue-styles'
-// Resolved ids: a .css path so Vite's CSS pipeline processes it (extraction at build time).
 const CSS_RESOLVED = '/__unas-primevue.css'
 const NAMES_RESOLVED = '\0unas-primevue-styles'
 
-export function softGlassPrimeVueStyles(): Plugin {
+export function softGlassPrimeVueStyles(options: PrimeVueCssOptions = {}): Plugin {
   let built: Promise<PrimeVueCss> | undefined
-  const get = () => (built ??= buildPrimeVueCss())
+  const get = () => (built ??= buildPrimeVueCss(options))
   return {
     name: 'unas-primevue-styles',
     resolveId(id) {
