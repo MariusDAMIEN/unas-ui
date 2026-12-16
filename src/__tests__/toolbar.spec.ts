@@ -232,6 +232,78 @@ describe('SgToolbar roving tabindex', () => {
     expect(el('b').getAttribute('tabindex')).toBe('-1')
     expect(el('a').getAttribute('tabindex')).toBe('0')
   })
+
+  it('never makes a button hidden by display:none on a parent the keyboard entry point', async () => {
+    const wrapper = mountToolbar({
+      slots: {
+        default: `
+          <div role="group" aria-label="History" style="display:none">
+            <button id="first" type="button">First</button>
+            <button id="second" type="button">Second</button>
+          </div>
+          <button id="third" type="button">Third</button>
+          <button id="fourth" type="button">Fourth</button>
+        `,
+      },
+    })
+    wrappers.push(wrapper as unknown as VueWrapper)
+    await settle()
+
+    expect(el('first').getAttribute('tabindex')).toBe('-1')
+    expect(el('second').getAttribute('tabindex')).toBe('-1')
+    expect(el('third').getAttribute('tabindex')).toBe('0')
+    expect(el('fourth').getAttribute('tabindex')).toBe('-1')
+    expect(wrapper.findAll('[tabindex="0"]')).toHaveLength(1)
+
+    // Visible buttons stay reachable through keyboard navigation.
+    focus('third')
+    expect(press(el('third'), 'ArrowRight').defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(el('fourth'))
+    expect(press(el('fourth'), 'ArrowLeft').defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(el('third'))
+    expect(el('third').getAttribute('tabindex')).toBe('0')
+  })
+
+  it('recalculates the roving tabindex when a group is hidden or shown', async () => {
+    const Host = defineComponent({
+      components: { SgToolbar },
+      setup() {
+        const hideExtra = ref(false)
+        return { hideExtra }
+      },
+      template: `
+        <SgToolbar>
+          <button id="one" type="button">One</button>
+          <button id="two" type="button">Two</button>
+          <div role="group" aria-label="Extra" :style="hideExtra ? { display: 'none' } : undefined">
+            <button id="three" type="button">Three</button>
+          </div>
+        </SgToolbar>
+      `,
+    })
+    const wrapper = mount(Host, { attachTo: document.body })
+    wrappers.push(wrapper as unknown as VueWrapper)
+    const vm = wrapper.vm as unknown as { hideExtra: boolean }
+    await settle()
+
+    expect(el('one').getAttribute('tabindex')).toBe('0')
+    expect(el('two').getAttribute('tabindex')).toBe('-1')
+    expect(el('three').getAttribute('tabindex')).toBe('-1')
+
+    focus('three')
+    expect(el('three').getAttribute('tabindex')).toBe('0')
+    expect(el('one').getAttribute('tabindex')).toBe('-1')
+
+    vm.hideExtra = true
+    await settle()
+    expect(el('three').getAttribute('tabindex')).toBe('-1')
+    expect(el('one').getAttribute('tabindex')).toBe('0')
+
+    vm.hideExtra = false
+    await settle()
+    expect(el('one').getAttribute('tabindex')).toBe('0')
+    expect(el('three').getAttribute('tabindex')).toBe('-1')
+  })
 })
 
 describe('SgToolbar keyboard navigation', () => {

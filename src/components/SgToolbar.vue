@@ -55,8 +55,19 @@ function isUnavailable(item: HTMLElement): boolean {
   if (item.closest('[hidden], [inert]')) return true
   if (typeof window !== 'undefined') {
     try {
-      const style = window.getComputedStyle(item)
-      if (style.display === 'none' || style.visibility === 'hidden') return true
+      // A control hidden by display:none or visibility:hidden on itself or on any
+      // ancestor up to the toolbar root must stay out of the roving tabindex.
+      // `display` is not inherited, so checking the element's own computed style
+      // misses parents that hide their whole subtree — those would otherwise keep
+      // tabindex="0" and become the keyboard entry point while invisible.
+      let node: Element | null = item
+      const rootEl = root.value
+      while (node) {
+        const style = window.getComputedStyle(node)
+        if (style.display === 'none' || style.visibility === 'hidden') return true
+        if (node === rootEl) break
+        node = node.parentElement
+      }
     } catch {
       // Environments without computed styles rely on the attribute checks above.
     }
