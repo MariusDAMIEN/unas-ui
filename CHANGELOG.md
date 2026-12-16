@@ -77,6 +77,13 @@ All notable changes to Unas UI are documented in this file. The format follows
   column sizing via `:has(.sg-rail.is-collapsed)`. The mobile drawer always renders the rail
   expanded. Storybook story `Collapsed` and documentation added.
 
+### Changed
+
+- `SgCodeBlock`: a line separator is inserted between every rendered line in the block's semantic
+  content (`textContent`), empty lines included, so assistive technologies announce the code line by
+  line. Line numbers stay decorative (`aria-hidden="true"`) and the copied text remains exactly the
+  raw `code`, byte for byte.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

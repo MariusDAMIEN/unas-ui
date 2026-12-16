@@ -102,7 +102,9 @@ Inherited attributes (`class`, `style`, `id`, `data-*`) are forwarded to the roo
 ## Accessibility
 
 - The code is a real `<pre><code>` block. Line numbers are separate spans marked
-  `aria-hidden="true"`, so screen readers read only the code, on one logical flow.
+  `aria-hidden="true"`, and a line separator is inserted between every rendered line in the semantic
+  content (empty lines included), so assistive technologies announce the code line by line while
+  line numbers stay out of the accessible name.
 - The copy control is a native `<button type="button">` with an accessible name from the localized
   `copy` label (`Copy code`). Its icon is decorative (`aria-hidden="true"`) and the focus ring uses
   `--focus-ring` / `--focus-ring-width`.
