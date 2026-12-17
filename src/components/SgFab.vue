@@ -108,19 +108,19 @@ function onClick(event: MouseEvent) {
 
 .sg-fab--bottom-right {
   bottom: var(--s6);
-  right: var(--s6);
+  inset-inline-end: var(--s6);
 }
 .sg-fab--bottom-left {
   bottom: var(--s6);
-  left: var(--s6);
+  inset-inline-start: var(--s6);
 }
 .sg-fab--top-right {
   top: var(--s6);
-  right: var(--s6);
+  inset-inline-end: var(--s6);
 }
 .sg-fab--top-left {
   top: var(--s6);
-  left: var(--s6);
+  inset-inline-start: var(--s6);
 }
 
 .sg-fab-spinner {
