@@ -76,6 +76,11 @@ All notable changes to Unas UI are documented in this file. The format follows
   group separators, icon-corner count badges and padlocks, and automatic `SgAppFrame` navigation
   column sizing via `:has(.sg-rail.is-collapsed)`. The mobile drawer always renders the rail
   expanded. Storybook story `Collapsed` and documentation added.
+- `SgFab` floating action button: PrimeVue `Button` dressed with Soft Glass tokens, `position`
+  (bottom-right by default), accessible `label` plus `#icon` slot, `disabled`/`loading` states and
+  `@click` emission. Space/Enter activation, visible `focus-visible`, light/dark themes through tokens
+  (`--ink`, `--on-ink`, `--elevation-floating`), density via the runtime choices and forced-colours
+  support. Storybook story, MDX documentation and tests added.
 
 ### Changed
 

@@ -1,0 +1,56 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks'
+import * as Stories from './SgFab.stories'
+
+<Meta of={Stories} />
+
+# SgFab
+
+`SgFab` is a floating action button for the primary action of a screen, always visible at a screen corner.
+It is built on PrimeVue `Button` dressed with Soft Glass tokens and is accessible by default: a real
+`<button>` gives Space/Enter activation, visible `focus-visible` and natural tab order.
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { SgFab } from '@unas-ui/core'
+</script>
+
+<template>
+  <SgFab label="Créer un projet" @click="createProject" />
+</template>
+```
+
+## Examples
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.TopLeft} />
+<Canvas of={Stories.TopRight} />
+<Canvas of={Stories.BottomLeft} />
+<Canvas of={Stories.Loading} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.CustomIcon} />
+
+<Controls of={Stories.Default} />
+
+## Properties
+
+| Property   | Type                                                           | Default          | Description                                |
+| ---------- | -------------------------------------------------------------- | ---------------- | ------------------------------------------ |
+| `label`    | `string`                                                       | —                | Accessible name of the action.             |
+| `position` | `'bottom-right' \| 'bottom-left' \| 'top-right' \| 'top-left'` | `'bottom-right'` | Screen corner where the button floats.     |
+| `disabled` | `boolean`                                                      | `false`          | Disabled state: inert, cannot be clicked.  |
+| `loading`  | `boolean`                                                      | `false`          | Loading state: spinner, disabled, ignored. |
+
+## Slots
+
+- `icon` — visual icon (default `Plus`). Hidden from assistive technologies; the accessible name comes from `label`.
+
+## Accessibility and best practices
+
+- `label` is the accessible name of the button; keep it concise and action-oriented ("Créer", "Envoyer", …).
+- The icon is decorative (`aria-hidden`); meaning is carried by `label`, never by colour alone.
+- The button respects the Soft Glass runtime: themes (`data-theme` light/dark), reduced motion, reduced
+  transparency and forced colours (`Canvas`/`CanvasText` in forced-colors mode).
+- Size follows the runtime density (`compact` / `standard` / `comfortable`).
+- Do not nest interactive content inside the button.

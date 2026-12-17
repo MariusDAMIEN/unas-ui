@@ -71,6 +71,7 @@ const config = {
           'SgContextMenu',
           'SgDescriptionList',
           'SgEmptyState',
+          'SgFab',
           'SgFact',
           'SgField',
           'SgIconChip',
