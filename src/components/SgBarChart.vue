@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Bar chart for non-negative values: one series, value labels, horizontal scroll on narrow screens, an empty
+// state and a visually hidden data table as the accessible alternative.
 import { computed } from 'vue'
 import type { BarChartPoint } from '../types'
 

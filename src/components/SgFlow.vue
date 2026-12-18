@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Directional flow: a sequence of selectable steps (pipelines, energy or data flows) with values, statuses and
+// tones, connected by directional links.
 import type { FlowStep } from '../types'
 
 withDefaults(

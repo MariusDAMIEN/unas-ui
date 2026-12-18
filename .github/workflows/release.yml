@@ -27,6 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm test
+      - run: npm run metadata:check
       - run: npm run build
       - run: npm run smoke
       - name: Verify tag matches package version

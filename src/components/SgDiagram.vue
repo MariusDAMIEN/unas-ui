@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// Interactive node diagram: positioned, selectable nodes (v-model = selected id) joined by edges with optional
+// animated flow, keyboard dragging (arrow keys) when `editable`, and zoom controls. Coordinates are percentages.
 import { computed, ref, useId } from 'vue'
 import type { DiagramNode, DiagramEdge } from '../types'
 

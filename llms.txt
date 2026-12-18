@@ -1,0 +1,78 @@
+# Unas UI
+
+> Glass-native Vue 3 design system (@unas-ui/core@0.2.2). Soft Glass materials, physical motion with
+> profiles, dependency-free accessible charts, provider-agnostic AI interface components and a dressed PrimeVue
+> catalogue. Build with these components and tokens instead of writing custom CSS.
+
+Setup: `app.use(createSoftGlass())` from `@unas-ui/core/host` and `import '@unas-ui/core/style.css'` once.
+Full API: llms-full.txt · Machine catalogue: metadata/components.json · Rules: AGENTS.md
+
+## Core (`@unas-ui/core`)
+- SgAlert (`@unas-ui/core`): Alert: inline feedback with a semantic tone.
+- SgAmbientLight (`@unas-ui/core`): Ambient light: two canvases cross-faded (0.7 s), grain overlaid, repainted after resize.
+- SgAnimatedNumber (`@unas-ui/core`): Animated, locale-formatted number.
+- SgAnimatedText (`@unas-ui/core`): Text revealed word by word (or character by character) when it enters the viewport.
+- SgAppFrame (`@unas-ui/core`): Soft Glass application frame: floating navigation on the inline-start side, sticky top bar, main content.
+- SgBentoGrid (`@unas-ui/core`): Bento grid: a dense, responsive mosaic of tiles.
+- SgBentoItem (`@unas-ui/core`): A tile inside SgBentoGrid.
+- SgBrand (`@unas-ui/core`): Generic brand mark: a triangular glyph followed by the application's label.
+- SgCard (`@unas-ui/core`): Glass card: a structured SgSurface (media, eyebrow, title, description, actions, body, footer).
+- SgCodeBlock (`@unas-ui/core`): Accessible code block: semantic `<pre><code>` content, decorative line numbers hidden from assistive technologies, an accessible copy button with a polite live region and a keyboard focusable scroll region.
+- SgCommandPalette (`@unas-ui/core`): Accessible command palette following the WAI-ARIA combobox + listbox pattern.
+- SgContextMenu (`@unas-ui/core`): Accessible context menu following the WAI-ARIA Menu Button / Context Menu pattern.
+- SgDescriptionList (`@unas-ui/core`): Description list: semantic <dl> of term/value pairs, laid out in 1 to 3 responsive columns.
+- SgDiagram (`@unas-ui/core`): Interactive node diagram: positioned, selectable nodes (v-model = selected id) joined by edges with optional animated flow, keyboard dragging (arrow keys) when `editable`, and zoom controls.
+- SgDock (`@unas-ui/core`): Floating glass dock.
+- SgEmptyState (`@unas-ui/core`): Empty state: icon slot, title, explanation and actions, centered in the available space.
+- SgFact (`@unas-ui/core`): Fact: a value's status is read in its shape (verified: roman; to verify: underline and sand dot; hypothesis: italic, ≈, dotted).
+- SgField (`@unas-ui/core`): Labelled field: binds label, hint and error to the control provided in the default slot.
+- SgFlow (`@unas-ui/core`): Directional flow: a sequence of selectable steps (pipelines, energy or data flows) with values, statuses and tones, connected by directional links.
+- SgIconChip (`@unas-ui/core`): Icon chip: modules have no color of their own, only an icon inside a neutral chip.
+- SgKbd (`@unas-ui/core`): Keyboard shortcut: `mod` displays ⌘ on Apple platforms and Ctrl elsewhere.
+- SgMark (`@unas-ui/core`): Status mark: an 8 px dot whose shape changes with the state, always followed by a word.
+- SgNavRail (`@unas-ui/core`): Floating glass side navigation.
+- SgPageHeader (`@unas-ui/core`): Page header: eyebrow, page title, description and right-aligned actions.
+- SgPresence (`@unas-ui/core`): Enter/leave transitions for a single element (v-if / v-show / dynamic component), using the shared Unas motion presets.
+- SgReveal (`@unas-ui/core`): Progressive reveal when the content scrolls into view (pooled IntersectionObserver).
+- SgSectionHeader (`@unas-ui/core`): Section header: heading, optional description and inline actions.
+- SgSpaceButton (`@unas-ui/core`): Entity selector button: a well-styled button with an initials avatar, name (at most two lines) and detail.
+- SgSplitView (`@unas-ui/core`): Accessible split view / resizable panels.
+- SgStagger (`@unas-ui/core`): Animated list: entering children cascade in, leaving children fade out, and the rest glide to their new position (FLIP via TransitionGroup move classes and the `gentle` spring).
+- SgStat (`@unas-ui/core`): Stat: a labelled metric with unit, optional delta and contextual hint.
+- SgStepper (`@unas-ui/core`): Accessible multi-step progress indicator.
+- SgSurface (`@unas-ui/core`): Unas Glass surface — the material primitive every panel, card and overlay is built on.
+- SgTimeline (`@unas-ui/core`): Timeline: ordered list of dated events with a tone and optional textual status.
+- SgToolbar (`@unas-ui/core`): Accessible WAI-ARIA toolbar: one tab stop shared by its controls (roving tabindex), arrow-key navigation, Home/End, optional wrap-around and RTL-aware horizontal keys.
+
+## Charts (`@unas-ui/core/charts`)
+- SgBarChart (`@unas-ui/core/charts`): Bar chart for non-negative values: one series, value labels, horizontal scroll on narrow screens, an empty state and a visually hidden data table as the accessible alternative.
+- SgDonutChart (`@unas-ui/core/charts`): Donut chart: proportional arcs with a centre total, and a legend that doubles as the accessible alternative (every segment's value and share, as a real list).
+- SgLineChart (`@unas-ui/core/charts`): Line / area chart: multi-series, gaps for missing values, monotone smoothing that never overshoots the data, nice axis ticks, glass tooltip, keyboard exploration (arrow keys, Home/End) with a polite live summary, and a visually hidden data table as the complete accessible alternative.
+- SgProgressRing (`@unas-ui/core/charts`): Circular progress / gauge.
+- SgSparkline (`@unas-ui/core/charts`): Inline trend line for KPIs and table cells.
+
+## AI (`@unas-ui/core/ai`)
+- SgChatContainer (`@unas-ui/core/ai`): Conversation viewport: a `log` region that keeps the newest message in view while the reader is at the bottom, never yanks them away while they read history, and offers a "jump to latest" control when new content arrives out of view.
+- SgChatMessage (`@unas-ui/core/ai`): One message in a conversation.
+- SgPromptInput (`@unas-ui/core/ai`): Prompt composer: auto-growing textarea on glass, Enter to send / Shift+Enter for a new line (IME-safe), a stop control while a response is running, optional character limit, and slots for attachments, tools and a model selector.
+- SgTokenUsage (`@unas-ui/core/ai`): Token / context budget: a segmented meter (input, output, cached…) against a limit, with a tone that warns before the budget is exhausted.
+- SgToolCall (`@unas-ui/core/ai`): A tool / function call made by an agent: name, status, duration, arguments and result.
+
+## Effects (`@unas-ui/core/effects`, opt-in, decorative)
+- SgAurora (`@unas-ui/core/effects`): Ambient aurora: three pre-blurred mineral light fields drift slowly behind glass.
+- SgGlowBorder (`@unas-ui/core/effects`): Luminous border: a thin band of light travels around the edge (conic gradient masked to the border).
+- SgParticleField (`@unas-ui/core/effects`): Constellation / particle field on a 2D canvas: slowly drifting points, linked when close, gently repelled by the pointer.
+- SgShimmerText (`@unas-ui/core/effects`): A slow band of light sweeps across text (titles, "thinking…" states, highlights).
+- SgSpotlight (`@unas-ui/core/effects`): Spotlight: a soft pool of light follows the pointer across a region (sections, bento grids, hero areas).
+
+## Glass materials
+- soft (depth 2, cost medium): The historic Unas material: navigation, tiles, queues, cards over ambient light.
+- frosted (depth 4, cost high): Heavier diffusion and opacity: menus, drawers, popovers, dense overlays.
+- crystal (depth 3, cost low): Clear and luminous: hero tiles and floating accents over rich, calm backgrounds.
+- smoked (depth 3, cost medium): Deep tinted glass, a dark island in light interfaces: media bars, HUDs, command surfaces.
+- solid (depth 1, cost none): Opaque, keeps the rim and depth language: tables, long reading, low-power devices.
+
+## Motion
+- Profiles: static · subtle (default) · expressive · immersive — `softGlass.choices.motionProfile`; reduced motion always resolves to static.
+- Presets for SgPresence / SgStagger / SgReveal / SgAnimatedText: fade · rise · sink · scale · blur · glass · slide.
+- Springs (CSS tokens `--spring-<name>` + `--spring-<name>-duration`, or `animate(el, frames, { spring })`): snappy · gentle · bouncy · liquid.
