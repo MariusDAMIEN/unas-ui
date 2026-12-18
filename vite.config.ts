@@ -61,6 +61,7 @@ export default defineConfig({
         contrast: fileURLToPath(new URL('./src/contrast.ts', import.meta.url)),
         effects: fileURLToPath(new URL('./src/effects.ts', import.meta.url)),
         charts: fileURLToPath(new URL('./src/charts.ts', import.meta.url)),
+        ai: fileURLToPath(new URL('./src/ai.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

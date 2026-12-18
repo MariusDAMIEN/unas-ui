@@ -77,6 +77,9 @@ export type {
   GlassDepth,
   LegacySurfaceMaterial,
   MotionPreset,
+  DockItem,
+  ChartSeries,
+  DonutSegment,
 } from './types'
 export { DEFAULT_LABELS, type UnasLabels, type UnasLabelOverrides } from './labels'
 export { displayedFactStatus } from './facts'
@@ -86,6 +89,8 @@ export { default as SgAnimatedNumber } from './components/SgAnimatedNumber.vue'
 export { default as SgAnimatedText } from './components/SgAnimatedText.vue'
 export { default as SgAmbientLight } from './components/SgAmbientLight.vue'
 export { default as SgAppFrame } from './components/SgAppFrame.vue'
+export { default as SgBentoGrid } from './components/SgBentoGrid.vue'
+export { default as SgBentoItem } from './components/SgBentoItem.vue'
 export { default as SgBarChart } from './components/SgBarChart.vue'
 export { default as SgBrand } from './components/SgBrand.vue'
 export { default as SgCard } from './components/SgCard.vue'
@@ -94,6 +99,7 @@ export { default as SgCommandPalette } from './components/SgCommandPalette.vue'
 export { default as SgContextMenu } from './components/SgContextMenu.vue'
 export { default as SgDescriptionList } from './components/SgDescriptionList.vue'
 export { default as SgDiagram } from './components/SgDiagram.vue'
+export { default as SgDock } from './components/SgDock.vue'
 export { default as SgEmptyState } from './components/SgEmptyState.vue'
 export { default as SgFact } from './components/SgFact.vue'
 export { default as SgField } from './components/SgField.vue'

@@ -12,13 +12,19 @@ const props = withDefaults(
     delta?: string
     deltaTone?: DeltaTone
     deltaLabel?: string
+    /**
+     * Direction of the change, independent of whether it is good (`deltaTone`). A latency increase is
+     * `trend="up"` with `delta-tone="negative"`. When omitted, the glyph follows `deltaTone` (legacy behaviour).
+     */
+    trend?: 'up' | 'down' | 'flat'
   }>(),
-  { deltaTone: 'neutral' },
+  { deltaTone: 'neutral', trend: undefined },
 )
 
-const glyph = computed(() =>
-  props.deltaTone === 'positive' ? '▲' : props.deltaTone === 'negative' ? '▼' : '•',
-)
+const glyph = computed(() => {
+  if (props.trend) return props.trend === 'up' ? '▲' : props.trend === 'down' ? '▼' : '•'
+  return props.deltaTone === 'positive' ? '▲' : props.deltaTone === 'negative' ? '▼' : '•'
+})
 </script>
 
 <template>

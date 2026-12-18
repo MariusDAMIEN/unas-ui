@@ -25,7 +25,8 @@
       "@unas-ui/core/catalog": ["./src/catalog.ts"],
       "@unas-ui/core/contrast": ["./src/contrast.ts"],
       "@unas-ui/core/effects": ["./src/effects.ts"],
-      "@unas-ui/core/charts": ["./src/charts.ts"]
+      "@unas-ui/core/charts": ["./src/charts.ts"],
+      "@unas-ui/core/ai": ["./src/ai.ts"]
     }
   }
 }

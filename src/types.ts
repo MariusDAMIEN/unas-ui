@@ -450,3 +450,29 @@ export interface DonutSegment {
   value: number
   color?: string
 }
+
+/* ============================================================================
+ * Unas AI — provider-agnostic agent interface types
+ * ========================================================================== */
+
+export type ChatRole = 'user' | 'assistant' | 'system' | 'tool'
+
+export type ToolCallStatus = 'pending' | 'running' | 'success' | 'error' | 'cancelled'
+
+/** One segment of a token budget (input, output, cached…). */
+export interface TokenUsageSegment {
+  label: string
+  value: number
+  color?: string
+}
+
+/** One destination in an SgDock. */
+export interface DockItem {
+  id: string
+  label: string
+  /** Lucide (or any) icon component. */
+  icon?: unknown
+  href?: string
+  badge?: string | number
+  disabled?: boolean
+}

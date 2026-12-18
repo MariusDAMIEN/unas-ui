@@ -217,8 +217,9 @@ onBeforeUnmount(() => clearInterval(timer))
           label="Median latency"
           :value="metrics.latency"
           unit="ms"
-          delta="18 ms"
+          delta="+18 ms"
           delta-tone="negative"
+          trend="up"
           delta-label="compared with the previous hour"
           hint="p50 across regions"
         />
@@ -228,8 +229,9 @@ onBeforeUnmount(() => clearInterval(timer))
           label="Error rate"
           :value="metrics.errorRate.toFixed(2)"
           unit="%"
-          delta="0.04%"
+          delta="+0.04%"
           delta-tone="negative"
+          trend="up"
           delta-label="over the selected range"
           hint="5xx responses"
         />

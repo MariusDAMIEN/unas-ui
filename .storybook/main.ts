@@ -22,6 +22,7 @@ const config = {
     '../stories/effects/*.stories.@(ts)',
     '../stories/charts/*.mdx',
     '../stories/charts/*.stories.@(ts)',
+    '../stories/layout/*.stories.@(ts)',
     '../stories/ai/*.mdx',
     '../stories/ai/*.stories.@(ts)',
     '../stories/showcases/*.mdx',

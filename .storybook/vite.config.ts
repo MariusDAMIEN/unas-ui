@@ -18,6 +18,7 @@ export default defineConfig({
       { find: '@unas-ui/core/contrast', replacement: src('contrast.ts') },
       { find: '@unas-ui/core/effects', replacement: src('effects.ts') },
       { find: '@unas-ui/core/charts', replacement: src('charts.ts') },
+      { find: '@unas-ui/core/ai', replacement: src('ai.ts') },
       { find: /^@unas-ui\/core$/, replacement: src('index.ts') },
     ],
   },
