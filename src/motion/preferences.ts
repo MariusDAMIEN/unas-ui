@@ -73,7 +73,8 @@ export function useMotionProfile(): ComputedRef<MotionProfile> {
     mql.addEventListener('change', onChange)
     onScopeDispose(() => mql.removeEventListener('change', onChange))
   }
-  return computed(() => (reduce.value ? 'static' : 'subtle'))
+  // Root classes (set by a host without the Vue runtime, or by SSR markup) are honoured as well.
+  return computed(() => (reduce.value ? 'static' : currentMotionProfile()))
 }
 
 /** `true` when animations must not run (reduced motion or the static profile). */

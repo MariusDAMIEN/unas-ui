@@ -1,7 +1,7 @@
 {
   "name": "@unas-ui/core",
   "version": "0.2.2",
-  "description": "Unas UI — Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
+  "description": "Unas UI \u2014 Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
   "license": "MIT",
   "type": "module",
   "homepage": "https://github.com/MariusDAMIEN/unas-ui#readme",
@@ -47,6 +47,8 @@
     "./style.css": "./dist/style.css",
     "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
+    "./glass.css": "./dist/glass.css",
+    "./motion.css": "./dist/motion.css",
     "./catalog": {
       "types": "./dist/catalog.d.ts",
       "import": "./dist/catalog.js"
@@ -54,6 +56,14 @@
     "./contrast": {
       "types": "./dist/contrast.d.ts",
       "import": "./dist/contrast.js"
+    },
+    "./effects": {
+      "types": "./dist/effects.d.ts",
+      "import": "./dist/effects.js"
+    },
+    "./charts": {
+      "types": "./dist/charts.d.ts",
+      "import": "./dist/charts.js"
     },
     "./package.json": "./package.json"
   },

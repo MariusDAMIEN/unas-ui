@@ -59,6 +59,8 @@ export default defineConfig({
         host: fileURLToPath(new URL('./src/host.ts', import.meta.url)),
         catalog: fileURLToPath(new URL('./src/catalog.ts', import.meta.url)),
         contrast: fileURLToPath(new URL('./src/contrast.ts', import.meta.url)),
+        effects: fileURLToPath(new URL('./src/effects.ts', import.meta.url)),
+        charts: fileURLToPath(new URL('./src/charts.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,

@@ -431,3 +431,22 @@ export type GlassDepth = 0 | 1 | 2 | 3 | 4 | 5
 
 /** Shared motion presets (SgPresence, SgStagger, SgReveal, SgAnimatedText). */
 export type MotionPreset = 'fade' | 'rise' | 'sink' | 'scale' | 'blur' | 'glass' | 'slide'
+
+/* ============================================================================
+ * Unas Charts
+ * ========================================================================== */
+
+/** One series of a line/area chart. `null` marks a missing value (rendered as a gap). */
+export interface ChartSeries {
+  name: string
+  values: (number | null)[]
+  /** CSS colour; defaults to the categorical `--chart-n` token. */
+  color?: string
+}
+
+/** One segment of a donut chart. */
+export interface DonutSegment {
+  label: string
+  value: number
+  color?: string
+}
