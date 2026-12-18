@@ -360,7 +360,7 @@ function select(id: string) {
     transition: none;
   }
 }
-:global(.sg-reduce-motion) .wire-flow.animated {
+.sg-reduce-motion .wire-flow.animated {
   animation: none;
 }
 </style>
