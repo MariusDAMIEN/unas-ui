@@ -7,30 +7,30 @@ by a live re-inspection of Storybook (light/dark, 900–1440 px) and by measurem
 
 ## 1. Verified baseline
 
-| Check                             | Result                                                                                         |
-| --------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `type-check`, `lint`, `vitest`    | Pass — 19 files, 259 tests                                                                     |
-| `format:check`                    | Failed on 31 files (half-finished MDX table edits) → fixed in `0557b8c`                        |
-| `dist/index.js`                   | 76 761 B raw · 20 919 B gzip                                                                   |
-| `dist/style.css`                  | 360 098 B raw · 49 034 B gzip (≈ 80 % generated PrimeVue theme)                                |
-| Storybook entries                 | 341, no console/page errors on inspected stories                                               |
-| `storySort`                       | Declared in `main.ts`, ignored by Storybook 11 (audit P1-01, still open) → fixed in `0557b8c` |
-| MDX tables                        | 9 pages broken by a malformed `\ \|` escape in uncommitted edits → fixed in `0557b8c`          |
+| Check                          | Result                                                                                        |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| `type-check`, `lint`, `vitest` | Pass — 19 files, 259 tests                                                                    |
+| `format:check`                 | Failed on 31 files (half-finished MDX table edits) → fixed in `0557b8c`                       |
+| `dist/index.js`                | 76 761 B raw · 20 919 B gzip                                                                  |
+| `dist/style.css`               | 360 098 B raw · 49 034 B gzip (≈ 80 % generated PrimeVue theme)                               |
+| Storybook entries              | 341, no console/page errors on inspected stories                                              |
+| `storySort`                    | Declared in `main.ts`, ignored by Storybook 11 (audit P1-01, still open) → fixed in `0557b8c` |
+| MDX tables                     | 9 pages broken by a malformed `\ \|` escape in uncommitted edits → fixed in `0557b8c`         |
 
 ## 2. Findings from the live inspection
 
-| ID   | Finding                                                                                                                                                                                                                            | Severity |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| ID   | Finding                                                                                                                                                                                                                          | Severity |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
 | G-01 | **Glass is not perceptible.** Every surface sits on a flat `--ground`; `glass`, `glass-strong` and `solid` read as three nearly identical off-white cards. There is no specular rim, no light direction, no optical depth scale. | P0       |
-| G-02 | Glass documentation advertises values (`blur 30 px · saturation 175 %`) that differ from the live tokens (`24 px · 165 %`).                                                                                                         | P1       |
-| G-03 | Only four materials exist (`glass`, `glass-strong`, `solid`, `well`); no smoked/crystal/frosted family, no elevation-to-material mapping for menus vs dialogs vs floating panels.                                                  | P1       |
-| M-01 | Motion is a set of 6 duration tokens and 5 cubic curves. No springs, no profiles, no reusable primitives (presence, reveal, stagger, number), no JS-level reduced-motion contract.                                                 | P0       |
-| M-02 | `sg-reduce-motion` zeroes CSS durations only; canvas (`SgAmbientLight` cross-fade) and any future JS animation are not covered by a shared API.                                                                                     | P1       |
-| E-01 | No effects layer (spotlight, glow border, tilt, aurora, particles).                                                                                                                                                                | P1       |
-| C-01 | Charts: only `SgBarChart` (no animation, no tooltip, single series). No line/area, sparkline, donut, progress ring.                                                                                                                | P1       |
-| C-02 | No AI-interface components (chat message, prompt input, tool call, token usage) although the brief targets agent platforms.                                                                                                        | P1       |
-| A-01 | No machine-readable component metadata: `catalog.ts` lists PrimeVue controls only; no `llms.txt`, no `AGENTS.md`.                                                                                                                  | P1       |
-| D-01 | No interactive labs (glass, motion) and no showcase page; the first impression is a list of components.                                                                                                                           | P1       |
+| G-02 | Glass documentation advertises values (`blur 30 px · saturation 175 %`) that differ from the live tokens (`24 px · 165 %`).                                                                                                      | P1       |
+| G-03 | Only four materials exist (`glass`, `glass-strong`, `solid`, `well`); no smoked/crystal/frosted family, no elevation-to-material mapping for menus vs dialogs vs floating panels.                                                | P1       |
+| M-01 | Motion is a set of 6 duration tokens and 5 cubic curves. No springs, no profiles, no reusable primitives (presence, reveal, stagger, number), no JS-level reduced-motion contract.                                               | P0       |
+| M-02 | `sg-reduce-motion` zeroes CSS durations only; canvas (`SgAmbientLight` cross-fade) and any future JS animation are not covered by a shared API.                                                                                  | P1       |
+| E-01 | No effects layer (spotlight, glow border, tilt, aurora, particles).                                                                                                                                                              | P1       |
+| C-01 | Charts: only `SgBarChart` (no animation, no tooltip, single series). No line/area, sparkline, donut, progress ring.                                                                                                              | P1       |
+| C-02 | No AI-interface components (chat message, prompt input, tool call, token usage) although the brief targets agent platforms.                                                                                                      | P1       |
+| A-01 | No machine-readable component metadata: `catalog.ts` lists PrimeVue controls only; no `llms.txt`, no `AGENTS.md`.                                                                                                                | P1       |
+| D-01 | No interactive labs (glass, motion) and no showcase page; the first impression is a list of components.                                                                                                                          | P1       |
 
 ## 3. Prioritised backlog
 
