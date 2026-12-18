@@ -30,7 +30,10 @@ export function computeOverlayPosition(
     anchorRect.bottom + floatingRect.height + offset > vh - viewportPadding
   ) {
     if (anchorRect.top > vh - anchorRect.bottom) actual = 'top'
-  } else if (placement === 'left' && anchorRect.left - floatingRect.width - offset < viewportPadding) {
+  } else if (
+    placement === 'left' &&
+    anchorRect.left - floatingRect.width - offset < viewportPadding
+  ) {
     if (vw - anchorRect.right >= anchorRect.left) actual = 'right'
   } else if (
     placement === 'right' &&

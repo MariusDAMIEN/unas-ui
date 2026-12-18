@@ -1,9 +1,11 @@
 import { mount } from '@vue/test-utils'
+import { defineComponent, h } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { mergeLabels, UNAS_LABELS } from '../labels'
 import SgField from '../components/SgField.vue'
 import SgKbd from '../components/SgKbd.vue'
 import SgNavRail from '../components/SgNavRail.vue'
+import SgAppFrame from '../components/SgAppFrame.vue'
 import type { NavGroup } from '../types'
 
 const groups: NavGroup[] = [
@@ -19,6 +21,29 @@ const groups: NavGroup[] = [
 ]
 
 describe('SgNavRail', () => {
+  it('keeps navigation references unique across instances', () => {
+    const wrapper = mount(
+      defineComponent({
+        render: () =>
+          h('div', [
+            h(SgNavRail, { groups }),
+            h(SgNavRail, { groups }),
+            h(SgAppFrame),
+            h(SgAppFrame),
+          ]),
+      }),
+    )
+    const lists = wrapper.findAll('ul[aria-labelledby]')
+    const labels = lists.map((list) => list.attributes('aria-labelledby'))
+    expect(new Set(labels).size).toBe(2)
+    for (const id of labels)
+      expect(wrapper.findAll('[id]').filter((el) => el.attributes('id') === id)).toHaveLength(1)
+    const controls = wrapper.findAll('[aria-controls]').map((el) => el.attributes('aria-controls'))
+    expect(new Set(controls).size).toBe(2)
+    for (const id of controls)
+      expect(wrapper.findAll('[id]').filter((el) => el.attributes('id') === id)).toHaveLength(1)
+  })
+
   it('marks the active entry and announces counts and restricted access', () => {
     const wrapper = mount(SgNavRail, { props: { groups, modelValue: 'docs' } })
     const current = wrapper.find('[aria-current="page"]')

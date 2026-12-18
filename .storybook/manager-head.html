@@ -1,5 +1,9 @@
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252f2a'/%3E%3Cpolygon points='16,7 25,23 7,23' fill='%23f8f7f3'/%3E%3C/svg%3E"
+/>
 <style>
-  /* Self-hosted fonts shared with the design system, served from Storybook static dirs. */
   @font-face {
     font-family: 'Geist Variable';
     font-style: normal;
@@ -24,7 +28,6 @@
     src: url('/fonts/belleza/belleza-latin-400-normal.woff2') format('woff2');
   }
 
-  /* Refinements for the Storybook manager shell, aligned with Unas UI Soft Glass. */
   body {
     font-family:
       'Geist Variable',
@@ -34,24 +37,32 @@
       'Segoe UI',
       system-ui,
       sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   #storybook-explorer-searchfield {
-    border-radius: 12px;
-  }
-
-  [data-testid='sidebar-item'] {
     border-radius: 10px;
   }
 
-  /* Brand link: reuse the existing SgBrand triangular mark and display Belleza title. */
+  [data-testid='sidebar-item'] {
+    border-radius: 8px;
+  }
+
+  /* Hide Storybook promotional / onboarding noise so the Design System showcase stays focused */
+  #storybook-checklist-widget,
+  [data-testid='onboarding-checklist'],
+  [aria-label='Get started with Storybook'],
+  [data-testid='whats-new-notification'] {
+    display: none !important;
+  }
+
+  /* Brand signature in Belleza with the geometric Unas delta mark */
   a[href='https://github.com/MariusDAMIEN/unas-ui'] {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #29342e !important;
     font-family: 'Belleza', 'Trebuchet MS', sans-serif;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 400;
     letter-spacing: 0.005em;
     text-decoration: none;
@@ -60,15 +71,11 @@
   a[href='https://github.com/MariusDAMIEN/unas-ui']::before {
     content: '';
     display: inline-block;
-    width: 14px;
-    height: 12px;
+    width: 13px;
+    height: 11px;
     border-radius: 2px;
-    background: #29342e;
+    background: currentColor;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
     flex: none;
-  }
-
-  a[href='https://github.com/MariusDAMIEN/unas-ui']:hover {
-    color: #56705f !important;
   }
 </style>

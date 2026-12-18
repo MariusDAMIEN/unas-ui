@@ -24,7 +24,10 @@ export function parseShortcutTokens(keys: string | readonly string[]): string[] 
     .map((part) => (part.toLowerCase() === 'plus' ? '+' : part))
 }
 
-export function formatShortcutToken(token: string, apple: boolean): { symbol: string; spoken?: 'mod' } {
+export function formatShortcutToken(
+  token: string,
+  apple: boolean,
+): { symbol: string; spoken?: 'mod' } {
   const lower = token.toLowerCase()
   if (lower === 'mod') return { symbol: apple ? '⌘' : 'Ctrl', spoken: 'mod' }
   if (lower === 'shift') return { symbol: apple ? '⇧' : 'Shift' }

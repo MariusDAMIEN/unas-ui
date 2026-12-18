@@ -38,15 +38,14 @@ const active = ref('overview')
 ## Examples
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Default} />
 <Controls of={Stories.Default} />
 
 ## Key properties
 
-| Property     | Type    | Description                                            |
-| ------------ | ------- | ------------------------------------------------------ | --------------------------------- |
-| `value`      | string  | number                                                 | Active tab value (v-model:value). |
-| `scrollable` | boolean | Scrolls the tab list horizontally instead of wrapping. |
+| Property     | Type               | Description                                            |
+| ------------ | ------------------ | ------------------------------------------------------ |
+| `value`      | `string \| number` | Active tab value (v-model:value).                      |
+| `scrollable` | boolean            | Scrolls the tab list horizontally instead of wrapping. |
 
 ## Accessibility and best practices
 

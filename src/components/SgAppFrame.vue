@@ -3,7 +3,7 @@
 // Below 1000 px the navigation becomes a modal drawer (APG dialog pattern): closed it is inert; open, the rest
 // of the frame is inert, Tab and Shift+Tab cycle inside the drawer, Escape closes it and focus returns to the
 // button that opened it. Overlays opened from the drawer (teleported menus) stay active.
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import Button from 'primevue/button'
 import { Menu } from 'lucide-vue-next'
 import { useLabels } from '../labels'
@@ -16,6 +16,7 @@ const props = withDefaults(
   },
 )
 const labels = useLabels()
+const navId = `sg-frame-nav-${useId()}`
 const navLabelText = computed(() => props.navLabel ?? labels.mainNavigation)
 const toggleLabelText = computed(() => props.toggleLabel ?? labels.openNavigation)
 const navOpen = defineModel<boolean>('navOpen', { default: false })
@@ -108,7 +109,7 @@ defineExpose({ contentId: props.contentId })
       labels.skipToContent
     }}</a>
     <div
-      id="sg-frame-nav"
+      :id="navId"
       ref="navEl"
       class="frame-nav"
       :class="{ open: navOpen }"
@@ -130,7 +131,7 @@ defineExpose({ contentId: props.contentId })
           severity="secondary"
           rounded
           :aria-label="toggleLabelText"
-          aria-controls="sg-frame-nav"
+          :aria-controls="navId"
           :aria-expanded="navOpen"
           @click="navOpen = true"
         >

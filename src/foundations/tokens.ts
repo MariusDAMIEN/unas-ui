@@ -51,12 +51,15 @@ function rgbaToHex(c: Rgba, alphaOverride?: number): string {
 
 function shiftBrightness(hexOrRgb: string, factor: number): string {
   const c = parseColor(hexOrRgb)
-  const adjust = (ch: number) =>
-    factor >= 0 ? ch + (255 - ch) * factor : ch * (1 + factor)
+  const adjust = (ch: number) => (factor >= 0 ? ch + (255 - ch) * factor : ch * (1 + factor))
   return rgbaToHex({ r: adjust(c.r), g: adjust(c.g), b: adjust(c.b), a: c.a })
 }
 
-function bestForeground(bgColor: string, lightCandidate = '#f8f7f3', darkCandidate = '#131715'): string {
+function bestForeground(
+  bgColor: string,
+  lightCandidate = '#f8f7f3',
+  darkCandidate = '#131715',
+): string {
   const lightRatio = contrastRatio(lightCandidate, bgColor)
   const darkRatio = contrastRatio(darkCandidate, bgColor)
   return lightRatio >= darkRatio ? lightCandidate : darkCandidate
@@ -92,7 +95,10 @@ const RADIUS_PRESETS: Record<RadiusScalePreset, Record<string, string>> = {
 /**
  * Generates WCAG-checked light and dark CSS custom property maps from a compact brand specification.
  */
-export function createBrandTheme(config: BrandThemeConfig, selector = ':root'): GeneratedBrandTheme {
+export function createBrandTheme(
+  config: BrandThemeConfig,
+  selector = ':root',
+): GeneratedBrandTheme {
   const accentL = config.accentLight ?? config.primaryLight
   const accentD = config.accentDark ?? config.primaryDark
   const primaryFgL = bestForeground(config.primaryLight)
@@ -101,12 +107,16 @@ export function createBrandTheme(config: BrandThemeConfig, selector = ':root'): 
   const accentFgD = bestForeground(accentD)
 
   const radiusVars = config.radius ? RADIUS_PRESETS[config.radius] : {}
-  const fontVars = config.displayFont ? { '--f-display': config.displayFont } : {}
+  const fontVars: Record<string, string> = config.displayFont
+    ? { '--f-display': config.displayFont }
+    : {}
 
   const light: Record<string, string> = {
     ...radiusVars,
     ...fontVars,
-    ...(config.groundLight ? { '--ground': config.groundLight, '--bg-canvas': config.groundLight } : {}),
+    ...(config.groundLight
+      ? { '--ground': config.groundLight, '--bg-canvas': config.groundLight }
+      : {}),
     '--primary': config.primaryLight,
     '--primary-hover': shiftBrightness(config.primaryLight, -0.14),
     '--primary-active': shiftBrightness(config.primaryLight, -0.24),
@@ -124,7 +134,9 @@ export function createBrandTheme(config: BrandThemeConfig, selector = ':root'): 
   }
 
   const dark: Record<string, string> = {
-    ...(config.groundDark ? { '--ground': config.groundDark, '--bg-canvas': config.groundDark } : {}),
+    ...(config.groundDark
+      ? { '--ground': config.groundDark, '--bg-canvas': config.groundDark }
+      : {}),
     '--primary': config.primaryDark,
     '--primary-hover': shiftBrightness(config.primaryDark, 0.16),
     '--primary-active': shiftBrightness(config.primaryDark, -0.1),

@@ -58,7 +58,10 @@ function acquireSiblingInert(overlayRoot: HTMLElement): Element[] {
   for (const child of [...document.body.children]) {
     if (child === overlayRoot || child.contains(overlayRoot)) continue
     // Keep live regions / PrimeVue Toast portals readable by screen readers
-    if (child.classList.contains('p-toast') || child.getAttribute('data-sg-live-portal') === 'true') {
+    if (
+      child.classList.contains('p-toast') ||
+      child.getAttribute('data-sg-live-portal') === 'true'
+    ) {
       continue
     }
     const prev = inertCounts.get(child) ?? 0

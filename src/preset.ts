@@ -7,7 +7,16 @@
 import { definePreset } from '@primeuix/themes'
 import Aura from '@primeuix/themes/aura'
 
-import { amber, azure, crimson, emerald, graphite, sage, sand, stone } from './foundations/palette.ts'
+import {
+  amber,
+  azure,
+  crimson,
+  emerald,
+  graphite,
+  sage,
+  sand,
+  stone,
+} from './foundations/palette.ts'
 
 export { amber, azure, crimson, emerald, graphite, sage, sand, stone }
 
@@ -633,7 +642,11 @@ export const UnasSoftGlass = definePreset(Aura, {
         invalidBorderColor: 'var(--fault)',
         focusRing: { color: focus, shadow: 'none' },
       },
-      icon: { size: '0.5rem', checkedColor: 'var(--primary-fg)', checkedHoverColor: 'var(--primary-fg)' },
+      icon: {
+        size: '0.5rem',
+        checkedColor: 'var(--primary-fg)',
+        checkedHoverColor: 'var(--primary-fg)',
+      },
     },
     toggleswitch: {
       root: { width: '2.35rem', height: '1.35rem', borderRadius: 'var(--r-pill)' },
@@ -1087,7 +1100,11 @@ export const UnasSoftGlass = definePreset(Aura, {
     progressbar: {
       root: { background: 'var(--sg-well)', borderRadius: 'var(--r-pill)', height: '0.5rem' },
       value: { background: 'var(--accent)' },
-      label: { color: 'var(--accent-fg)', fontWeight: 'var(--w-semibold)', fontSize: 'var(--t-2xs)' },
+      label: {
+        color: 'var(--accent-fg)',
+        fontWeight: 'var(--w-semibold)',
+        fontSize: 'var(--t-2xs)',
+      },
     },
     progressspinner: {
       colorScheme: {
@@ -1226,7 +1243,11 @@ export const UnasSoftGlass = definePreset(Aura, {
       },
     },
     toast: {
-      root: { width: 'min(23rem, calc(100vw - 24px))', borderRadius: 'var(--r-l)', borderWidth: '1px' },
+      root: {
+        width: 'min(23rem, calc(100vw - 24px))',
+        borderRadius: 'var(--r-l)',
+        borderWidth: '1px',
+      },
       summary: { fontWeight: 'var(--w-semibold)', fontSize: 'var(--t-m)' },
       detail: { fontWeight: 'var(--w-regular)', fontSize: 'var(--t-s)' },
       colorScheme: {

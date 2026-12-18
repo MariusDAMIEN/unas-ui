@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Floating glass side navigation. The active entry carries a raised white pill that slides from one entry to
 // the next. Below 1000 px, the bar becomes a drawer (driven by SgAppFrame) with a close button.
-import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
 import { Lock, X } from 'lucide-vue-next'
 import SgBrand from './SgBrand.vue'
 import { useLabels } from '../labels'
@@ -23,6 +23,7 @@ const props = withDefaults(
   },
 )
 const labels = useLabels()
+const railId = useId()
 const navLabel = computed(() => props.label ?? labels.mainNavigation)
 const active = defineModel<string | null>({ default: null })
 // `select` also receives the event: a host with a router can substitute its own navigation.
@@ -106,13 +107,16 @@ watch([active, () => props.groups, () => props.collapsed, drawer], () => nextTic
       <div v-for="group in groups" :key="group.id" class="grp-block">
         <div
           v-if="group.label"
-          :id="`sg-rail-${group.id}`"
+          :id="`sg-rail-${railId}-${group.id}`"
           class="grp"
           :class="{ 'sg-visually-hidden': iconOnly }"
         >
           {{ group.label }}
         </div>
-        <ul class="list" :aria-labelledby="group.label ? `sg-rail-${group.id}` : undefined">
+        <ul
+          class="list"
+          :aria-labelledby="group.label ? `sg-rail-${railId}-${group.id}` : undefined"
+        >
           <li v-for="item in group.items" :key="item.id" v-bind="item.attrs">
             <component
               :is="item.href ? 'a' : 'button'"

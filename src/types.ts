@@ -6,13 +6,7 @@ import type { AmbianceName } from './ambient'
  * ========================================================================== */
 
 export type SemanticTone =
-  | 'neutral'
-  | 'primary'
-  | 'accent'
-  | 'success'
-  | 'warning'
-  | 'danger'
-  | 'info'
+  'neutral' | 'primary' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
 
 export type ControlSize = 'sm' | 'md' | 'lg'
 
@@ -380,4 +374,42 @@ export interface SgToolbarProps {
   ariaLabel?: string
   loop?: boolean
   fluid?: boolean
+}
+
+/** A single non-negative observation in an SgBarChart. */
+export interface BarChartPoint {
+  label: string
+  value: number
+  /** Optional localized display value; the numeric value controls bar height. */
+  displayValue?: string
+}
+
+/** A selectable step in a directional SgFlow. */
+export interface FlowStep {
+  id: string
+  label: string
+  description?: string
+  value?: string
+  status?: string
+  tone?: 'neutral' | 'success' | 'warning' | 'danger'
+}
+
+/** A positioned selectable node. Coordinates are percentages in the diagram canvas. */
+export interface DiagramNode {
+  id: string
+  label: string
+  x: number
+  y: number
+  description?: string
+  value?: string
+  status?: string
+}
+
+/** A directional connection between two SgDiagram nodes. */
+export interface DiagramEdge {
+  id: string
+  from: string
+  to: string
+  active?: boolean
+  reverse?: boolean
 }

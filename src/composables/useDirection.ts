@@ -8,7 +8,8 @@ export type TextDirection = 'ltr' | 'rtl'
 
 export function resolveElementDirection(el: HTMLElement | null | undefined): TextDirection {
   if (typeof document === 'undefined') return 'ltr'
-  const explicit = el?.closest?.('[dir]')?.getAttribute('dir') ?? document.documentElement.getAttribute('dir')
+  const explicit =
+    el?.closest?.('[dir]')?.getAttribute('dir') ?? document.documentElement.getAttribute('dir')
   if (explicit === 'rtl') return 'rtl'
   if (explicit === 'ltr') return 'ltr'
   if (el && typeof getComputedStyle === 'function') {

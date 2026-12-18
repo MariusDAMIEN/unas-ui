@@ -28,21 +28,20 @@ const rows = [{ id: 1, name: 'Atlas', domain: 'Design' }]
 ## Examples
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Default} />
 <Canvas of={Stories.SingleSelection} />
 <Canvas of={Stories.WithoutPagination} />
 <Controls of={Stories.Default} />
 
 ## Key properties
 
-| Property           | Type             | Description             |
-| ------------------ | ---------------- | ----------------------- | ------------------- |
-| `value`            | array            | Rows to display.        |
-| `dataKey`          | string           | Unique row key.         |
-| `selectionMode`    | 'single'         | 'multiple'              | Row selection mode. |
-| `paginator / rows` | boolean / number | Client-side pagination. |
-| `stripedRows`      | boolean          | Alternating row tint.   |
-| `size`             | 'small'          | 'large'                 | Density preset.     |
+| Property           | Type                     | Description             |
+| ------------------ | ------------------------ | ----------------------- |
+| `value`            | array                    | Rows to display.        |
+| `dataKey`          | string                   | Unique row key.         |
+| `selectionMode`    | `'single' \| 'multiple'` | Row selection mode.     |
+| `paginator / rows` | boolean / number         | Client-side pagination. |
+| `stripedRows`      | boolean                  | Alternating row tint.   |
+| `size`             | `'small' \| 'large'`     | Density preset.         |
 
 ## Accessibility and best practices
 
