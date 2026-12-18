@@ -413,3 +413,21 @@ export interface DiagramEdge {
   active?: boolean
   reverse?: boolean
 }
+
+/* ============================================================================
+ * Unas Glass & Unas Motion
+ * ========================================================================== */
+
+/** Glass material families. `soft` is the historic Unas material. */
+export type GlassMaterial = 'soft' | 'frosted' | 'crystal' | 'smoked' | 'solid'
+
+/** Legacy SgSurface materials, kept for compatibility (`glass` = soft, `glass-strong` = frosted). */
+export type LegacySurfaceMaterial = 'glass' | 'glass-strong' | 'solid' | 'well'
+
+/**
+ * Optical depth: 0 canvas · 1 container · 2 card · 3 panel/navigation · 4 menu/popover · 5 dialog/floating.
+ */
+export type GlassDepth = 0 | 1 | 2 | 3 | 4 | 5
+
+/** Shared motion presets (SgPresence, SgStagger, SgReveal, SgAnimatedText). */
+export type MotionPreset = 'fade' | 'rise' | 'sink' | 'scale' | 'blur' | 'glass' | 'slide'

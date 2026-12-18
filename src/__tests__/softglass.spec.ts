@@ -141,6 +141,7 @@ describe('Soft Glass runtime', () => {
       'dark',
       'highContrast',
       'labels',
+      'motionProfile',
       'reduceMotion',
       'reduceTransparency',
     ])

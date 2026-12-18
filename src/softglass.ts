@@ -27,6 +27,11 @@ export type PreferenceMode = 'system' | 'reduce' | 'full'
 export type DensityMode = 'compact' | 'standard' | 'comfortable'
 /** Contrast preference. `system` follows `prefers-contrast: more`; `more` forces high contrast; `normal` keeps standard. */
 export type ContrastMode = 'system' | 'more' | 'normal'
+/**
+ * Animation intensity. `static` disables animation; `subtle` (default) suits daily business use; `expressive`
+ * and `immersive` lengthen and amplify motion for showcases. Reduced motion always resolves to `static`.
+ */
+export type MotionProfile = 'static' | 'subtle' | 'expressive' | 'immersive'
 
 export interface SoftGlassChoices {
   theme: ThemeMode
@@ -34,6 +39,7 @@ export interface SoftGlassChoices {
   transparency: PreferenceMode
   density: DensityMode
   contrast: ContrastMode
+  motionProfile: MotionProfile
 }
 
 export interface SoftGlassView {
@@ -43,6 +49,8 @@ export interface SoftGlassView {
   readonly reduceMotion: Readonly<{ value: boolean }>
   readonly reduceTransparency: Readonly<{ value: boolean }>
   readonly highContrast: Readonly<{ value: boolean }>
+  /** Effective motion profile: `static` whenever reduced motion applies, otherwise `choices.motionProfile`. */
+  readonly motionProfile: Readonly<{ value: MotionProfile }>
   /** Merged component labels in use. */
   readonly labels: Readonly<UnasLabels>
 }
@@ -69,12 +77,19 @@ export const MOTION_STORAGE_KEY = 'unas.motion'
 export const TRANSPARENCY_STORAGE_KEY = 'unas.transparency'
 export const DENSITY_STORAGE_KEY = 'unas.density'
 export const CONTRAST_STORAGE_KEY = 'unas.contrast'
+export const MOTION_PROFILE_STORAGE_KEY = 'unas.motionProfile'
 export const SOFT_GLASS: InjectionKey<SoftGlassView> = Symbol('unas-soft-glass')
 
 const THEMES: readonly ThemeMode[] = ['light', 'dark', 'system']
 const PREFERENCES: readonly PreferenceMode[] = ['system', 'reduce', 'full']
 const DENSITIES: readonly DensityMode[] = ['compact', 'standard', 'comfortable']
 const CONTRASTS: readonly ContrastMode[] = ['system', 'more', 'normal']
+export const MOTION_PROFILES: readonly MotionProfile[] = [
+  'static',
+  'subtle',
+  'expressive',
+  'immersive',
+]
 
 function readChoice<T extends string>(
   storage: SoftGlassOptions['storage'],
@@ -113,6 +128,7 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
   const transparencyKey = `${prefix}.transparency`
   const densityKey = `${prefix}.density`
   const contrastKey = `${prefix}.contrast`
+  const motionProfileKey = `${prefix}.motionProfile`
   const labels = mergeLabels(options.labels)
   const choices = reactive<SoftGlassChoices>({
     theme: options.initial?.theme ?? readChoice(storage, themeKey, THEMES) ?? 'system',
@@ -123,6 +139,10 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       'system',
     density: options.initial?.density ?? readChoice(storage, densityKey, DENSITIES) ?? 'standard',
     contrast: options.initial?.contrast ?? readChoice(storage, contrastKey, CONTRASTS) ?? 'system',
+    motionProfile:
+      options.initial?.motionProfile ??
+      readChoice(storage, motionProfileKey, MOTION_PROFILES) ??
+      'subtle',
   })
 
   const scope = effectScope(true)
@@ -163,6 +183,9 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
     const highContrast = computed(() =>
       choices.contrast === 'system' ? prefersMoreContrast.flag.value : choices.contrast === 'more',
     )
+    const motionProfile = computed<MotionProfile>(() =>
+      reduceMotion.value ? 'static' : choices.motionProfile,
+    )
 
     watchEffect(() => {
       if (!root) return
@@ -173,6 +196,9 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       root.classList.toggle('sg-density-comfortable', choices.density === 'comfortable')
       root.classList.toggle('sg-high-contrast', highContrast.value)
       root.classList.toggle('sg-contrast-normal', choices.contrast === 'normal')
+      root.classList.toggle('sg-motion-forced', choices.motion === 'full')
+      for (const profile of MOTION_PROFILES)
+        root.classList.toggle(`sg-motion-${profile}`, motionProfile.value === profile)
     })
     watchEffect(() => {
       try {
@@ -181,11 +207,12 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
         storage?.setItem(transparencyKey, choices.transparency)
         storage?.setItem(densityKey, choices.density)
         storage?.setItem(contrastKey, choices.contrast)
+        storage?.setItem(motionProfileKey, choices.motionProfile)
       } catch {
         // Storage unavailable (SSR, private navigation, quota): choices remain valid in memory.
       }
     })
-    return { dark, reduceMotion, reduceTransparency, highContrast }
+    return { dark, reduceMotion, reduceTransparency, highContrast, motionProfile }
   })!
 
   const view: SoftGlassView = Object.freeze({
@@ -194,6 +221,7 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
     reduceMotion: state.reduceMotion,
     reduceTransparency: state.reduceTransparency,
     highContrast: state.highContrast,
+    motionProfile: state.motionProfile,
     labels,
   })
   const softGlass: SoftGlass = {
@@ -232,6 +260,8 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
         'sg-density-comfortable',
         'sg-high-contrast',
         'sg-contrast-normal',
+        'sg-motion-forced',
+        ...MOTION_PROFILES.map((profile) => `sg-motion-${profile}`),
       )
     },
   }

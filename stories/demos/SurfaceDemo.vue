@@ -1,26 +1,45 @@
 <script setup lang="ts">
-import { SgSurface } from '@unas-ui/core'
+import {
+  SgSurface,
+  type GlassDepth,
+  type GlassMaterial,
+  type LegacySurfaceMaterial,
+} from '@unas-ui/core'
+import GlassStage from './GlassStage.vue'
 
 defineProps<{
-  material?: 'glass' | 'glass-strong' | 'solid' | 'well'
+  material?: GlassMaterial | LegacySurfaceMaterial
   radius?: 's' | 'm' | 'l' | 'xl'
   as?: string
+  depth?: GlassDepth
+  reactive?: boolean
+  liquid?: boolean
+  interactive?: boolean
+  grain?: boolean
 }>()
 </script>
 
 <template>
-  <SgSurface
-    :material="material ?? 'glass'"
-    :radius="radius ?? 'l'"
-    :as="as ?? 'div'"
-    class="surface-demo"
-  >
-    <p class="sg-eyebrow">Surface</p>
-    <h2 class="sg-heading">{{ material ?? 'glass' }} · radius {{ radius ?? 'l' }}</h2>
-    <p class="sg-meta">
-      Rendered as &lt;{{ as ?? 'div' }}&gt; with the Soft Glass material tokens.
-    </p>
-  </SgSurface>
+  <GlassStage>
+    <SgSurface
+      :material="material ?? 'soft'"
+      :radius="radius ?? 'l'"
+      :as="as ?? 'div'"
+      :depth="depth"
+      :reactive="reactive"
+      :liquid="liquid"
+      :interactive="interactive"
+      :grain="grain"
+      class="surface-demo"
+    >
+      <p class="sg-eyebrow">Surface</p>
+      <h2 class="sg-heading">{{ material ?? 'soft' }} · depth {{ depth ?? 'auto' }}</h2>
+      <p class="sg-meta">
+        Rendered as &lt;{{ as ?? 'div' }}&gt;. Glass is read through what is behind it: light, frost
+        and the rim catching the light.
+      </p>
+    </SgSurface>
+  </GlassStage>
 </template>
 
 <style scoped>
@@ -28,8 +47,8 @@ defineProps<{
   display: flex;
   flex-direction: column;
   gap: 6px;
-  width: min(320px, 100%);
-  padding: 20px 22px;
+  width: min(340px, 100%);
+  padding: 22px 24px;
 }
 
 .surface-demo .sg-meta {

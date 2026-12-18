@@ -9,6 +9,8 @@ export {
   TRANSPARENCY_STORAGE_KEY,
   DENSITY_STORAGE_KEY,
   CONTRAST_STORAGE_KEY,
+  MOTION_PROFILE_STORAGE_KEY,
+  MOTION_PROFILES,
 } from './softglass'
 export type {
   SoftGlass,
@@ -17,4 +19,5 @@ export type {
   PreferenceMode,
   DensityMode,
   ContrastMode,
+  MotionProfile,
 } from './softglass'

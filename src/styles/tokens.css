@@ -220,18 +220,33 @@
   --z-skip: 2000;
   --sg-z-context-menu: 1600;
 
-  /* Motion primitives */
-  --m-instant: 0.08s;
-  --m-fast: 0.14s;
-  --m-pv: 0.16s;
-  --m-base: 0.2s;
-  --m-slow: 0.3s;
-  --m-ambient: 0.7s;
+  /* Motion primitives — durations scale with the motion profile (`--motion-scale`, 1 = subtle). */
+  --motion-scale: 1;
+  --motion-distance-scale: 1;
+  --motion-distance: calc(10px * var(--motion-distance-scale));
+  --m-instant: calc(0.08s * var(--motion-scale));
+  --m-fast: calc(0.14s * var(--motion-scale));
+  --m-pv: calc(0.16s * var(--motion-scale));
+  --m-base: calc(0.2s * var(--motion-scale));
+  --m-slow: calc(0.3s * var(--motion-scale));
+  --m-reveal: calc(0.56s * var(--motion-scale));
+  --m-ambient: calc(0.7s * var(--motion-scale));
+  --m-stagger: calc(45ms * var(--motion-scale));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --spring: cubic-bezier(0.3, 1.22, 0.4, 1);
+
+  /* Physical springs (src/motion/spring.ts). Cubic fallbacks here; exact linear() curves under @supports below. */
+  --spring-snappy: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --spring-snappy-duration: calc(330ms * var(--motion-scale));
+  --spring-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring-gentle-duration: calc(500ms * var(--motion-scale));
+  --spring-bouncy: cubic-bezier(0.3, 1.35, 0.45, 1);
+  --spring-bouncy-duration: calc(930ms * var(--motion-scale));
+  --spring-liquid: cubic-bezier(0.25, 1.25, 0.4, 1);
+  --spring-liquid-duration: calc(980ms * var(--motion-scale));
 
   /* ========================================================================
    * 2. SEMANTIC ROLES (Light Default)
@@ -807,4 +822,237 @@
   --m-slow: 0s;
   --m-pv: 0s;
   --m-ambient: 0s;
+  --m-reveal: 0s;
+  --m-stagger: 0s;
+  --motion-scale: 0;
+  --motion-distance-scale: 0;
+}
+
+/* ==========================================================================
+ * MOTION PROFILES (static · subtle · expressive · immersive) and SPRINGS
+ * Set by the runtime on :root (`sg-motion-<profile>`); `subtle` is the token default.
+ * ========================================================================== */
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring-snappy: linear(
+      0,
+      0.009,
+      0.034,
+      0.07,
+      0.114,
+      0.164,
+      0.217,
+      0.272,
+      0.327,
+      0.381,
+      0.434,
+      0.484,
+      0.532,
+      0.577,
+      0.619,
+      0.659,
+      0.695,
+      0.728,
+      0.758,
+      0.786,
+      0.811,
+      0.833,
+      0.854,
+      0.872,
+      0.888,
+      0.903,
+      0.915,
+      0.927,
+      0.937,
+      0.946,
+      0.953,
+      0.96,
+      0.966,
+      0.971,
+      0.976,
+      0.98,
+      0.983,
+      0.986,
+      0.988,
+      0.99,
+      0.992,
+      0.994,
+      0.995,
+      0.996,
+      0.997,
+      0.998,
+      0.998,
+      0.999,
+      1
+    );
+    --spring-gentle: linear(
+      0,
+      0.009,
+      0.032,
+      0.066,
+      0.108,
+      0.155,
+      0.206,
+      0.259,
+      0.312,
+      0.365,
+      0.416,
+      0.466,
+      0.514,
+      0.559,
+      0.601,
+      0.64,
+      0.677,
+      0.711,
+      0.742,
+      0.77,
+      0.796,
+      0.82,
+      0.841,
+      0.86,
+      0.877,
+      0.893,
+      0.906,
+      0.919,
+      0.93,
+      0.939,
+      0.948,
+      0.955,
+      0.962,
+      0.967,
+      0.972,
+      0.977,
+      0.98,
+      0.984,
+      0.986,
+      0.989,
+      0.991,
+      0.993,
+      0.994,
+      0.995,
+      0.996,
+      0.997,
+      0.998,
+      0.999,
+      1
+    );
+    --spring-bouncy: linear(
+      0,
+      0.044,
+      0.158,
+      0.315,
+      0.489,
+      0.663,
+      0.821,
+      0.955,
+      1.058,
+      1.13,
+      1.173,
+      1.191,
+      1.188,
+      1.17,
+      1.142,
+      1.109,
+      1.075,
+      1.044,
+      1.016,
+      0.995,
+      0.979,
+      0.969,
+      0.964,
+      0.963,
+      0.966,
+      0.971,
+      0.977,
+      0.984,
+      0.99,
+      0.995,
+      1,
+      1.003,
+      1.005,
+      1.007,
+      1.007,
+      1.007,
+      1.006,
+      1.005,
+      1.004,
+      1.002,
+      1.001,
+      1,
+      1,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      1
+    );
+    --spring-liquid: linear(
+      0,
+      0.021,
+      0.076,
+      0.155,
+      0.25,
+      0.353,
+      0.457,
+      0.559,
+      0.655,
+      0.742,
+      0.82,
+      0.886,
+      0.942,
+      0.987,
+      1.022,
+      1.048,
+      1.066,
+      1.077,
+      1.083,
+      1.084,
+      1.081,
+      1.076,
+      1.069,
+      1.06,
+      1.052,
+      1.043,
+      1.035,
+      1.027,
+      1.02,
+      1.013,
+      1.008,
+      1.004,
+      1,
+      0.998,
+      0.996,
+      0.994,
+      0.993,
+      0.993,
+      0.993,
+      0.993,
+      0.994,
+      0.994,
+      0.995,
+      0.996,
+      0.997,
+      0.997,
+      0.998,
+      0.999,
+      1
+    );
+  }
+}
+
+:root.sg-motion-static {
+  --motion-scale: 0;
+  --motion-distance-scale: 0;
+}
+
+:root.sg-motion-expressive {
+  --motion-scale: 1.25;
+  --motion-distance-scale: 1.6;
+}
+
+:root.sg-motion-immersive {
+  --motion-scale: 1.5;
+  --motion-distance-scale: 2.4;
 }
