@@ -516,7 +516,8 @@
 
 /* Scoped dark containers (side-by-side theme previews, dark sidebars/cards inside light apps) */
 .unas-dark,
-[data-theme='dark']:not(:root) {
+[data-theme='dark']:not(:root),
+.sg-mat--smoked {
   --ink: #eceee9;
   --ink-2: #c5ccc7;
   --ink-3: #9aa49e;

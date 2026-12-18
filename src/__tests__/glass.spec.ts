@@ -85,6 +85,45 @@ describe('legibility over the documented ground (tint composited, blur ignored =
   })
 })
 
+describe('nested surfaces inside dark scopes', () => {
+  // A var() inside a custom property resolves where it is declared: material tokens that reference semantic
+  // tokens must be re-declared in every dark scope, or a solid card inside smoked glass renders light-on-light.
+  const VAR_BASED = [
+    '--glass-solid-tint',
+    '--glass-solid-edge',
+    '--glass-soft-edge',
+    '--glass-frosted-edge',
+  ]
+
+  it('re-declares var()-based material tokens in the scoped dark block and in smoked glass', () => {
+    const smoked = block(glass, '.sg-mat--smoked')
+    for (const token of VAR_BASED) {
+      expect(darkGlass).toHaveProperty(token)
+      expect(smoked).toHaveProperty(token)
+    }
+  })
+
+  it('smoked glass receives the full dark semantic palette from the token sheet', () => {
+    expect(tokens).toMatch(
+      /\.unas-dark,\s*\[data-theme='dark'\]:not\(:root\),\s*\.sg-mat--smoked \{/,
+    )
+  })
+
+  it('a solid surface nested in smoked glass keeps light text legible', () => {
+    const scopedDark = block(
+      tokens,
+      ".unas-dark,\n[data-theme='dark']:not(:root),\n.sg-mat--smoked",
+    )
+    const nestedSolid = flatten([
+      lightTokens['--ground']!,
+      lightGlass['--glass-smoked-tint']!,
+      scopedDark['--sg-solid']!,
+    ])
+    const smoked = block(glass, '.sg-mat--smoked')
+    expect(contrastRatio(smoked['--ink-2']!, nestedSolid)).toBeGreaterThanOrEqual(AA_TEXT)
+  })
+})
+
 describe('SgSurface', () => {
   it('keeps legacy class names and maps legacy materials onto the material system', () => {
     const legacy = mount(SgSurface, { props: { material: 'glass' } })
