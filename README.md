@@ -1,18 +1,29 @@
 # Unas UI
 
-**Open source. Timeless design.**
+**Open source. Glass-native design for Vue 3.**
 
 **Documentation:** [unas-ui.damien.pw](https://unas-ui.damien.pw) — interactive Storybook covering foundations, components, PrimeVue controls and patterns.
 
-Unas UI is a small, durable design system for Vue 3 applications, built on PrimeVue 4.5.5 and TypeScript.
-It provides the **Soft Glass** visual language: warm ivory and stone surfaces, graphite ink, sage accents and
-sand attention marks, with translucent materials, restrained motion and careful accessibility defaults.
+Unas UI is a glass-native design system for Vue 3 applications, built on PrimeVue 4.5.5 and TypeScript. Its
+**Soft Glass** language — warm ivory and stone, graphite ink, sage accents, sand attention marks — is carried by
+an optical material system (five glass materials, light and depth), physical motion with profiles, accessible
+dependency-free charts, provider-agnostic AI interface components and a dressed PrimeVue catalogue.
+
+- **Glass-native** — `soft`, `frosted`, `crystal`, `smoked` and `solid` materials, a 0–5 optical depth scale,
+  rim light lit from a global light direction, optional pointer-reactive and liquid light.
+- **Motion-first** — `static | subtle | expressive | immersive` profiles, physical springs as CSS `linear()`
+  tokens, presence/stagger/reveal/number/text primitives, FLIP and pointer directives. Reduced motion always wins.
+- **Enterprise-ready** — WCAG 2.2 AA tested in light and dark (axe), RTL, reduced transparency, high contrast,
+  SSR-safe, strict-CSP-friendly, tree-shakeable entries with enforced size budgets.
+- **AI-native** — `llms.txt`, `llms-full.txt`, `metadata/components.json` and `AGENTS.md`, generated from the
+  sources and checked in CI.
 
 The package `@unas-ui/core` is framework-native to Vue 3 (it is not a multi-framework abstraction): tokens,
 a host runtime for theme and accessibility preferences, self-hosted fonts, a dress-up preset for PrimeVue
 controls, and a set of accessible Vue components.
 
-> **Status: 0.2.2 (released 2026-12-16).** The API is usable and tested but may evolve before 1.0.0.
+> **Status: 0.3.0 (unreleased, on the `feat/unas-ui-v0.3-overhaul` branch).** The latest published release is
+> 0.2.2 (GitHub release tarball; npm publication pending). The API is tested but may evolve before 1.0.0.
 > Minor releases before 1.0.0 may contain breaking changes documented in the [changelog](CHANGELOG.md).
 
 ## Contents
@@ -20,6 +31,8 @@ controls, and a set of accessible Vue components.
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Components](#components)
+- [Glass, motion, effects, charts and AI](#glass-motion-effects-charts-and-ai)
+- [Building with AI agents](#building-with-ai-agents)
 - [Runtime, themes and preferences](#runtime-themes-and-preferences)
 - [Design tokens and customization](#design-tokens-and-customization)
 - [PrimeVue controls and Content-Security-Policy](#primevue-controls-and-content-security-policy)
@@ -123,34 +136,22 @@ The complete, tested version of this example lives in [`examples/vite-vue`](exam
 ## Components
 
 Components are prefixed `Sg` (Soft Glass) and contain presentation and accessibility behavior only — no
-application routing, API calls, authentication or business rules.
+application routing, API calls, authentication or business rules. The complete, always-current API (props,
+defaults, events, slots) is generated in [`llms-full.txt`](llms-full.txt) and
+[`metadata/components.json`](metadata/components.json); a one-line index is in [`llms.txt`](llms.txt).
 
-| Component           | Role                                                                                                                                                                       |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SgAlert`           | Inline feedback with info/success/warning/danger tones, icon, actions and dismissible option; live roles for dynamic messages.                                             |
-| `SgAmbientLight`    | Decorative painted background with `dore`, `montagne`, `neutre` ambiences and an evening variant in dark mode.                                                             |
-| `SgAppFrame`        | Application shell: floating side navigation, sticky bar, main content; below 1000 px the navigation becomes an accessible modal drawer.                                    |
-| `SgBrand`           | Generic brand mark with a `label` prop.                                                                                                                                    |
-| `SgCodeBlock`       | Accessible code block with filename/language header, decorative aria-hidden line numbers, copy button with polite live region, keyboard scroll region and LTR code in RTL. |
-| `SgCommandPalette`  | Accessible command palette (combobox + listbox) with filtering, keyboard navigation, focus trap and localized labels.                                                      |
-| `SgContextMenu`     | Accessible context menu (right click, Shift+F10, arrow keys, type-ahead, viewport collision, RTL) with localized label and roving tabindex.                                |
-| `SgDescriptionList` | Semantic `<dl>` of term/value pairs in 1–3 responsive columns, with mono values and a value slot.                                                                          |
-| `SgEmptyState`      | Centered empty state with icon, title, description and actions.                                                                                                            |
-| `SgFact`            | A value with provenance status (`verified`, `toverify`, `hypothesis`); accessible tooltip, never shows "verified" without a source.                                        |
-| `SgField`           | Binds label, hint, error (`role="alert"`), and required state to native or composite controls.                                                                             |
-| `SgIconChip`        | Neutral icon container with sizes 28/30/32/42 and `neutral`, `strong`, `ink`, `attn` tones.                                                                                |
-| `SgKbd`             | Keyboard shortcut display, using `mod` for ⌘ on Apple platforms and Ctrl elsewhere.                                                                                        |
-| `SgMark`            | Status mark (`done`, `attn`, `hyp`, `fault`, `off`), always paired with text.                                                                                              |
-| `SgNavRail`         | Glass side navigation with sliding active pill, counters, locked entries, optional brand slot, drawer close button and RTL-aware layout.                                   |
-| `SgPageHeader`      | Editorial page header with eyebrow, Belleza title, lead description, actions and metadata slots.                                                                           |
-| `SgSectionHeader`   | Card/section heading with optional eyebrow, description, metadata and actions.                                                                                             |
-| `SgSpaceButton`     | Selector button with initials avatar, two-line name, detail text and chevron; optionally overlays a native `<select>`.                                                     |
-| `SgSplitView`       | Accessible resizable split panels with keyboard/pointer separator handle, min/max bounds, reset, RTL support and localized labels.                                         |
-| `SgStat`            | Labelled metric with unit, delta glyph and spoken comparison label, hint and icon slot.                                                                                    |
-| `SgStepper`         | Accessible multi-step progress indicator with completed/current/upcoming/error/disabled states, horizontal or vertical layout and optional keyboard-activatable steps.     |
-| `SgSurface`         | Surface container with `glass`, `glass-strong`, `solid` or `well` material and `s`/`m`/`l`/`xl` radius.                                                                    |
-| `SgTimeline`        | Ordered event list with dated entries, textual status, tones and optional icons.                                                                                           |
-| `SgToolbar`         | Accessible WAI-ARIA action bar with roving tabindex, arrow-key/Home/End navigation, groups, RTL, optional loop and localized label.                                        |
+| Area                  | Components                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Glass & layout        | `SgSurface`, `SgCard`, `SgBentoGrid`, `SgBentoItem`, `SgSplitView`, `SgAppFrame`, `SgAmbientLight`                        |
+| Navigation & commands | `SgNavRail`, `SgDock`, `SgToolbar`, `SgCommandPalette`, `SgContextMenu`, `SgStepper`, `SgBrand`, `SgSpaceButton`, `SgKbd` |
+| Page structure        | `SgPageHeader`, `SgSectionHeader`, `SgEmptyState`                                                                         |
+| Feedback & status     | `SgAlert`, `SgMark`, `SgFact`, `SgTimeline`                                                                               |
+| Data display          | `SgStat`, `SgDescriptionList`, `SgCodeBlock`, `SgIconChip`, `SgFlow`, `SgDiagram`                                         |
+| Forms                 | `SgField` (wired to native or PrimeVue controls)                                                                          |
+| Motion                | `SgPresence`, `SgStagger`, `SgReveal`, `SgAnimatedNumber`, `SgAnimatedText`                                               |
+| Charts (`/charts`)    | `SgLineChart`, `SgSparkline`, `SgDonutChart`, `SgProgressRing`, `SgBarChart`                                              |
+| AI (`/ai`)            | `SgChatContainer`, `SgChatMessage`, `SgPromptInput`, `SgToolCall`, `SgTokenUsage`                                         |
+| Effects (`/effects`)  | `SgAurora`, `SgParticleField`, `SgSpotlight`, `SgGlowBorder`, `SgShimmerText`                                             |
 
 Dressed PrimeVue controls in the public catalog: accordion, autocomplete, avatar, breadcrumb, button,
 buttongroup, checkbox, datatable, datepicker, dialog, drawer, fileupload, iconfield, inputicon, inputnumber,
@@ -158,6 +159,53 @@ inputotp, inputtext, menu, message, multiselect, paginator, password, popover, p
 select, selectbutton, skeleton, slider, splitbutton, tabs, tag, textarea, timeline, toast, togglebutton,
 toggleswitch, tooltip and the `v-tooltip` directive (see
 [PrimeVue controls](#primevue-controls-and-content-security-policy)).
+
+## Glass, motion, effects, charts and AI
+
+```vue
+<script setup lang="ts">
+import { SgCard, SgReveal, SgSurface } from '@unas-ui/core'
+import { SgLineChart } from '@unas-ui/core/charts'
+import { SgPromptInput } from '@unas-ui/core/ai'
+import { SgAurora } from '@unas-ui/core/effects'
+</script>
+
+<template>
+  <section class="hero">
+    <SgAurora />
+    <SgReveal>
+      <SgCard material="frosted" title="Traffic" eyebrow="Last 7 days">
+        <SgLineChart
+          label="Requests per day"
+          :labels="days"
+          :series="[{ name: 'Requests', values }]"
+          area
+        />
+      </SgCard>
+    </SgReveal>
+    <SgSurface material="smoked" :depth="5" reactive>
+      <SgPromptInput v-model="prompt" @submit="send" />
+    </SgSurface>
+  </section>
+</template>
+```
+
+- **Materials:** choose by role — `soft` (cards, navigation), `frosted` (menus, overlays), `crystal` (hero
+  accents), `smoked` (dark islands), `solid` (tables, reading). Rim and sheen are a documented lighting
+  approximation, not an optical simulation. Every material is opaque under reduced transparency.
+- **Motion profiles:** `useSoftGlass().choices.motionProfile = 'expressive'`. Springs:
+  `transition: translate var(--spring-gentle-duration) var(--spring-gentle)` or
+  `animate(el, frames, { spring: 'bouncy' })`.
+- **Effects** are decorative and opt-in: they pause off-screen and in hidden tabs and freeze under reduced motion.
+- **Charts** have no dependency, render a data table for assistive technologies and are keyboard explorable.
+- **AI components** are provider-agnostic: they render what you pass and emit `submit` / `stop` / `select`.
+
+Explore everything in Storybook: **Showcases → Home**, **Labs → Glass Lab** and **Labs → Motion Lab**.
+
+## Building with AI agents
+
+Point your coding agent at `node_modules/@unas-ui/core/llms.txt` and `AGENTS.md`. They are generated from the
+sources (`npm run metadata`) and verified in CI (`npm run metadata:check`), so they never drift from the API.
 
 ## Runtime, themes and preferences
 
@@ -275,15 +323,20 @@ dependency is pinned to `4.5.5`; any upgrade requires re-validating `primevue-cs
 
 ## Public exports
 
-| Export                     | Contents                                                                                                                                                                                                                                                                           |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@unas-ui/core`            | `Sg*` components, `useSoftGlass`, `DEFAULT_LABELS`, `UNAS_UI_VERSION`, `displayedFactStatus`, and types (`NavGroup`, `NavItem`, `FactStatus`, `MarkKind`, `AmbianceName`, `ThemeMode`, `PreferenceMode`, `SoftGlassView`, `SoftGlassChoices`, `UnasLabels`, `UnasLabelOverrides`). |
-| `@unas-ui/core/host`       | `createSoftGlass`, `THEME_STORAGE_KEY`, `SoftGlass`, `SoftGlassOptions` (host installation only).                                                                                                                                                                                  |
-| `@unas-ui/core/style.css`  | Bundled fonts, tokens, base styles and generated PrimeVue theme.                                                                                                                                                                                                                   |
-| `@unas-ui/core/tokens.css` | Standalone token sheet (light, dark and preference overrides).                                                                                                                                                                                                                     |
-| `@unas-ui/core/base.css`   | Standalone base styles and utility classes.                                                                                                                                                                                                                                        |
-| `@unas-ui/core/catalog`    | `PRIMEVUE_COMPONENTS`, `PRIMEVUE_DIRECTIVES`.                                                                                                                                                                                                                                      |
-| `@unas-ui/core/contrast`   | WCAG contrast helpers.                                                                                                                                                                                                                                                             |
+| Export                                   | Contents                                                                                                                                                                                                                                                                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@unas-ui/core`                          | `Sg*` components, `useSoftGlass`, `DEFAULT_LABELS`, `UNAS_UI_VERSION`, `displayedFactStatus`, and types (`NavGroup`, `NavItem`, `FactStatus`, `MarkKind`, `AmbianceName`, `ThemeMode`, `PreferenceMode`, `SoftGlassView`, `SoftGlassChoices`, `UnasLabels`, `UnasLabelOverrides`). |
+| `@unas-ui/core/charts`                   | Dependency-free SVG charts (`SgLineChart`, `SgSparkline`, `SgDonutChart`, `SgProgressRing`, `SgBarChart`) and geometry helpers.                                                                                                                                                    |
+| `@unas-ui/core/ai`                       | Provider-agnostic AI interface components and their types.                                                                                                                                                                                                                         |
+| `@unas-ui/core/effects`                  | Opt-in decorative effects and the pointer directives.                                                                                                                                                                                                                              |
+| `@unas-ui/core/glass.css` / `motion.css` | Standalone material and motion preset sheets (already included in `style.css`).                                                                                                                                                                                                    |
+| `@unas-ui/core/components.json`          | Generated machine-readable component catalogue.                                                                                                                                                                                                                                    |
+| `@unas-ui/core/host`                     | `createSoftGlass`, `THEME_STORAGE_KEY`, `SoftGlass`, `SoftGlassOptions` (host installation only).                                                                                                                                                                                  |
+| `@unas-ui/core/style.css`                | Bundled fonts, tokens, base styles and generated PrimeVue theme.                                                                                                                                                                                                                   |
+| `@unas-ui/core/tokens.css`               | Standalone token sheet (light, dark and preference overrides).                                                                                                                                                                                                                     |
+| `@unas-ui/core/base.css`                 | Standalone base styles and utility classes.                                                                                                                                                                                                                                        |
+| `@unas-ui/core/catalog`                  | `PRIMEVUE_COMPONENTS`, `PRIMEVUE_DIRECTIVES`.                                                                                                                                                                                                                                      |
+| `@unas-ui/core/contrast`                 | WCAG contrast helpers.                                                                                                                                                                                                                                                             |
 
 ## Right-to-left (RTL)
 
@@ -314,7 +367,8 @@ specifics and known limits.
 - Vue `^3.5.0`, PrimeVue `4.5.5`, TypeScript with `moduleResolution: "bundler"`.
 - Node.js `^22.18.0` or `>=24.12.0` for building and contributing.
 - Modern evergreen browsers (Chrome, Firefox, Safari). No Internet Explorer support.
-- Client-side rendering. Server-side rendering is not validated in 0.2.2.
+- Server-side rendering: the runtime and components are SSR-safe (unit-tested without a DOM); end-to-end
+  hydration of a Nuxt/Vue SSR application is not yet validated.
 - Icons: `lucide-vue-next` (ISC) is an installed dependency of the package.
 - Not included: routing, state management, forms validation, backend integrations, business logic.
 
@@ -341,13 +395,17 @@ npm ci
 npm run type-check
 npm run lint
 npm test
+npm run metadata:check   # generated llms.txt / components.json are current
 npm run build
-npm run smoke
+npm run budgets          # gzip size budgets per entry
+npm run smoke            # packed tarball installed in a fresh Vite app
+npm run build-storybook && npm run test:e2e
 ```
 
-The test suite covers components, the theme runtime, token contrast guardrails, generated PrimeVue CSS
-equality and label merging. CI runs formatting, lint, type-check, tests, library build, tarball generation and
-the consumer smoke test.
+Unit tests cover components, the runtime, motion physics, shared observers and pointer cleanup, material
+legibility (contrast with tints composited), token sync, SSR without a DOM, generated metadata and scoped-CSS
+guardrails. E2E runs axe (WCAG 2.2 AA) in light and dark, overflow checks from 320 to 1920 px and real-browser
+glass/motion checks. CI runs all of the above.
 
 ## Contributing and license
 

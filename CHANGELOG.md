@@ -4,6 +4,68 @@ All notable changes to Unas UI are documented in this file. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - Unreleased
+
+A major evolution: Unas UI becomes a glass-native, motion-first design system. Pre-1.0, so this is a **minor**
+release; the behavioural changes below are listed under _Changed_ and in the migration guide.
+
+### Added
+
+- **Unas Glass** (`glass.css`, included in `style.css`, also `@unas-ui/core/glass.css`): material system with
+  `soft` (historic), `frosted`, `crystal`, `smoked` (dark island) and `solid`; optical depth scale
+  `--depth-0…5` / `.sg-depth-*`; luminous rim and specular sheen lit by `--glass-light-angle` (a documented
+  lighting approximation, not an optical simulation); `reactive` pointer light, `liquid` light drift,
+  `interactive` lift and `grain` texture. `GLASS_MATERIALS` / `GLASS_DEPTHS` catalogue.
+- `SgSurface` props `depth`, `reactive`, `liquid`, `interactive`, `grain` and materials `soft | frosted |
+crystal | smoked | solid`. New `SgCard` (stretched-link navigation cards, actions, media, tilt).
+- **Unas Motion**: runtime motion profiles `static | subtle | expressive | immersive`
+  (`choices.motionProfile`, `motionProfile`, persisted, SSR-safe, reduced motion always resolves to `static`);
+  `--motion-scale`, `--motion-distance`, `--m-reveal`, `--m-stagger`; analytic spring solver
+  (`springEasing`, `springPosition`, `SPRINGS`) with `--spring-{snappy,gentle,bouncy,liquid}` CSS `linear()`
+  tokens and cubic fallbacks; `animate()`, `interrupt()`, `useFlip()`, `useReducedMotion()`,
+  `useMotionProfile()`, `useInView()`, `usePageVisible()`, `observeIntersection()`; directives
+  `v-glass-light`, `v-magnetic`, `v-tilt`; components `SgPresence`, `SgStagger`, `SgReveal`,
+  `SgAnimatedNumber`, `SgAnimatedText` with presets `fade, rise, sink, scale, blur, glass, slide`.
+- **Unas Effects** (`@unas-ui/core/effects`, opt-in): `SgAurora`, `SgParticleField`, `SgSpotlight`,
+  `SgGlowBorder`, `SgShimmerText` — paused off-screen and in hidden tabs, static under reduced motion.
+- **Unas Charts** (`@unas-ui/core/charts`, no dependency): `SgLineChart` (line/area, gaps, monotone
+  smoothing, tooltip, keyboard exploration, data table), `SgSparkline`, `SgDonutChart`, `SgProgressRing`,
+  plus `SgBarChart`; geometry helpers (`niceTicks`, `monotonePath`…).
+- **Unas AI** (`@unas-ui/core/ai`, provider-agnostic): `SgChatContainer`, `SgChatMessage`,
+  `SgPromptInput`, `SgToolCall`, `SgTokenUsage`.
+- Layout and navigation: `SgBentoGrid`, `SgBentoItem`, `SgDock`; data/flow components `SgFlow`, `SgDiagram`.
+- `SgStat` `trend` prop (direction independent of `deltaTone`).
+- **AI-native metadata**: `metadata/components.json` (exported as `@unas-ui/core/components.json`),
+  `llms.txt`, `llms-full.txt` generated from the sources; `AGENTS.md`; `npm run metadata` /
+  `metadata:check` (CI, release, `prepublishOnly`).
+- Foundations (earlier on this branch): 3-tier token architecture (primitives, semantic `--bg-* / --fg-* /
+--primary* / --border-* / --status-*`, component tokens), `contrast` preference and `sg-high-contrast`,
+  scoped `.unas-dark` / `[data-theme]` containers, density modes, `createBrandTheme()`, SSR-safe runtime,
+  composables (`useFocusTrap`, `useRovingTabindex`, `useDirection`, `useOverlayPosition`, `usePlatform`)
+  and a 51-control PrimeVue preset consuming semantic tokens.
+- Storybook: Glass Lab, Motion Lab, showcase home, AI Command Center, effects and charts galleries; new
+  E2E (axe light/dark, overflow, real-browser motion and glass checks) and consumer smoke coverage.
+
+### Changed
+
+- `SgSurface` with `material="glass" | "glass-strong" | "solid"` now renders the Unas Glass material layers
+  (`soft`, `frosted`, `solid`): visible rim light, sheen and depth shadow. Legacy classes stay on the element.
+- Duration tokens are expressions of the profile (`--m-base: calc(0.2s * var(--motion-scale))`); read them in
+  CSS, not by parsing `getComputedStyle` strings.
+- `SoftGlassView` gains `motionProfile`; `SoftGlassChoices` gains `motionProfile` (default `subtle`).
+- Glass & Materials and Motion documentation is generated from the live catalogue and solver.
+
+### Fixed
+
+- Scoped preference rules written as `:global(.x) .y` leaked onto `<html>` (reduced transparency repainted
+  the whole page, reduced motion removed root transitions) in `SgCodeBlock`, `SgContextMenu`, `SgDiagram`,
+  `SgSplitView`, `SgToolbar`; guarded by a test.
+- Material tokens resolved light values inside dark scopes: a solid surface inside smoked glass or a scoped
+  `.unas-dark` container rendered light-on-light.
+- Entrance animations never played above the fold (state revealed before the hidden state was painted).
+- Smoked glass secondary text contrast (3.86:1 → ≥ 4.5:1).
+- `SgStat` showed ▼ for increases with a negative tone; Storybook `storySort` was ignored; broken MDX tables.
+
 ## [0.2.2] - 2026-12-16
 
 ### Changed
@@ -127,6 +189,7 @@ All notable changes to Unas UI are documented in this file. The format follows
 - Forms pattern no longer overflows at 320 px.
 - Storybook preview no longer depends on the operating-system colour scheme for explicit themes.
 
+[0.3.0]: https://github.com/MariusDAMIEN/unas-ui/compare/v0.2.2...HEAD
 [0.2.2]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.2
 [0.2.1]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/MariusDAMIEN/unas-ui/releases/tag/v0.2.0

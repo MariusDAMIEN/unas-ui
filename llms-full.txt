@@ -1,4 +1,4 @@
-# Unas UI — full reference for agents (@unas-ui/core@0.2.2)
+# Unas UI — full reference for agents (@unas-ui/core@0.3.0)
 
 Generated from the sources by scripts/generate-metadata.mjs. Do not edit by hand.
 

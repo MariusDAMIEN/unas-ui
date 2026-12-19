@@ -1,0 +1,41 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import catalogue from '../../metadata/components.json'
+
+<Meta title="Getting Started/AI Agents" />
+
+# Building with AI agents
+
+Unas UI is designed to be used by coding agents (Claude Code, Codex, Antigravity…) without re-inventing
+components or writing thousands of lines of CSS — and without flooding their context.
+
+## Files for agents (shipped in the package)
+
+| File                       | Purpose                                                                                    |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| `llms.txt`                 | One line per component with its canonical import, plus materials and motion facts (~8 kB). |
+| `llms-full.txt`            | Every prop (type, default, description), event, slot and exposed member, plus the rules.   |
+| `metadata/components.json` | The same data as JSON (`@unas-ui/core/components.json`) for tools and custom agents.       |
+| `AGENTS.md`                | Composition, material, motion, accessibility and performance rules, with recipes.          |
+
+All are generated from the TypeScript sources by `npm run metadata` (vue-component-meta) and verified in CI by
+`npm run metadata:check`: they cannot drift from the real API. The catalogue currently describes
+**{catalogue.components.length} components**.
+
+## Recommended prompt
+
+<Source
+  language="md"
+  code={`Use Unas UI (@unas-ui/core). Read node_modules/@unas-ui/core/llms.txt first and
+node_modules/@unas-ui/core/AGENTS.md. Only open llms-full.txt sections for the components you use.
+Compose screens from Sg* components and the dressed PrimeVue controls; never hand-write glass,
+shadows or colours — use SgSurface/SgCard materials and the design tokens.`}
+/>
+
+## Keeping context small
+
+1. Start from `llms.txt` (component index) — enough to choose components.
+2. Load only the needed entries from `llms-full.txt` or query `components.json` by name.
+3. Follow the recipes in `AGENTS.md` (dashboard, AI workspace, settings, landing).
+
+An MCP server was evaluated and deferred: the static files already answer discovery queries with no runtime or
+network dependency.

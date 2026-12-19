@@ -19,31 +19,31 @@ Node.js `^22.18.0` or `>=24.12.0` is required when building or contributing to t
 
 ## Installing the current release
 
-> **Release status.** 0.2.1 is the current tagged release. Until the npm publication is announced,
+> **Release status.** 0.2.2 is the current tagged release. Until the npm publication is announced,
 > install from the GitHub release tarball corresponding to the tag.
 
-Install the exact version from the GitHub release tarball (for example the 0.2.1 release):
+Install the exact version from the GitHub release tarball (for example the 0.2.2 release):
 
 ```bash
 npm install vue@^3.5.0 primevue@4.5.5 \
-  https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
+  https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.2/unas-ui-core-0.2.2.tgz
 ```
 
 Or install directly from the repository tag:
 
 ```bash
-npm install vue@^3.5.0 primevue@4.5.5 github:MariusDAMIEN/unas-ui#v0.2.1
+npm install vue@^3.5.0 primevue@4.5.5 github:MariusDAMIEN/unas-ui#v0.2.2
 ```
 
 With pnpm or yarn:
 
 ```bash
-pnpm add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
-yarn add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.1/unas-ui-core-0.2.1.tgz
+pnpm add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.2/unas-ui-core-0.2.2.tgz
+yarn add vue@^3.5.0 primevue@4.5.5 https://github.com/MariusDAMIEN/unas-ui/releases/download/v0.2.2/unas-ui-core-0.2.2.tgz
 ```
 
 Once the npm publication is effective, `npm install @unas-ui/core` and
-`"@unas-ui/core": "^0.2.1"` become the standard distribution.
+`"@unas-ui/core": "^0.2.2"` become the standard distribution.
 
 ## Required imports
 
@@ -91,7 +91,8 @@ PrimeVue controls should import `@unas-ui/core/style.css`.
 ## Compatibility
 
 - Modern evergreen browsers: Chrome, Firefox and Safari.
-- Client-side rendering. Server-side rendering is not validated in 0.2.1.
+- Server-side rendering: the runtime and components are SSR-safe (unit-tested without a DOM); end-to-end
+  hydration of a Nuxt/Vue SSR application is not yet validated.
 - Icons use `lucide-vue-next`, which is installed as a dependency of the package.
 - Not included: routing, state management, form validation libraries, backend integrations or
   business logic.

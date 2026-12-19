@@ -1,6 +1,6 @@
 {
   "name": "@unas-ui/core",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Unas UI \u2014 Open source design system. Timeless design, built on Vue 3 and PrimeVue.",
   "license": "MIT",
   "type": "module",
@@ -79,6 +79,7 @@
   },
   "scripts": {
     "build": "vite build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/copy-css.mjs",
+    "budgets": "node scripts/check-budgets.mjs",
     "type-check": "vue-tsc -p tsconfig.json --noEmit",
     "lint": "eslint . --cache --max-warnings 0",
     "format": "prettier --write .",

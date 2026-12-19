@@ -1,7 +1,7 @@
 {
   "$schema": "https://unas-ui.damien.pw/components.schema.json",
   "name": "@unas-ui/core",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "foundations": {
     "materials": [
       {

@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Resources/Performance" />
+
+# Performance
+
+Rich visuals must not tax applications that do not use them. Measurements below were taken on the production
+build (`npm run build`, Vite 8, minified, `gzip -9`); nothing here is estimated.
+
+## Bundle sizes
+
+| File              | 0.2.2 baseline (raw / gzip) | 0.3.0 (raw / gzip) | Notes                                                    |
+| ----------------- | --------------------------- | ------------------ | -------------------------------------------------------- |
+| `index.js` (core) | 76.8 kB / 20.9 kB           | 97.5 kB / 27.2 kB  | Glass, motion, new core components. ESM, tree-shakeable. |
+| `effects.js`      | —                           | 8.9 kB / 3.2 kB    | Only when `@unas-ui/core/effects` is imported.           |
+| `charts.js`       | —                           | 17.2 kB / 5.4 kB   | Only when `@unas-ui/core/charts` is imported.            |
+| `ai.js`           | —                           | 13.1 kB / 4.6 kB   | Only when `@unas-ui/core/ai` is imported.                |
+| `style.css`       | 360.1 kB / 49.0 kB          | 401.6 kB / 57.6 kB | ≈ 80 % is the generated PrimeVue theme.                  |
+
+**Known limitation:** the package ships one stylesheet, so effects/charts/AI component CSS (a few kB gzip) is
+loaded even when those entries are not imported. Per-entry CSS is on the roadmap.
+
+## Budgets
+
+| Module          | Budget (gzip JS) | Status  |
+| --------------- | ---------------- | ------- |
+| Core `index.js` | ≤ 30 kB          | 27.2 kB |
+| `effects.js`    | ≤ 5 kB           | 3.2 kB  |
+| `charts.js`     | ≤ 8 kB           | 5.4 kB  |
+| `ai.js`         | ≤ 6 kB           | 4.6 kB  |
+
+## Runtime contracts (tested)
+
+- **Pointer effects** (`reactive`, `v-tilt`, `v-magnetic`, spotlight, dock): one passive listener per element,
+  coalesced into one `requestAnimationFrame` write per frame; bounding boxes read on enter, not on move; no
+  listener on touch devices or under the static profile; removed on unmount (unit-tested).
+- **Observers:** one pooled `IntersectionObserver` per option set and one `visibilitychange` listener for the
+  whole app, released with the last subscriber (unit-tested).
+- **Canvas** (`SgParticleField`): loop runs only while visible, in a visible tab and with motion allowed; DPR
+  capped at 2; count scaled by area and profile; no per-frame allocation; full cleanup (unit-tested).
+- **CSS effects** (aurora, glow border, liquid glass): transform/registered-property animations, paused
+  off-screen with `animation-play-state`, removed under reduced motion.
+- **Charts:** SVG with no dependency; entrance animation is a single CSS transition.
+- **Glass:** `backdrop-filter` is the main GPU cost. `solid` has none; prefer it for large reading surfaces.
+
+## Not yet measured
+
+FPS, frame times, long tasks, CPU and memory on reference mobile devices are not part of this release's
+evidence. Treat the 60 FPS target as a design goal until those measurements are published.

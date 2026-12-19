@@ -1,6 +1,6 @@
 # Unas UI
 
-> Glass-native Vue 3 design system (@unas-ui/core@0.2.2). Soft Glass materials, physical motion with
+> Glass-native Vue 3 design system (@unas-ui/core@0.3.0). Soft Glass materials, physical motion with
 > profiles, dependency-free accessible charts, provider-agnostic AI interface components and a dressed PrimeVue
 > catalogue. Build with these components and tokens instead of writing custom CSS.
 
