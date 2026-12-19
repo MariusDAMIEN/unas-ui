@@ -1,53 +1,146 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import { SPRINGS, springEasing, MOTION_SCALE, MOTION_DISTANCE_SCALE } from '@unas-ui/core'
 import * as Stories from './Motion.stories'
 
 <Meta of={Stories} />
 
 # Motion
 
-Motion is subtle and purposeful: short durations, natural ease-out curves and a spring for the
-active navigation pill.
+Unas Motion makes animation a foundation: one **profile** decides how much things move, one set of physical
+**springs** decides how they move, and every primitive — CSS transitions, Vue transitions, WAAPI, SVG, canvas —
+asks the same question before moving: _is motion allowed?_
 
-## Duration tokens
+## Motion profiles
 
-| Token         | Value   | Usage                                       |
-| ------------- | ------- | ------------------------------------------- |
-| `--m-fast`    | `0.14s` | Hover and small state changes.              |
-| `--m-base`    | `0.22s` | Surface fades and bar transitions.          |
-| `--m-slow`    | `0.32s` | Active pill, drawer and page transitions.   |
-| `--m-pv`      | `0.18s` | PrimeVue control transitions.               |
-| `--m-ambient` | `0.7s`  | Ambient light cross-fade (decorative only). |
+```ts
+const glass = useSoftGlass()
+glass.choices.motionProfile = 'expressive' // persisted like theme and density
+glass.motionProfile.value // effective profile — 'static' whenever reduced motion applies
+```
 
-## Easing tokens
+<table>
+  <thead>
+    <tr>
+      <th>Profile</th>
+      <th>Duration × (`--motion-scale`)</th>
+      <th>Amplitude × (`--motion-distance-scale`)</th>
+      <th>Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    {[
+      ['static', 'Animations off. Forced by reduced motion.'],
+      ['subtle', 'Default. Discreet micro-interactions for daily business use.'],
+      ['expressive', 'Longer, more visible transitions for product marketing and onboarding.'],
+      ['immersive', 'Showcases and creative experiences.'],
+    ].map(([p, use]) => (
+      <tr key={p}>
+        <td>
+          <code>{p}</code>
+        </td>
+        <td>{MOTION_SCALE[p]}</td>
+        <td>{MOTION_DISTANCE_SCALE[p]}</td>
+        <td>{use}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
-| Token           | Value                              | Usage               |
-| --------------- | ---------------------------------- | ------------------- |
-| `--ease`        | `cubic-bezier(0.25, 0.8, 0.25, 1)` | Standard ease-out.  |
-| `--ease-in`     | `cubic-bezier(0.4, 0, 1, 1)`       | Exit and collapse.  |
-| `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)`   | Symmetric movement. |
-| `--spring`      | `cubic-bezier(0.3, 1.25, 0.4, 1)`  | Active pill spring. |
+Every duration token is `calc(<base> * var(--motion-scale))`, so existing components follow the profile with no
+change. The runtime mirrors the effective profile on `<html>` as `sg-motion-<profile>`.
 
-## Shared keyframes
+## Duration tokens (at `subtle`)
 
-| Keyframe  | Description                                                   |
-| --------- | ------------------------------------------------------------- |
-| `sg-fade` | Opacity fade used by surfaces, tooltips and scrims.           |
-| `sg-rise` | Fade combined with a 6 px rise and slight scale for overlays. |
+| Token         | Base    | Usage                                  |
+| ------------- | ------- | -------------------------------------- |
+| `--m-instant` | `0.08s` | Press feedback.                        |
+| `--m-fast`    | `0.14s` | Hover and small state changes.         |
+| `--m-pv`      | `0.16s` | PrimeVue control transitions.          |
+| `--m-base`    | `0.2s`  | Surface fades, leaves.                 |
+| `--m-slow`    | `0.3s`  | Drawers, active pills, highlights.     |
+| `--m-reveal`  | `0.56s` | Scroll reveals, entrances.             |
+| `--m-ambient` | `0.7s`  | Ambient light cross-fade (decorative). |
+| `--m-stagger` | `45ms`  | Delay between list items.              |
 
-## Live demonstration
+## Springs
+
+Springs are solved analytically (damped harmonic oscillator) and sampled into a CSS `linear()` easing plus the
+duration needed to settle. They run natively in CSS and in the Web Animations API — no animation engine, no
+per-frame JavaScript. Values below are computed live by the solver.
+
+<table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Stiffness</th>
+      <th>Damping</th>
+      <th>Settle</th>
+      <th>Overshoot</th>
+      <th>Damping ratio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {Object.entries(SPRINGS).map(([name, config]) => {
+      const e = springEasing(config)
+      return (
+        <tr key={name}>
+          <td>
+            <code>--spring-{name}</code>
+          </td>
+          <td>{config.stiffness}</td>
+          <td>{config.damping}</td>
+          <td>{e.duration} ms</td>
+          <td>{Math.round(e.overshoot * 100)} %</td>
+          <td>{e.dampingRatio.toFixed(2)}</td>
+        </tr>
+      )
+    })}
+  </tbody>
+</table>
+
+```css
+.panel {
+  transition: translate var(--spring-gentle-duration) var(--spring-gentle);
+}
+```
+
+```ts
+import { animate } from '@unas-ui/core'
+animate(el, [{ scale: 0.92 }, { scale: 1 }], { spring: 'bouncy' })
+animate(el, frames, { spring: { stiffness: 300, damping: 20 } })
+```
+
+Browsers without `linear()` get a cubic approximation. Limitation: a `linear()` spring is time-based; it does
+not carry velocity across interruptions like a per-frame integrator. `interrupt(animation)` commits the current
+position so a new animation starts exactly where the element is.
+
+## Primitives
+
+| API                                     | Purpose                                                                            |
+| --------------------------------------- | ---------------------------------------------------------------------------------- |
+| `SgPresence`                            | Enter/leave for one element. Presets: fade, rise, sink, scale, blur, glass, slide. |
+| `SgStagger`                             | Animated list: cascading entrances and FLIP moves (TransitionGroup).               |
+| `SgReveal`                              | Reveal on scroll (pooled IntersectionObserver); `stagger`, `repeat`, `delay`.      |
+| `SgAnimatedNumber`                      | Locale-formatted tween; assistive technologies read only the final value.          |
+| `SgAnimatedText`                        | Word or character reveal; the sentence is exposed once to screen readers.          |
+| `animate()` / `interrupt()`             | Profile-aware WAAPI; cancelled automatically when the component unmounts.          |
+| `useFlip()`                             | Layout and shared-element transitions by `data-flip-id`.                           |
+| `useReducedMotion()`                    | Reactive "do not animate" flag for custom code (canvas, WebGL, SVG).               |
+| `v-magnetic`, `v-tilt`, `v-glass-light` | Pointer interactions: fine pointers only, rAF-coalesced, cleaned up.               |
 
 <Canvas of={Stories.Live} />
 
+Experiment with every spring, profile and preset in **Labs → Motion Lab**.
+
 ## Reduced motion
 
-When `prefers-reduced-motion: reduce` matches or the user forces reduced motion through
-`choices.motion = 'reduce'`, the runtime adds `sg-reduce-motion` to `<html>`. Duration tokens
-become `0s`, and a global rule neutralizes remaining animations, transitions and smooth scrolling,
-including PrimeVue controls.
+`prefers-reduced-motion: reduce` or `choices.motion = 'reduce'` resolves the profile to `static`: durations become
+`0s`, springs collapse, canvas effects draw a single still frame, the dock stops magnifying and pointer
+directives become inert. **No content ever waits for an animation**: reveals only hide content after mount, when
+motion is allowed, and the hidden state is never rendered on the server.
 
 ## Best practices
 
-- Animate opacity and transforms rather than layout properties.
-- Never delay access to content or focus with motion.
-- Always respect reduced motion; avoid JavaScript animations that ignore CSS durations.
-- Keep durations at or below 320 ms for UI transitions.
+- Animate `transform`/`translate`/`scale` and `opacity`; never layout properties in loops.
+- Use the profile instead of custom durations; choose `subtle` for applications.
+- Animations must be interruptible: prefer CSS transitions and `interrupt()` over chained timeouts.
