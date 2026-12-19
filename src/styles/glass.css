@@ -1,0 +1,468 @@
+/*
+ * Unas Glass — material system.
+ *
+ * A material is rendered by ONE rule (`.sg-mat`) reading private `--_*` properties. Each material modifier only
+ * assigns those properties from public tokens, so every material automatically supports light/dark, reduced
+ * transparency, high contrast, forced colours and the optical depth scale.
+ *
+ * Layers (back to front):
+ *   1. background  — diagonal specular sheen (light direction) over the material tint;
+ *   2. backdrop    — blur + saturation + brightness of what is behind (the "frost");
+ *   3. ::before    — luminous rim: a 1 px gradient ring brighter on the side facing the light. With `reactive`,
+ *                    the rim also catches the pointer. This is the *simulated* edge refraction: a lighting
+ *                    approximation, not an optical simulation;
+ *   4. ::after     — reactive specular highlight following the pointer (opt-in, `--glass-hover` driven);
+ *   5. content     — always above the decorative layers (`isolation: isolate` + `z-index: -1` layers).
+ *
+ * Cost model: blur is the only GPU-heavy property. `solid` has none; `crystal` uses a light blur; `liquid`
+ * animates one registered angle and is paused by the static motion profile and reduced motion.
+ */
+
+@property --glass-flow {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  /* Global light: direction of the specular sheen and rim catch-light (top-left by default). */
+  --glass-light-angle: 155deg;
+  --glass-light-color: 255 255 255;
+
+  /* Soft — the historic Unas material: warm ivory frost. */
+  --glass-soft-tint: #f9f8f4a6;
+  --glass-soft-blur: var(--sg-blur, 24px);
+  --glass-soft-saturate: var(--sg-saturate, 165%);
+  --glass-soft-brightness: 1.02;
+  --glass-soft-sheen: 0.5;
+  --glass-soft-rim: 0.95;
+  --glass-soft-rim-shade: 0.18;
+  --glass-soft-edge: var(--rule);
+
+  /* Frosted — heavier diffusion, more opaque: menus, drawers, dense overlays. */
+  --glass-frosted-tint: #f6f5f0d1;
+  --glass-frosted-blur: 36px;
+  --glass-frosted-saturate: 140%;
+  --glass-frosted-brightness: 1.03;
+  --glass-frosted-sheen: 0.38;
+  --glass-frosted-rim: 0.9;
+  --glass-frosted-rim-shade: 0.14;
+  --glass-frosted-edge: var(--rule);
+
+  /* Crystal — clear and luminous: hero tiles, floating accents over rich backgrounds. */
+  --glass-crystal-tint: #ffffff38;
+  --glass-crystal-blur: 12px;
+  --glass-crystal-saturate: 185%;
+  --glass-crystal-brightness: 1.06;
+  --glass-crystal-sheen: 0.72;
+  --glass-crystal-rim: 1;
+  --glass-crystal-rim-shade: 0.26;
+  --glass-crystal-edge: #ffffff73;
+
+  /* Smoked — deep, tinted: a dark island inside light interfaces (player bars, HUDs, command surfaces). */
+  --glass-smoked-tint: #171d1ac7;
+  --glass-smoked-blur: 28px;
+  --glass-smoked-saturate: 125%;
+  --glass-smoked-brightness: 0.86;
+  --glass-smoked-sheen: 0.16;
+  --glass-smoked-rim: 0.34;
+  --glass-smoked-rim-shade: 0.06;
+  --glass-smoked-edge: #ffffff1f;
+
+  /* Solid — opaque alternative that keeps the rim and depth language (dense data, reading). */
+  --glass-solid-tint: var(--sg-solid);
+  --glass-solid-blur: 0px;
+  --glass-solid-saturate: 100%;
+  --glass-solid-brightness: 1;
+  --glass-solid-sheen: 0.22;
+  --glass-solid-rim: 0.8;
+  --glass-solid-rim-shade: 0.08;
+  --glass-solid-edge: var(--rule-soft);
+
+  /* Optical depth: canvas (0) → container → card → panel/navigation → menu/popover → dialog/floating (5). */
+  --depth-0: none;
+  --depth-1: 0 1px 2px #1d26210a;
+  --depth-2: 0 1px 2px #1d26210d, 0 8px 24px -12px #1d26211f;
+  --depth-3: 0 2px 4px #1d26210f, 0 14px 34px -14px #1d26212e;
+  --depth-4: 0 4px 12px -2px #1d262114, 0 22px 48px -16px #1d262138;
+  --depth-5: 0 8px 20px -4px #1d26211c, 0 36px 80px -24px #1d262147;
+
+  /* Reactive light strength (pointer specular) and liquid flow period. */
+  --glass-glow: 0.55;
+  --glass-flow-period: 14s;
+  --glass-grain-opacity: 0.06;
+}
+
+:root.unas-dark,
+.unas-dark,
+[data-theme='dark']:not(:root) {
+  /* Re-declared so they resolve against the dark scope (a var() in a custom property is resolved where the
+     property is declared, so :root values would otherwise leak into scoped dark containers). */
+  --glass-soft-edge: var(--rule);
+  --glass-frosted-edge: var(--rule);
+  --glass-solid-tint: var(--sg-solid);
+  --glass-solid-edge: var(--rule-soft);
+  --glass-light-color: 255 255 255;
+  --glass-soft-tint: #1d2320ad;
+  --glass-soft-sheen: 0.09;
+  --glass-soft-rim: 0.2;
+  --glass-soft-rim-shade: 0.04;
+  --glass-frosted-tint: #1c2320d9;
+  --glass-frosted-sheen: 0.07;
+  --glass-frosted-rim: 0.17;
+  --glass-frosted-rim-shade: 0.03;
+  --glass-crystal-tint: #ffffff0f;
+  --glass-crystal-sheen: 0.14;
+  --glass-crystal-rim: 0.32;
+  --glass-crystal-rim-shade: 0.05;
+  --glass-crystal-edge: #ffffff24;
+  --glass-smoked-tint: #070a09a6;
+  --glass-smoked-brightness: 0.78;
+  --glass-smoked-sheen: 0.06;
+  --glass-smoked-rim: 0.16;
+  --glass-solid-sheen: 0.05;
+  --glass-solid-rim: 0.12;
+  --glass-solid-rim-shade: 0.02;
+  --glass-glow: 0.16;
+
+  --depth-1: 0 1px 2px #00000045;
+  --depth-2: 0 1px 2px #00000045, 0 12px 30px -12px #0000007a;
+  --depth-3: 0 2px 6px #0000004d, 0 18px 40px -14px #00000088;
+  --depth-4: 0 4px 12px #00000055, 0 24px 56px -16px #00000099;
+  --depth-5: 0 10px 24px #00000066, 0 40px 90px -24px #000000b3;
+}
+
+/*
+ * Smoked glass is a dark island. It receives every dark semantic role from tokens.css (it is part of the scoped
+ * dark selector), raises --ink-3 for legibility over light backgrounds, and gives nested surfaces their dark
+ * material values so a solid or soft surface inside smoked glass stays legible.
+ */
+.sg-mat--smoked {
+  --ink: #eceee9;
+  --ink-2: #c5ccc7;
+  --ink-3: #b5beb8;
+  --focus-ring: #a9c2b5;
+  --glass-soft-tint: #1d2320ad;
+  --glass-soft-edge: var(--rule);
+  --glass-soft-sheen: 0.09;
+  --glass-soft-rim: 0.2;
+  --glass-frosted-tint: #1c2320d9;
+  --glass-frosted-edge: var(--rule);
+  --glass-frosted-sheen: 0.07;
+  --glass-frosted-rim: 0.17;
+  --glass-crystal-tint: #ffffff0f;
+  --glass-crystal-edge: #ffffff24;
+  --glass-crystal-sheen: 0.14;
+  --glass-crystal-rim: 0.32;
+  --glass-solid-tint: var(--sg-solid);
+  --glass-solid-edge: var(--rule-soft);
+  --glass-solid-sheen: 0.05;
+  --glass-solid-rim: 0.12;
+  --glass-glow: 0.16;
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+ * Rendering rule
+ * -------------------------------------------------------------------------- */
+
+.sg-mat {
+  --_tint: var(--glass-soft-tint);
+  --_blur: var(--glass-soft-blur);
+  --_saturate: var(--glass-soft-saturate);
+  --_brightness: var(--glass-soft-brightness);
+  --_sheen: var(--glass-soft-sheen);
+  --_rim: var(--glass-soft-rim);
+  --_rim-shade: var(--glass-soft-rim-shade);
+  --_edge: var(--glass-soft-edge);
+  --_shadow: var(--depth-2);
+  --_angle: var(--glass-light-angle);
+
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      var(--_angle),
+      rgb(var(--glass-light-color) / calc(var(--_sheen) * 0.9)) 0%,
+      rgb(var(--glass-light-color) / calc(var(--_sheen) * 0.25)) 28%,
+      transparent 56%
+    ),
+    linear-gradient(var(--_tint), var(--_tint));
+  -webkit-backdrop-filter: blur(var(--_blur)) saturate(var(--_saturate))
+    brightness(var(--_brightness));
+  backdrop-filter: blur(var(--_blur)) saturate(var(--_saturate)) brightness(var(--_brightness));
+  box-shadow:
+    inset 0 0 0 1px var(--_edge),
+    var(--_shadow);
+  transition:
+    box-shadow var(--m-base) var(--ease),
+    background-color var(--m-base) var(--ease),
+    translate var(--m-base) var(--ease),
+    scale var(--m-fast) var(--ease);
+}
+
+/* Luminous rim: a gradient ring masked to 1 px, brighter on the lit side, faint on the opposite edge. */
+.sg-mat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--_angle),
+    rgb(var(--glass-light-color) / var(--_rim)) 0%,
+    rgb(var(--glass-light-color) / calc(var(--_rim) * 0.35)) 22%,
+    rgb(var(--glass-light-color) / 0) 50%,
+    rgb(var(--glass-light-color) / var(--_rim-shade)) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* Reactive specular highlight — inert until a pointer (or keyboard focus) is on the surface. */
+.sg-mat::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--glass-px, 50%) var(--glass-py, 0%),
+    rgb(var(--glass-light-color) / var(--glass-glow)) 0%,
+    rgb(var(--glass-light-color) / calc(var(--glass-glow) * 0.25)) 22%,
+    transparent 52%
+  );
+  opacity: 0;
+  transition: opacity var(--m-slow) var(--ease);
+  pointer-events: none;
+}
+
+.sg-mat--reactive::after {
+  opacity: var(--glass-hover, 0);
+}
+
+.sg-mat--reactive:focus-within::after {
+  opacity: max(var(--glass-hover, 0), 0.6);
+}
+
+/* Rim catches the pointer: a second ring layer centred on the pointer. */
+.sg-mat--reactive::before {
+  background:
+    radial-gradient(
+      circle at var(--glass-px, 50%) var(--glass-py, 0%),
+      rgb(var(--glass-light-color) / calc(var(--_rim) * var(--glass-hover, 0))) 0%,
+      transparent 40%
+    ),
+    linear-gradient(
+      var(--_angle),
+      rgb(var(--glass-light-color) / var(--_rim)) 0%,
+      rgb(var(--glass-light-color) / calc(var(--_rim) * 0.35)) 22%,
+      rgb(var(--glass-light-color) / 0) 50%,
+      rgb(var(--glass-light-color) / var(--_rim-shade)) 100%
+    );
+}
+
+/* --------------------------------------------------------------------------
+ * Materials
+ * -------------------------------------------------------------------------- */
+
+.sg-mat--frosted {
+  --_tint: var(--glass-frosted-tint);
+  --_blur: var(--glass-frosted-blur);
+  --_saturate: var(--glass-frosted-saturate);
+  --_brightness: var(--glass-frosted-brightness);
+  --_sheen: var(--glass-frosted-sheen);
+  --_rim: var(--glass-frosted-rim);
+  --_rim-shade: var(--glass-frosted-rim-shade);
+  --_edge: var(--glass-frosted-edge);
+}
+
+.sg-mat--crystal {
+  --_tint: var(--glass-crystal-tint);
+  --_blur: var(--glass-crystal-blur);
+  --_saturate: var(--glass-crystal-saturate);
+  --_brightness: var(--glass-crystal-brightness);
+  --_sheen: var(--glass-crystal-sheen);
+  --_rim: var(--glass-crystal-rim);
+  --_rim-shade: var(--glass-crystal-rim-shade);
+  --_edge: var(--glass-crystal-edge);
+}
+
+.sg-mat--smoked {
+  --_tint: var(--glass-smoked-tint);
+  --_blur: var(--glass-smoked-blur);
+  --_saturate: var(--glass-smoked-saturate);
+  --_brightness: var(--glass-smoked-brightness);
+  --_sheen: var(--glass-smoked-sheen);
+  --_rim: var(--glass-smoked-rim);
+  --_rim-shade: var(--glass-smoked-rim-shade);
+  --_edge: var(--glass-smoked-edge);
+}
+
+.sg-mat--solid {
+  --_tint: var(--glass-solid-tint);
+  --_blur: var(--glass-solid-blur);
+  --_saturate: var(--glass-solid-saturate);
+  --_brightness: var(--glass-solid-brightness);
+  --_sheen: var(--glass-solid-sheen);
+  --_rim: var(--glass-solid-rim);
+  --_rim-shade: var(--glass-solid-rim-shade);
+  --_edge: var(--glass-solid-edge);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Optical depth */
+.sg-depth-0 {
+  --_shadow: var(--depth-0);
+}
+.sg-depth-1 {
+  --_shadow: var(--depth-1);
+}
+.sg-depth-2 {
+  --_shadow: var(--depth-2);
+}
+.sg-depth-3 {
+  --_shadow: var(--depth-3);
+}
+.sg-depth-4 {
+  --_shadow: var(--depth-4);
+}
+.sg-depth-5 {
+  --_shadow: var(--depth-5);
+}
+
+/* Interactive surfaces lift one depth step on hover and settle on press. */
+.sg-mat--interactive {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .sg-mat--interactive:hover {
+    --_shadow: var(--depth-4);
+    translate: 0 calc(-1px * var(--motion-distance-scale, 1));
+  }
+}
+
+.sg-mat--interactive:active {
+  scale: 0.995;
+  translate: 0 0;
+}
+
+.sg-mat--interactive:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Liquid: the light direction drifts slowly, like light moving through a fluid lens. */
+.sg-mat--liquid {
+  --_angle: calc(var(--glass-light-angle) + var(--glass-flow));
+  animation: sg-glass-flow var(--glass-flow-period) var(--ease-in-out) infinite alternate;
+}
+
+@keyframes sg-glass-flow {
+  from {
+    --glass-flow: -18deg;
+  }
+  to {
+    --glass-flow: 22deg;
+  }
+}
+
+/* Grain: fine mineral texture (data: URI — requires `img-src data:` under CSP; silently absent otherwise). */
+.sg-mat--grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(
+      var(--_angle),
+      rgb(var(--glass-light-color) / calc(var(--_sheen) * 0.9)) 0%,
+      rgb(var(--glass-light-color) / calc(var(--_sheen) * 0.25)) 28%,
+      transparent 56%
+    ),
+    linear-gradient(var(--_tint), var(--_tint));
+  background-blend-mode: soft-light, normal, normal;
+}
+
+/* --------------------------------------------------------------------------
+ * Preferences and fallbacks
+ * -------------------------------------------------------------------------- */
+
+:root.sg-motion-static .sg-mat--liquid,
+:root.sg-reduce-motion .sg-mat--liquid {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.sg-motion-forced) .sg-mat--liquid {
+    animation: none;
+  }
+}
+
+/* Reduced transparency: every material becomes opaque; smoked stays a dark (opaque) island. */
+:root.sg-reduce-transparency .sg-mat {
+  --_tint: var(--sg-solid);
+  --_sheen: 0;
+}
+
+:root.sg-reduce-transparency .sg-mat--smoked {
+  --_tint: #1f2723;
+}
+
+:root.sg-reduce-transparency .sg-mat::after {
+  display: none;
+}
+
+/* High contrast: no decorative light, strong edges. */
+:root.sg-high-contrast .sg-mat,
+.sg-high-contrast .sg-mat {
+  --_sheen: 0;
+  --_edge: var(--rule);
+}
+
+@media (prefers-contrast: more) {
+  :root:not(.sg-contrast-normal) .sg-mat {
+    --_sheen: 0;
+    --_edge: var(--rule);
+  }
+}
+
+/* Browsers without backdrop-filter: raise opacity so text keeps its contrast. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sg-mat {
+    --_tint: var(--sg-glass-strong);
+  }
+  .sg-mat--smoked {
+    --_tint: #1f2723f2;
+  }
+}
+
+@media (forced-colors: active) {
+  .sg-mat {
+    border: 1px solid CanvasText;
+  }
+  .sg-mat::before,
+  .sg-mat::after {
+    display: none;
+  }
+}
+
+@media print {
+  .sg-mat {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border: 1px solid #c6cfca;
+  }
+  .sg-mat::before,
+  .sg-mat::after {
+    display: none;
+  }
+}

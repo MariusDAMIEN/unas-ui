@@ -12,6 +12,7 @@ import SelectButton from 'primevue/selectbutton'
 import { Bell, ListChecks, Plus, Search, Thermometer, Users, Zap } from 'lucide-vue-next'
 import {
   SgEmptyState,
+  SgBarChart,
   SgFact,
   SgIconChip,
   SgMark,
@@ -52,13 +53,12 @@ const charts: Record<string, { label: string; value: number }[]> = {
 }
 
 const chart = computed(() => charts[range.value] ?? charts.Week!)
-const chartMax = computed(() => Math.max(...chart.value.map((point) => point.value)))
 const chartTotal = computed(() => chart.value.reduce((sum, point) => sum + point.value, 0))
-const chartSummary = computed(
-  () =>
-    `Consumption for ${range.value.toLowerCase()}: ${chart.value
-      .map((point) => `${point.label} ${point.value.toLocaleString('en-US')} kWh`)
-      .join(', ')}.`,
+const chartPoints = computed(() =>
+  chart.value.map((point) => ({
+    ...point,
+    displayValue: point.value.toLocaleString('en-US'),
+  })),
 )
 
 interface Activity {
@@ -239,7 +239,7 @@ function clearFilters() {
         <div class="stat-item">
           <SgIconChip :size="32" tone="strong"><Zap :size="15" :stroke-width="1.6" /></SgIconChip>
           <SgStat
-            label="Monthly consumption"
+            :label="`${range} consumption`"
             :value="chartTotal.toLocaleString('en-US')"
             unit="kWh"
             delta="4.2%"
@@ -281,22 +281,13 @@ function clearFilters() {
           title="Consumption"
           :description="`${chartTotal.toLocaleString('en-US')} kWh over the selected ${range.toLowerCase()}`"
         />
-        <figure class="chart-figure">
-          <div class="chart" role="img" :aria-label="chartSummary">
-            <div v-for="point in chart" :key="point.label" class="bar-col">
-              <span class="bar-value sg-numeric">{{ point.value }}</span>
-              <span
-                class="bar"
-                :style="{ height: `${Math.max(6, Math.round((point.value / chartMax) * 100))}%` }"
-              />
-              <span class="bar-label">{{ point.label }}</span>
-            </div>
-          </div>
-          <figcaption class="sg-caption chart-caption">
-            Values in kWh. Data is illustrative; the chart exposes a text summary to assistive
-            technologies.
-          </figcaption>
-        </figure>
+        <SgBarChart
+          :points="chartPoints"
+          :label="`Energy consumption for ${range.toLowerCase()}`"
+          unit="kWh"
+        >
+          Energy usage in kWh · {{ range }} view
+        </SgBarChart>
       </SgSurface>
 
       <SgSurface material="solid" as="section" class="card">
@@ -416,12 +407,12 @@ function clearFilters() {
   gap: var(--s3);
   min-width: 0;
   padding: 0 var(--s4);
-  border-left: 1px solid var(--rule-soft);
+  border-inline-start: 1px solid var(--rule-soft);
 }
 
 .stat-item:first-child {
-  padding-left: 0;
-  border-left: 0;
+  padding-inline-start: 0;
+  border-inline-start: 0;
 }
 
 .dash-grid {
@@ -436,55 +427,6 @@ function clearFilters() {
   flex-direction: column;
   gap: var(--s4);
   padding: var(--s5);
-}
-
-.chart-figure {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  margin: 0;
-}
-
-.chart {
-  display: grid;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-auto-flow: column;
-  align-items: end;
-  gap: var(--s2);
-  height: 200px;
-  padding-top: var(--s5);
-}
-
-.bar-col {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--s1);
-  height: 100%;
-  min-width: 0;
-}
-
-.bar-value {
-  color: var(--ink-3);
-  font-size: var(--t-xs);
-}
-
-.bar {
-  width: min(100%, 38px);
-  min-height: 6px;
-  border-radius: var(--r-s) var(--r-s) 4px 4px;
-  background: var(--chart-1);
-  transition: height var(--m-slow) var(--ease);
-}
-
-.bar-label {
-  color: var(--ink-3);
-  font-size: var(--t-xs);
-}
-
-.chart-caption {
-  margin-top: var(--s1);
 }
 
 .marks {
@@ -596,8 +538,8 @@ function clearFilters() {
   }
 
   .stat-item:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 
   .stat-item:nth-child(n + 3) {
@@ -620,7 +562,7 @@ function clearFilters() {
   .stat-item,
   .stat-item:nth-child(3) {
     padding: var(--s4) 0 0;
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--rule-soft);
   }
 

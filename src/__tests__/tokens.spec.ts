@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { AA_LARGE, AA_TEXT, contrastRatio, flatten, parseColor } from '../contrast'
 import { PALETTES } from '../palette'
+import { BRAND_PRESETS, createBrandTheme } from '../tokens'
 
 // Read from disk: Vitest replaces CSS imports. Root: repository root (vitest.config.ts).
 const css = readFileSync(join(process.cwd(), 'src/styles/tokens.css'), 'utf8')
@@ -156,4 +157,20 @@ describe('layout tokens', () => {
     expect(parseFloat(collapsed!)).toBeGreaterThan(0)
     expect(parseFloat(collapsed!)).toBeLessThan(parseFloat(light['--plan-w']!))
   })
+})
+
+describe('programmatic brand themes', () => {
+  it.each(Object.entries(BRAND_PRESETS))(
+    'generates AA-compliant primary contrast for %s',
+    (_, preset) => {
+      const generated = createBrandTheme(preset)
+      expect(
+        contrastRatio(generated.light['--primary-fg']!, generated.light['--primary']!),
+      ).toBeGreaterThanOrEqual(AA_TEXT)
+      expect(
+        contrastRatio(generated.dark['--primary-fg']!, generated.dark['--primary']!),
+      ).toBeGreaterThanOrEqual(AA_TEXT)
+      expect(generated.css).toContain('--primary:')
+    },
+  )
 })

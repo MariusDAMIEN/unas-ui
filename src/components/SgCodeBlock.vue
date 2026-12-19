@@ -354,8 +354,8 @@ onBeforeUnmount(clearResetTimer)
   }
 }
 
-:global(:root.sg-reduce-transparency) .sg-code-block-scroll,
-:global(:root.sg-reduce-transparency) .sg-code-block-gutter {
+:root.sg-reduce-transparency .sg-code-block-scroll,
+:root.sg-reduce-transparency .sg-code-block-gutter {
   background: var(--sg-solid);
 }
 

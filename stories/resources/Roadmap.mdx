@@ -4,7 +4,24 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Roadmap and known limits
 
-## Next steps (post-0.2.1)
+## Delivered in 0.3.0
+
+Unas Glass, Unas Motion, Unas Effects, Unas Charts (line/area, sparkline, donut, progress ring, bar), Unas AI
+components, bento grid, dock, Glass Lab, Motion Lab, showcase and AI-native metadata.
+
+## Next steps (post-0.3.0)
+
+- **Productivity:** Kanban, calendar/planning, Gantt and an interactive timeline built on SgStagger/useFlip.
+- **Developer tools:** log viewer with streaming, JSON and diff viewers, file tree, pipeline viewer.
+- **Charts:** heatmap, gauge, radial and stacked bars; zoom/brush on line charts.
+- **Unas Studio:** full theme editor (palette, typography, radii, motion) with CSS/JSON/TS export — the Glass Lab
+  covers materials today.
+- **Blocks:** copy-paste page compositions (auth, pricing, settings, monitoring) as a separate catalogue.
+- **CSS splitting:** per-entry stylesheets so core-only apps do not download effects/charts CSS (~6 kB gzip).
+- **Visual regression in CI** with stored Linux reference screenshots; SSR hydration tests.
+- **MCP server / CLI** over `metadata/components.json` if agents need queries beyond `llms.txt`.
+
+## Previously planned (post-0.2.1)
 
 - **Additional components:** evaluate PrimeVue wrappers before writing new primitives. The
   accessible toolbar (`SgToolbar`, SNE-12), context menu (`SgContextMenu`, SNE-13) and code block
@@ -19,8 +36,8 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 ## Deliberately not implemented
 
-- A grid/table framework or chart library — keep Unas UI focused on design system primitives and
-  use application libraries such as ECharts or native SVG for charts.
+- A grid/table framework or a general-purpose chart engine. Unas Charts covers dashboard charts with
+  dependency-free SVG; use ECharts or similar for large-data or exotic visualisations.
 - Application architecture (routing, state management, data fetching, form validation).
 - A replacement for PrimeVue primitives that already work correctly; Unas UI themes and composes
   them.

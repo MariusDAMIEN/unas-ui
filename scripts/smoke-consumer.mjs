@@ -71,6 +71,11 @@ try {
     [files.some((name) => name.endsWith('.woff2')), 'font files are emitted as assets'],
     [js.includes('SgField') || js.includes('sg-field'), 'component code is bundled'],
     [!js.includes('virtual:unas-primevue'), 'no build-only virtual module leaks into the bundle'],
+    [css.includes('.sg-mat--frosted'), 'bundled CSS contains the Unas Glass materials'],
+    [css.includes('--spring-gentle'), 'bundled CSS contains the motion spring tokens'],
+    [js.includes('sg-line-chart'), 'the charts entry resolves and is bundled'],
+    [js.includes('sg-prompt-input'), 'the ai entry resolves and is bundled'],
+    [js.includes('sg-aurora'), 'the effects entry resolves and is bundled'],
   ]
   for (const [ok, label] of checks) {
     if (!ok) throw new Error(`Consumer check failed: ${label}`)

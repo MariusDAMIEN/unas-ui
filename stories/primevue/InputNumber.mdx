@@ -25,19 +25,18 @@ const seats = ref(5)
 ## Examples
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Default} />
 <Canvas of={Stories.Horizontal} />
 <Canvas of={Stories.Disabled} />
 <Controls of={Stories.Default} />
 
 ## Key properties
 
-| Property             | Type      | Description                               |
-| -------------------- | --------- | ----------------------------------------- | ---------- | ----------------- |
-| `showButtons`        | boolean   | Displays increment and decrement buttons. |
-| `buttonLayout`       | 'stacked' | 'horizontal'                              | 'vertical' | Button placement. |
-| `min / max`          | number    | Allowed range.                            |
-| `invalid / disabled` | boolean   | Validation and disabled states.           |
+| Property             | Type                                      | Description                               |
+| -------------------- | ----------------------------------------- | ----------------------------------------- |
+| `showButtons`        | boolean                                   | Displays increment and decrement buttons. |
+| `buttonLayout`       | `'stacked' \| 'horizontal' \| 'vertical'` | Button placement.                         |
+| `min / max`          | number                                    | Allowed range.                            |
+| `invalid / disabled` | boolean                                   | Validation and disabled states.           |
 
 ## Accessibility and best practices
 

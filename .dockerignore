@@ -4,6 +4,9 @@ node_modules
 dist
 coverage
 storybook-static
+test-results
+playwright-report
+docs/audits/screenshots
 examples
 *.tgz
 *.log

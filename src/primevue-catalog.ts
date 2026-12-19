@@ -1,33 +1,45 @@
-// Public catalog of PrimeVue controls dressed by the preset and validated in the playground. A module
-// interface may import them directly (`primevue/<name>`); any other PrimeVue path is disallowed. Their CSS,
-// and that of their subcomponents, is generated at build time (build/primevue-css.ts): production CSP rejects
-// injected <style> tags. Add a control only after validating it in the playground.
+// Public catalog of PrimeVue 4.5.5 controls dressed by the UnasSoftGlass preset and validated in Storybook.
+// Their structural and theme CSS (including transitive subcomponents) is generated at build time so strict
+// Content-Security-Policy headers (`style-src 'self'`) never face runtime `<style>` tag injection.
 export const PRIMEVUE_COMPONENTS = [
   'accordion',
   'autocomplete',
   'avatar',
+  'avatargroup',
+  'badge',
   'breadcrumb',
   'button',
   'buttongroup',
   'checkbox',
+  'chip',
+  'colorpicker',
+  'confirmdialog',
   'datatable',
   'datepicker',
   'dialog',
+  'divider',
   'drawer',
+  'fieldset',
   'fileupload',
   'iconfield',
+  'inputgroup',
+  'inputgroupaddon',
   'inputicon',
+  'inputmask',
   'inputnumber',
   'inputotp',
   'inputtext',
   'menu',
   'message',
   'multiselect',
+  'overlaybadge',
   'paginator',
   'password',
   'popover',
   'progressbar',
+  'progressspinner',
   'radiobutton',
+  'rating',
   'select',
   'selectbutton',
   'skeleton',
@@ -40,9 +52,12 @@ export const PRIMEVUE_COMPONENTS = [
   'toast',
   'togglebutton',
   'toggleswitch',
+  'tree',
 ] as const
 
-/** Directives installed once by the runtime (`v-tooltip`): never imported by a module. */
+export type PrimeVueComponentName = (typeof PRIMEVUE_COMPONENTS)[number]
+
+/** Directives installed once by the host runtime (`v-tooltip`). */
 export const PRIMEVUE_DIRECTIVES = ['tooltip'] as const
 
-// The raw `primevue/usetoast` service is not public: it does not bind a message to its origin context.
+export type PrimeVueDirectiveName = (typeof PRIMEVUE_DIRECTIVES)[number]

@@ -486,9 +486,9 @@ onBeforeUnmount(() => {
   }
 }
 
-:global(:root.sg-reduce-motion) .sg-split-view-handle,
-:global(:root.sg-reduce-motion) .sg-split-view-line,
-:global(:root.sg-reduce-motion) .sg-split-view-grip {
+:root.sg-reduce-motion .sg-split-view-handle,
+:root.sg-reduce-motion .sg-split-view-line,
+:root.sg-reduce-motion .sg-split-view-grip {
   transition: none;
 }
 

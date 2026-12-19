@@ -4,6 +4,26 @@ import { Meta } from '@storybook/addon-docs/blocks'
 
 # Migration Guide
 
+## 0.2.x → 0.3.0
+
+0.3.0 is a **minor** pre-1.0 release. No public export was removed; the changes below are behavioural.
+
+1. **SgSurface renders Unas Glass.** `material="glass"`, `"glass-strong"` and `"solid"` now render the `soft`,
+   `frosted` and `solid` materials, with rim light, sheen and a depth shadow. Legacy classes (`sg-glass`…) are
+   still on the element. To keep a flat look, use `material="well"` or set `:depth="0"`; to adopt the new names,
+   replace `glass` → `soft` and `glass-strong` → `frosted`.
+2. **Durations follow the motion profile.** `--m-*` tokens are now `calc(<base> * var(--motion-scale))`. Use them
+   in CSS as before; do not parse them from `getComputedStyle`. The default profile `subtle` keeps the previous
+   timings.
+3. **Runtime view.** `SoftGlassView` gains `motionProfile` and `SoftGlassChoices` gains `motionProfile`
+   (persisted under `<prefix>.motionProfile`, default `subtle`). Mocks of the view must add it.
+4. **SgStat arrows.** Pass `trend="up" | "down" | "flat"` when the direction differs from the meaning (for example
+   latency increases: `trend="up" delta-tone="negative"`). Without `trend`, the glyph follows `deltaTone` as before.
+5. **New entries.** Import charts from `@unas-ui/core/charts`, AI components from `@unas-ui/core/ai` and effects
+   from `@unas-ui/core/effects`. `SgBarChart` is also re-exported from `@unas-ui/core`.
+6. **Scoped CSS fix.** If you relied on the previous leak (reduced transparency painting `<html>` with
+   `--sg-solid`), set the page background yourself.
+
 ## 0.2.0 → 0.2.1
 
 Version 0.2.1 is a backwards-compatible release. It adds the `SgNavRail` collapsed icon-only mode,

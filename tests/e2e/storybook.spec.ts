@@ -35,6 +35,12 @@ const RESPONSIVE_STORIES = [
   'components-sgalert--danger',
   'components-sgemptystate--with-action',
   'components-sgdescriptionlist--two-columns',
+  'components-sgbentogrid--bento-and-dock',
+  'charts-sglinechart--default',
+  'ai-command-center--workspace',
+  'labs-glass-lab--lab',
+  'labs-motion-lab--lab',
+  'showcases-home--home',
 ]
 
 test.describe('responsive layout', () => {
@@ -119,15 +125,15 @@ test.describe('keyboard and focus behavior', () => {
     const toggle = page.locator('.frame-toggle')
     await expect(toggle).toBeVisible()
     await toggle.click()
-    await expect(page.locator('#sg-frame-nav')).toHaveClass(/open/)
+    // The drawer id is instance-unique (useId): resolve it through the toggle's aria-controls.
+    const navId = await toggle.getAttribute('aria-controls')
+    const nav = page.locator(`[id="${navId}"]`)
+    await expect(nav).toHaveClass(/open/)
     await page.waitForTimeout(400)
-    const focusInDrawer = await page.evaluate(() => {
-      const nav = document.querySelector('#sg-frame-nav')
-      return !!nav && nav.contains(document.activeElement)
-    })
+    const focusInDrawer = await nav.evaluate((el) => el.contains(document.activeElement))
     expect(focusInDrawer).toBe(true)
     await page.keyboard.press('Escape')
-    await expect(page.locator('#sg-frame-nav')).not.toHaveClass(/open/)
+    await expect(nav).not.toHaveClass(/open/)
     await expect(toggle).toBeFocused()
   })
 
@@ -189,6 +195,24 @@ const A11Y_STORIES = [
   'primevue-password--default',
   'primevue-slider--default',
   'primevue-inputotp--filled',
+  'components-sgsurface--soft',
+  'components-sgsurface--smoked',
+  'components-sgsurface--reactive',
+  'components-sgbentogrid--bento-and-dock',
+  'charts-sglinechart--default',
+  'charts-sglinechart--with-gaps',
+  'charts-sglinechart--sparklines',
+  'charts-sglinechart--donut',
+  'charts-sglinechart--progress-rings',
+  'ai-command-center--workspace',
+  'ai-command-center--messages',
+  'ai-command-center--tool-calls',
+  'ai-command-center--prompt-input',
+  'ai-command-center--token-usage',
+  'effects-gallery--all',
+  'labs-glass-lab--lab',
+  'labs-motion-lab--lab',
+  'showcases-home--home',
 ]
 
 test.describe('automated accessibility (axe-core, WCAG 2.2 AA)', () => {
@@ -200,12 +224,23 @@ test.describe('automated accessibility (axe-core, WCAG 2.2 AA)', () => {
         const violations = await page.evaluate(async () => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const axe = (window as any).axe
-          const result = await axe.run(document, {
+          const options = {
             runOnly: {
               type: 'tag',
               values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],
             },
-          })
+          }
+          // Storybook's a11y addon may run axe in the same page: wait for it instead of racing it.
+          let result
+          for (let attempt = 0; ; attempt++) {
+            try {
+              result = await axe.run(document, options)
+              break
+            } catch (error) {
+              if (attempt >= 10 || !String(error).includes('already running')) throw error
+              await new Promise((resolve) => setTimeout(resolve, 300))
+            }
+          }
           return result.violations.map(
             (v: { id: string; impact: string; nodes: { target: string[] }[] }) => ({
               id: v.id,
@@ -218,4 +253,82 @@ test.describe('automated accessibility (axe-core, WCAG 2.2 AA)', () => {
       })
     }
   }
+})
+
+test.describe('glass and motion in a real browser', () => {
+  test('glass materials blur the backdrop and become opaque under reduced transparency', async ({
+    page,
+  }) => {
+    await openStory(page, 'components-sgsurface--soft')
+    const surface = page.locator('.sg-mat').first()
+    const blurred = await surface.evaluate((el) => getComputedStyle(el).backdropFilter)
+    expect(blurred).toContain('blur(')
+    await page.evaluate(() => document.documentElement.classList.add('sg-reduce-transparency'))
+    await expect
+      .poll(() => surface.evaluate((el) => getComputedStyle(el).backdropFilter))
+      .toBe('none')
+  })
+
+  test('line chart draws in over time instead of appearing at its final state', async ({
+    page,
+  }) => {
+    // Sample from navigation (no settle delay): the entrance is front-loaded (ease-out) and short.
+    await page.goto(
+      '/iframe.html?id=charts-sglinechart--default&viewMode=story&globals=theme:light',
+    )
+    const offsets: number[] = []
+    for (let i = 0; i < 20; i++) {
+      offsets.push(
+        await page.evaluate(() => {
+          const line = document.querySelector('.sg-line-chart .line')
+          return line ? parseFloat(getComputedStyle(line).strokeDashoffset) || 0 : -1
+        }),
+      )
+      await page.waitForTimeout(50)
+    }
+    await expect(page.locator('.sg-line-chart')).toHaveClass(/is-drawn/)
+    const seen = offsets.filter((o) => o >= 0)
+    // Observed strictly between hidden (1) and drawn (0) at least once: a real transition, not a jump cut.
+    expect(seen.some((o) => o > 0.005 && o < 0.995)).toBe(true)
+    expect(seen[seen.length - 1]).toBeLessThan(0.005)
+  })
+
+  test('reduced motion resolves to the static profile and never hides revealed content', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await openStory(page, 'showcases-home--home')
+    expect(
+      await page.evaluate(() => document.documentElement.classList.contains('sg-motion-static')),
+    ).toBe(true)
+    const hidden = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('.sg-reveal, .sg-motion-piece')].filter(
+          (el) => parseFloat(getComputedStyle(el).opacity) < 1,
+        ).length,
+    )
+    expect(hidden).toBe(0)
+  })
+
+  test('SgDock is keyboard navigable with a single tab stop', async ({ page }) => {
+    await openStory(page, 'components-sgbentogrid--bento-and-dock')
+    const items = page.locator('.sg-dock .item')
+    await expect(items.locator('xpath=self::*[@tabindex="0"]')).toHaveCount(1)
+    await items.first().focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(items.nth(1)).toBeFocused()
+    await page.keyboard.press('End')
+    // The last item is disabled: End lands on the last enabled one.
+    await expect(items.nth(4)).toBeFocused()
+  })
+
+  test('prompt input submits with Enter and the conversation grows', async ({ page }) => {
+    await openStory(page, 'ai-command-center--workspace')
+    const before = await page.locator('.sg-chat-message').count()
+    const field = page.getByRole('textbox', { name: 'Message' })
+    await field.fill('Open a change request')
+    await page.keyboard.press('Enter')
+    await expect(page.locator('.sg-chat-message')).toHaveCount(before + 1)
+    await expect(field).toHaveValue('')
+  })
 })

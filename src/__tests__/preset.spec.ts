@@ -43,6 +43,23 @@ describe('UnasSoftGlass preset', () => {
     expect(serialized).toContain('"borderRadius":"var(--r-l)"')
   })
 
+  it('uses rounded-square checkboxes distinct from circular radios and binds primary/accent tokens', () => {
+    const components = (
+      UnasSoftGlass as {
+        components: {
+          checkbox: { root: { borderRadius: string } }
+          toggleswitch: unknown
+          iconfield: { css: () => string }
+          button: { css: () => string }
+        }
+      }
+    ).components
+    expect(components.checkbox.root.borderRadius).toBe('var(--r-xs)')
+    expect(JSON.stringify(components.toggleswitch)).toContain('"checkedBackground":"var(--accent)"')
+    expect(components.iconfield.css()).toContain('.p-iconfield>.p-inputtext{inline-size:100%')
+    expect(components.button.css()).toContain('.p-button svg{flex-shrink:0}')
+  })
+
   it('styles the expanded PrimeVue catalog with semantic tokens', () => {
     const components = (
       UnasSoftGlass as {

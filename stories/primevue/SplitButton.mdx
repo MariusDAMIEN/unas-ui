@@ -24,18 +24,17 @@ const items = [{ label: 'Publish and notify' }, { label: 'Schedule publication' 
 ## Examples
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Default} />
 <Canvas of={Stories.Disabled} />
 <Controls of={Stories.Default} />
 
 ## Key properties
 
-| Property   | Type       | Description             |
-| ---------- | ---------- | ----------------------- | ------ | ------------ |
-| `label`    | string     | Primary action label.   |
-| `model`    | MenuItem[] | Overflow menu items.    |
-| `severity` | 'primary'  | 'secondary'             | 'warn' | Action tone. |
-| `disabled` | boolean    | Disables both triggers. |
+| Property   | Type                                 | Description             |
+| ---------- | ------------------------------------ | ----------------------- |
+| `label`    | string                               | Primary action label.   |
+| `model`    | MenuItem[]                           | Overflow menu items.    |
+| `severity` | `'primary' \| 'secondary' \| 'warn'` | Action tone.            |
+| `disabled` | boolean                              | Disables both triggers. |
 
 ## Accessibility and best practices
 

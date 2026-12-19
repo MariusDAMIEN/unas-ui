@@ -10,5 +10,9 @@ coverage/
 examples/**/dist/
 examples/**/node_modules/
 storybook-static/
+test-results/
+playwright-report/
+blob-report/
 __pycache__/
 *.pyc
+debug-storybook.log

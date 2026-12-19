@@ -1,0 +1,2680 @@
+{
+  "$schema": "https://unas-ui.damien.pw/components.schema.json",
+  "name": "@unas-ui/core",
+  "version": "0.3.0",
+  "foundations": {
+    "materials": [
+      {
+        "name": "soft",
+        "label": "Soft glass",
+        "use": "The historic Unas material: navigation, tiles, queues, cards over ambient light.",
+        "depth": 2,
+        "cost": "medium",
+        "legibility": "Body text ≥ 4.5:1 over the Unas ambient grounds; use frosted or solid over busy imagery."
+      },
+      {
+        "name": "frosted",
+        "label": "Frosted glass",
+        "use": "Heavier diffusion and opacity: menus, drawers, popovers, dense overlays.",
+        "depth": 4,
+        "cost": "high",
+        "legibility": "Safe over any background, including photography."
+      },
+      {
+        "name": "crystal",
+        "label": "Crystal glass",
+        "use": "Clear and luminous: hero tiles and floating accents over rich, calm backgrounds.",
+        "depth": 3,
+        "cost": "low",
+        "legibility": "Decorative or large text only over busy backgrounds; pair with a solid inner area for body copy."
+      },
+      {
+        "name": "smoked",
+        "label": "Smoked glass",
+        "use": "Deep tinted glass, a dark island in light interfaces: media bars, HUDs, command surfaces.",
+        "depth": 3,
+        "cost": "medium",
+        "legibility": "Adopts dark-theme text roles automatically; ≥ 4.5:1 over light and mid backgrounds."
+      },
+      {
+        "name": "solid",
+        "label": "Solid glass",
+        "use": "Opaque, keeps the rim and depth language: tables, long reading, low-power devices.",
+        "depth": 1,
+        "cost": "none",
+        "legibility": "Always legible; the reduced-transparency target for every other material."
+      }
+    ],
+    "depths": [
+      {
+        "depth": 0,
+        "role": "Canvas — page background, no shadow"
+      },
+      {
+        "depth": 1,
+        "role": "Container — sections, solid reading surfaces"
+      },
+      {
+        "depth": 2,
+        "role": "Card — tiles, cards, grouped content"
+      },
+      {
+        "depth": 3,
+        "role": "Panel — navigation, side panels, toolbars"
+      },
+      {
+        "depth": 4,
+        "role": "Menu — dropdowns, popovers, context menus"
+      },
+      {
+        "depth": 5,
+        "role": "Floating — dialogs, command palette, floating panels"
+      }
+    ],
+    "motion": {
+      "profiles": [
+        "static",
+        "subtle",
+        "expressive",
+        "immersive"
+      ],
+      "presets": [
+        "fade",
+        "rise",
+        "sink",
+        "scale",
+        "blur",
+        "glass",
+        "slide"
+      ],
+      "springs": {
+        "snappy": {
+          "stiffness": 420,
+          "damping": 38,
+          "durationMs": 330,
+          "overshoot": 0,
+          "token": "--spring-snappy"
+        },
+        "gentle": {
+          "stiffness": 170,
+          "damping": 24,
+          "durationMs": 500,
+          "overshoot": 0,
+          "token": "--spring-gentle"
+        },
+        "bouncy": {
+          "stiffness": 260,
+          "damping": 15,
+          "durationMs": 930,
+          "overshoot": 0.191,
+          "token": "--spring-bouncy"
+        },
+        "liquid": {
+          "stiffness": 110,
+          "damping": 13,
+          "durationMs": 980,
+          "overshoot": 0.084,
+          "token": "--spring-liquid"
+        }
+      }
+    },
+    "entries": {
+      "core": "@unas-ui/core",
+      "effects": "@unas-ui/core/effects",
+      "charts": "@unas-ui/core/charts",
+      "ai": "@unas-ui/core/ai"
+    }
+  },
+  "components": [
+    {
+      "name": "SgAlert",
+      "module": "core",
+      "import": "import { SgAlert } from '@unas-ui/core'",
+      "description": "Alert: inline feedback with a semantic tone. Use `live` for messages inserted dynamically.",
+      "props": [
+        {
+          "name": "dismissible",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "live",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "When true, the alert announces itself (role=\"alert\" for danger/warning, \"status\" otherwise)."
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "AlertTone | undefined",
+          "required": false,
+          "default": "\"info\""
+        }
+      ],
+      "events": [
+        {
+          "name": "dismiss",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgAmbientLight",
+      "module": "core",
+      "import": "import { SgAmbientLight } from '@unas-ui/core'",
+      "description": "Ambient light: two canvases cross-faded (0.7 s), grain overlaid, repainted after resize. Purely decorative: hidden from assistive technologies and print.",
+      "props": [
+        {
+          "name": "ambiance",
+          "type": "\"dore\" | \"montagne\" | \"neutre\" | undefined",
+          "required": false,
+          "default": "\"dore\""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgAnimatedNumber",
+      "module": "core",
+      "import": "import { SgAnimatedNumber } from '@unas-ui/core'",
+      "description": "Animated, locale-formatted number. The visible digits tween; assistive technologies only ever read the final value (no chatter mid-animation). Interruptible: a new value continues from the number currently displayed. One requestAnimationFrame loop per instance, only while tweening; cancelled on unmount.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "required": false,
+          "default": "900",
+          "description": "Tween duration in ms at the `subtle` profile."
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Intl.NumberFormat options (currency, percent, compact notation, fraction digits…)."
+        },
+        {
+          "name": "from",
+          "type": "number | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Starting value for the first animation; defaults to `value` (no initial animation)."
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        }
+      ],
+      "events": [
+        {
+          "name": "settled",
+          "payload": "[value: number]"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgAnimatedText",
+      "module": "core",
+      "import": "import { SgAnimatedText } from '@unas-ui/core'",
+      "description": "Text revealed word by word (or character by character) when it enters the viewport. Screen readers get the whole sentence once; the animated pieces are hidden from them. Static profile / reduced motion: plain text.",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"span\""
+        },
+        {
+          "name": "by",
+          "type": "\"word\" | \"char\" | undefined",
+          "required": false,
+          "default": "\"word\"",
+          "description": "Split unit. `char` suits short display lines only."
+        },
+        {
+          "name": "delay",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0",
+          "description": "Delay before the first piece, ms."
+        },
+        {
+          "name": "preset",
+          "type": "MotionPreset | undefined",
+          "required": false,
+          "default": "\"blur\""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgAppFrame",
+      "module": "core",
+      "import": "import { SgAppFrame } from '@unas-ui/core'",
+      "description": "Soft Glass application frame: floating navigation on the inline-start side, sticky top bar, main content. Below 1000 px the navigation becomes a modal drawer (APG dialog pattern): closed it is inert; open, the rest of the frame is inert, Tab and Shift+Tab cycle inside the drawer, Escape closes it and focus returns to the button that opened it. Overlays opened from the drawer (teleported menus) stay active.",
+      "props": [
+        {
+          "name": "contentId",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"content\""
+        },
+        {
+          "name": "navLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "navOpen",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "toggleLabel",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "events": [
+        {
+          "name": "update:navOpen",
+          "payload": "[value: boolean]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "nav",
+          "type": "{ close: () => void; }"
+        },
+        {
+          "name": "bar",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgAurora",
+      "module": "effects",
+      "import": "import { SgAurora } from '@unas-ui/core/effects'",
+      "description": "Ambient aurora: three pre-blurred mineral light fields drift slowly behind glass. Only `transform` is animated (compositor-only; the blur is rasterised once), the animation pauses off-screen and in hidden tabs, and the scene freezes under the static profile / reduced motion. Purely decorative (aria-hidden), absent in print.",
+      "props": [
+        {
+          "name": "intensity",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.8",
+          "description": "0–1 overall strength."
+        },
+        {
+          "name": "period",
+          "type": "number | undefined",
+          "required": false,
+          "default": "28",
+          "description": "Seconds for one drift cycle at the subtle profile."
+        },
+        {
+          "name": "position",
+          "type": "\"fixed\" | \"absolute\" | undefined",
+          "required": false,
+          "default": "\"absolute\"",
+          "description": "Cover the viewport (`fixed`) or the nearest positioned ancestor (`absolute`)."
+        },
+        {
+          "name": "tone",
+          "type": "\"mineral\" | \"dawn\" | \"dusk\" | undefined",
+          "required": false,
+          "default": "\"mineral\"",
+          "description": "Palette of the light fields."
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgBarChart",
+      "module": "charts",
+      "import": "import { SgBarChart } from '@unas-ui/core/charts'",
+      "description": "Bar chart for non-negative values: one series, value labels, horizontal scroll on narrow screens, an empty state and a visually hidden data table as the accessible alternative.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name describing the metric and period."
+        },
+        {
+          "name": "points",
+          "type": "BarChartPoint[]",
+          "required": true,
+          "description": "Non-negative finite values. Invalid points are omitted."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"No data available\""
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgBentoGrid",
+      "module": "core",
+      "import": "import { SgBentoGrid } from '@unas-ui/core'",
+      "description": "Bento grid: a dense, responsive mosaic of tiles. Tiles set their span with SgBentoItem; the grid reflows by its own width (container queries), not the viewport, so it works in sidebars and split views. Below the `stack` width every tile becomes full-width in source order (reading order is never changed visually).",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "columns",
+          "type": "2 | 3 | 4 | 6 | undefined",
+          "required": false,
+          "default": "4",
+          "description": "Columns at full width."
+        },
+        {
+          "name": "gap",
+          "type": "\"md\" | \"sm\" | \"lg\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "rowHeight",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"160px\"",
+          "description": "Minimum row height."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgBentoItem",
+      "module": "core",
+      "import": "import { SgBentoItem } from '@unas-ui/core'",
+      "description": "A tile inside SgBentoGrid. Spans are clamped to the available columns as the grid narrows.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "colSpan",
+          "type": "1 | 2 | 3 | 4 | 6 | undefined",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "rowSpan",
+          "type": "1 | 2 | 3 | undefined",
+          "required": false,
+          "default": "1"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgBrand",
+      "module": "core",
+      "import": "import { SgBrand } from '@unas-ui/core'",
+      "description": "Generic brand mark: a triangular glyph followed by the application's label.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"UNAS\""
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgCard",
+      "module": "core",
+      "import": "import { SgCard } from '@unas-ui/core'",
+      "description": "Glass card: a structured SgSurface (media, eyebrow, title, description, actions, body, footer). Navigation cards use `href`: the title becomes the link and its hit area is stretched over the whole card (one tab stop, a real link for assistive technologies), while buttons placed in `#actions` stay independently clickable above it. Never wrap other interactive content in a clickable card.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"article\""
+        },
+        {
+          "name": "depth",
+          "type": "GlassDepth | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | undefined",
+          "required": false,
+          "default": "3",
+          "description": "Heading level of the title."
+        },
+        {
+          "name": "href",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Makes the whole card navigate to this URL through its title link."
+        },
+        {
+          "name": "liquid",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "material",
+          "type": "GlassMaterial | undefined",
+          "required": false,
+          "default": "\"soft\""
+        },
+        {
+          "name": "padding",
+          "type": "\"md\" | \"sm\" | \"lg\" | \"none\" | undefined",
+          "required": false,
+          "default": "\"md\""
+        },
+        {
+          "name": "reactive",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Pointer light. Defaults to `true` for link cards."
+        },
+        {
+          "name": "tilt",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Subtle 3D tilt towards the pointer (fine pointers, not static)."
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "media",
+          "type": "{}"
+        },
+        {
+          "name": "header",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "footer",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgChatContainer",
+      "module": "ai",
+      "import": "import { SgChatContainer } from '@unas-ui/core/ai'",
+      "description": "Conversation viewport: a `log` region that keeps the newest message in view while the reader is at the bottom, never yanks them away while they read history, and offers a \"jump to latest\" control when new content arrives out of view. Scroll position is read on scroll only (passive), new content detected with a MutationObserver + ResizeObserver; both are released on unmount.",
+      "props": [
+        {
+          "name": "jumpLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Jump to latest\""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Conversation\""
+        },
+        {
+          "name": "threshold",
+          "type": "number | undefined",
+          "required": false,
+          "default": "80",
+          "description": "Distance in px from the bottom still considered \"at the bottom\"."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "composer",
+          "type": "{}"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "scrollToEnd",
+          "type": "(smooth?: boolean) => void"
+        }
+      ]
+    },
+    {
+      "name": "SgChatMessage",
+      "module": "ai",
+      "import": "import { SgChatMessage } from '@unas-ui/core/ai'",
+      "description": "One message in a conversation. Content is the default slot: render Markdown, code or rich parts with your own renderer (provider-agnostic). While `streaming`, a caret breathes at the end and the message is `aria-busy` so screen readers wait for the complete text instead of reading every token.",
+      "props": [
+        {
+          "name": "role",
+          "type": "ChatRole",
+          "required": true
+        },
+        {
+          "name": "author",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Visible author name; defaults to the role label."
+        },
+        {
+          "name": "datetime",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Machine-readable timestamp (ISO) shown with `time`."
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "roleLabels",
+          "type": "Partial<Record<ChatRole, string>> | undefined",
+          "required": false,
+          "default": "{}",
+          "description": "Role labels for localisation."
+        },
+        {
+          "name": "streaming",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "time",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Human-readable time."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "avatar",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgCodeBlock",
+      "module": "core",
+      "import": "import { SgCodeBlock } from '@unas-ui/core'",
+      "description": "Accessible code block: semantic `<pre><code>` content, decorative line numbers hidden from assistive technologies, an accessible copy button with a polite live region and a keyboard focusable scroll region. The code itself is always rendered left-to-right, while the header and actions follow the inherited (possibly RTL) writing direction through logical properties.",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "Raw code shown in the block and copied as-is (without line numbers)."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Accessible name of the scrollable code region; defaults to the localized `codeBlock` label."
+        },
+        {
+          "name": "copyable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true",
+          "description": "Show the copy-to-clipboard button in the header."
+        },
+        {
+          "name": "filename",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "File name shown in the header before the language badge."
+        },
+        {
+          "name": "language",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Language name shown as a badge and optionally exposed to the code element."
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true",
+          "description": "Render line numbers (decorative, hidden from assistive technologies)."
+        },
+        {
+          "name": "maxHeight",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Maximum block size of the scrollable code area (any CSS length, for example `12rem`)."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Wrap long lines instead of scrolling horizontally."
+        }
+      ],
+      "events": [
+        {
+          "name": "copy",
+          "payload": "[code: string]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "header",
+          "type": "{ filename: string | undefined; language: string | undefined; }"
+        },
+        {
+          "name": "actions",
+          "type": "{ copy: () => Promise<void>; state: CopyState; }"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgCommandPalette",
+      "module": "core",
+      "import": "import { SgCommandPalette } from '@unas-ui/core'",
+      "description": "Accessible command palette following the WAI-ARIA combobox + listbox pattern. Filtering is case and diacritic insensitive, words combine with a logical AND, and disabled entries are skipped by the keyboard. The dialog is teleported to <body>, makes the rest of the page inert, locks scrolling, traps focus and returns focus to the element that was focused before opening.",
+      "props": [
+        {
+          "name": "groups",
+          "type": "CommandGroup[]",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "Open state (`v-model:open`)."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "events": [
+        {
+          "name": "update:open",
+          "payload": "[open: boolean]"
+        },
+        {
+          "name": "select",
+          "payload": "[item: CommandItem]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "empty",
+          "type": "{ query: string; }"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgContextMenu",
+      "module": "core",
+      "import": "import { SgContextMenu } from '@unas-ui/core'",
+      "description": "Accessible context menu following the WAI-ARIA Menu Button / Context Menu pattern. The trigger slot receives the contextmenu and keyboard listeners (Shift+F10 / ContextMenu), the teleported menu uses roving tabindex with arrow-key navigation, Home/End, type-ahead, Enter/Space activation and Escape. Position is fixed and clamped inside the viewport (flipping horizontally and vertically, mirrored in RTL). Focus only returns to the trigger when it was inside the menu.",
+      "props": [
+        {
+          "name": "items",
+          "type": "ContextMenuItem[]",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "open",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Open state (`v-model:open`, optional): uncontrolled when omitted."
+        }
+      ],
+      "events": [
+        {
+          "name": "update:open",
+          "payload": "[open: boolean]"
+        },
+        {
+          "name": "select",
+          "payload": "[id: string, item: ContextMenuItem]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "item",
+          "type": "{ item: ContextMenuItem; active: boolean; }"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "openAt",
+          "type": "(x: number, y: number) => void"
+        },
+        {
+          "name": "close",
+          "type": "(options?: { restoreFocus?: boolean | undefined; }) => void"
+        }
+      ]
+    },
+    {
+      "name": "SgDescriptionList",
+      "module": "core",
+      "import": "import { SgDescriptionList } from '@unas-ui/core'",
+      "description": "Description list: semantic <dl> of term/value pairs, laid out in 1 to 3 responsive columns.",
+      "props": [
+        {
+          "name": "items",
+          "type": "DescriptionItem[]",
+          "required": true
+        },
+        {
+          "name": "columns",
+          "type": "1 | 2 | 3 | undefined",
+          "required": false,
+          "default": "1"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "value",
+          "type": "{ item: DescriptionItem; }"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgDiagram",
+      "module": "core",
+      "import": "import { SgDiagram } from '@unas-ui/core'",
+      "description": "Interactive node diagram: positioned, selectable nodes (v-model = selected id) joined by edges with optional animated flow, keyboard dragging (arrow keys) when `editable`, and zoom controls. Coordinates are percentages.",
+      "props": [
+        {
+          "name": "edges",
+          "type": "DiagramEdge[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "nodes",
+          "type": "DiagramNode[]",
+          "required": true
+        },
+        {
+          "name": "animated",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "editable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "instructions",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Use arrow keys to move this node. Hold Shift to move further.\""
+        },
+        {
+          "name": "modelValue",
+          "type": "string | null | undefined",
+          "required": false,
+          "default": "null"
+        },
+        {
+          "name": "resetZoomLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Reset zoom\""
+        },
+        {
+          "name": "zoomControls",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "zoomInLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Zoom in\""
+        },
+        {
+          "name": "zoomOutLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Zoom out\""
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "move",
+          "payload": "[position: { id: string; x: number; y: number; }]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon",
+          "type": "{ node: DiagramNode; }"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgDock",
+      "module": "core",
+      "import": "import { SgDock } from '@unas-ui/core'",
+      "description": "Floating glass dock. Items magnify by their distance to the pointer (one rAF-coalesced pointer handler on the dock, transforms only); keyboard users get a roving tabindex with arrow keys / Home / End (RTL-aware) and the same magnification on focus. Active item: `aria-current=\"page\"`. Labels appear as tooltips on hover and focus. Magnification is disabled on touch devices and under the static profile.",
+      "props": [
+        {
+          "name": "items",
+          "type": "DockItem[]",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Id of the current destination."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Dock\""
+        },
+        {
+          "name": "magnification",
+          "type": "number | undefined",
+          "required": false,
+          "default": "1.45",
+          "description": "Maximum scale of the item under the pointer."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "default": "\"horizontal\""
+        },
+        {
+          "name": "reach",
+          "type": "number | undefined",
+          "required": false,
+          "default": "120",
+          "description": "Pointer distance (px) over which neighbours are magnified."
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[item: DockItem, event: MouseEvent | KeyboardEvent]"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgDonutChart",
+      "module": "charts",
+      "import": "import { SgDonutChart } from '@unas-ui/core/charts'",
+      "description": "Donut chart: proportional arcs with a centre total, and a legend that doubles as the accessible alternative (every segment's value and share, as a real list). Hovering a legend item isolates its arc. Arcs sweep in on mount when motion is allowed.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "segments",
+          "type": "DonutSegment[]",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Centre caption under the total."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"No data available\""
+        },
+        {
+          "name": "format",
+          "type": "ValueFormat | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "legend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "size",
+          "type": "number | undefined",
+          "required": false,
+          "default": "180"
+        },
+        {
+          "name": "thickness",
+          "type": "number | undefined",
+          "required": false,
+          "default": "18"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgEmptyState",
+      "module": "core",
+      "import": "import { SgEmptyState } from '@unas-ui/core'",
+      "description": "Empty state: icon slot, title, explanation and actions, centered in the available space.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4 | undefined",
+          "required": false,
+          "default": "3"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "icon",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgFact",
+      "module": "core",
+      "import": "import { SgFact } from '@unas-ui/core'",
+      "description": "Fact: a value's status is read in its shape (verified: roman; to verify: underline and sand dot; hypothesis: italic, ≈, dotted). Status and source are spoken as hidden text and shown in a tooltip (WCAG 1.4.13): opened on hover, focus or touch; hoverable (no gap between the value and the bubble); closed by Escape without moving focus; a click or Enter closes or reopens it; kept inside the viewport. It is a button: its accessible name is the value, then status and source. Status is required; \"verified\" without a source displays as \"to verify\".",
+      "props": [
+        {
+          "name": "status",
+          "type": "FactStatus",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "attention",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"m\" | \"l\" | \"xl\" | undefined",
+          "required": false,
+          "default": "\"m\""
+        },
+        {
+          "name": "source",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgField",
+      "module": "core",
+      "import": "import { SgField } from '@unas-ui/core'",
+      "description": "Labelled field: binds label, hint and error to the control provided in the default slot. Two wirings: - native control (input, textarea, select): give it `id`; the label targets it with `for`; - composite control (`composite`, e.g. PrimeVue Select whose combobox is a span): give it `aria-labelledby=\"labelId\"` on the element carrying the role; a `for` does not label a span. In both cases, `describedby` and `invalid` go on that same element.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "composite",
+          "type": "boolean | undefined",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{ id: string; labelId: string; describedby: string | undefined; invalid: boolean; }"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgFlow",
+      "module": "core",
+      "import": "import { SgFlow } from '@unas-ui/core'",
+      "description": "Directional flow: a sequence of selectable steps (pipelines, energy or data flows) with values, statuses and tones, connected by directional links.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the flow."
+        },
+        {
+          "name": "steps",
+          "type": "FlowStep[]",
+          "required": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string | null | undefined",
+          "required": false,
+          "default": "null"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "[id: string]"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgGlowBorder",
+      "module": "effects",
+      "import": "import { SgGlowBorder } from '@unas-ui/core/effects'",
+      "description": "Luminous border: a thin band of light travels around the edge (conic gradient masked to the border). The angle is a registered custom property animated by CSS; the animation only runs while the element is on screen (pooled IntersectionObserver), stops under the static profile / reduced motion, and becomes a static rim.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "onHover",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Only glow while hovered or focused within."
+        },
+        {
+          "name": "period",
+          "type": "number | undefined",
+          "required": false,
+          "default": "6",
+          "description": "Seconds per revolution at the subtle profile."
+        },
+        {
+          "name": "thickness",
+          "type": "number | undefined",
+          "required": false,
+          "default": "1.5",
+          "description": "Border thickness in px."
+        },
+        {
+          "name": "tone",
+          "type": "\"sage\" | \"neutral\" | \"sand\" | undefined",
+          "required": false,
+          "default": "\"sage\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgIconChip",
+      "module": "core",
+      "import": "import { SgIconChip } from '@unas-ui/core'",
+      "description": "Icon chip: modules have no color of their own, only an icon inside a neutral chip. `ink` marks the active element; `attn` a pending decision (always paired with text).",
+      "props": [
+        {
+          "name": "round",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "28 | 30 | 32 | 42 | undefined",
+          "required": false,
+          "default": "28"
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"strong\" | \"ink\" | \"attn\" | undefined",
+          "required": false,
+          "default": "\"neutral\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgKbd",
+      "module": "core",
+      "import": "import { SgKbd } from '@unas-ui/core'",
+      "description": "Keyboard shortcut: `mod` displays ⌘ on Apple platforms and Ctrl elsewhere. The spoken label is given to assistive technologies.",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgLineChart",
+      "module": "charts",
+      "import": "import { SgLineChart } from '@unas-ui/core/charts'",
+      "description": "Line / area chart: multi-series, gaps for missing values, monotone smoothing that never overshoots the data, nice axis ticks, glass tooltip, keyboard exploration (arrow keys, Home/End) with a polite live summary, and a visually hidden data table as the complete accessible alternative. Lines draw in on first view (profile aware). Zero dependencies; width follows the container (ResizeObserver).",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name: metric and period."
+        },
+        {
+          "name": "labels",
+          "type": "string[]",
+          "required": true,
+          "description": "Category labels along the x axis (one per value)."
+        },
+        {
+          "name": "series",
+          "type": "ChartSeries[]",
+          "required": true
+        },
+        {
+          "name": "area",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Fill the area under each line."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"No data available\""
+        },
+        {
+          "name": "format",
+          "type": "ValueFormat | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Intl.NumberFormat options or a formatter function for values."
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "240"
+        },
+        {
+          "name": "legend",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "smooth",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true",
+          "description": "Monotone smoothing (never overshoots)."
+        },
+        {
+          "name": "zero",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Force the y axis to include 0 (default true for area charts)."
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[index: number]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgMark",
+      "module": "core",
+      "import": "import { SgMark } from '@unas-ui/core'",
+      "description": "Status mark: an 8 px dot whose shape changes with the state, always followed by a word.",
+      "props": [
+        {
+          "name": "kind",
+          "type": "MarkKind | undefined",
+          "required": false,
+          "default": "\"done\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgNavRail",
+      "module": "core",
+      "import": "import { SgNavRail } from '@unas-ui/core'",
+      "description": "Floating glass side navigation. The active entry carries a raised white pill that slides from one entry to the next. Below 1000 px, the bar becomes a drawer (driven by SgAppFrame) with a close button.",
+      "props": [
+        {
+          "name": "groups",
+          "type": "NavGroup[]",
+          "required": true
+        },
+        {
+          "name": "brandLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"UNAS\""
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "inline",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "modelValue",
+          "type": "string | null | undefined",
+          "required": false,
+          "default": "null"
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[item: NavItem, event: MouseEvent]"
+        },
+        {
+          "name": "close",
+          "payload": "[]"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "[value: string | null]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "brand",
+          "type": "{}"
+        },
+        {
+          "name": "before",
+          "type": "{}"
+        },
+        {
+          "name": "footer",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgPageHeader",
+      "module": "core",
+      "import": "import { SgPageHeader } from '@unas-ui/core'",
+      "description": "Page header: eyebrow, page title, description and right-aligned actions. Heading level defaults to h1.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "1 | 2 | 3 | undefined",
+          "required": false,
+          "default": "1"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        },
+        {
+          "name": "meta",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgParticleField",
+      "module": "effects",
+      "import": "import { SgParticleField } from '@unas-ui/core/effects'",
+      "description": "Constellation / particle field on a 2D canvas: slowly drifting points, linked when close, gently repelled by the pointer. Decorative (aria-hidden). Resource contract: - the requestAnimationFrame loop runs ONLY while the canvas is in the viewport, the tab is visible and motion is allowed; otherwise a single static frame is drawn; - devicePixelRatio is capped (default 2) and the particle count scales with area and motion profile; - all typed arrays are allocated once per resize (no per-frame allocation); - ResizeObserver, IntersectionObserver subscription, listeners and the frame are released on unmount; - colours are read from the theme (`--ink`, `--now`) and refreshed when the theme changes.",
+      "props": [
+        {
+          "name": "density",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.9",
+          "description": "Particles per 10 000 px² at the subtle profile."
+        },
+        {
+          "name": "linkDistance",
+          "type": "number | undefined",
+          "required": false,
+          "default": "110",
+          "description": "Link distance in CSS px (0 disables links)."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "140",
+          "description": "Hard cap on particles."
+        },
+        {
+          "name": "maxDpr",
+          "type": "number | undefined",
+          "required": false,
+          "default": "2"
+        },
+        {
+          "name": "pointerRadius",
+          "type": "number | undefined",
+          "required": false,
+          "default": "120",
+          "description": "Pointer repulsion radius in CSS px (0 disables)."
+        },
+        {
+          "name": "speed",
+          "type": "number | undefined",
+          "required": false,
+          "default": "12",
+          "description": "Drift speed in CSS px per second."
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": [
+        {
+          "name": "particleCount",
+          "type": "() => number"
+        },
+        {
+          "name": "isRunning",
+          "type": "() => boolean"
+        }
+      ]
+    },
+    {
+      "name": "SgPresence",
+      "module": "core",
+      "import": "import { SgPresence } from '@unas-ui/core'",
+      "description": "Enter/leave transitions for a single element (v-if / v-show / dynamic component), using the shared Unas motion presets. Interruptible (Vue reverses a running transition), profile-aware, and instant when static.",
+      "props": [
+        {
+          "name": "appear",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Animate on first render too."
+        },
+        {
+          "name": "mode",
+          "type": "\"default\" | \"in-out\" | \"out-in\" | undefined",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Transition mode when swapping between two elements."
+        },
+        {
+          "name": "preset",
+          "type": "MotionPreset | undefined",
+          "required": false,
+          "default": "\"rise\"",
+          "description": "Motion preset. `glass` condenses the element out of the frost."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgProgressRing",
+      "module": "charts",
+      "import": "import { SgProgressRing } from '@unas-ui/core/charts'",
+      "description": "Circular progress / gauge. Determinate: a real `progressbar` with value bounds; the arc eases to new values. Indeterminate (`value` omitted): a slow rotating arc, frozen under the static profile.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name."
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "100"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "size",
+          "type": "number | undefined",
+          "required": false,
+          "default": "56"
+        },
+        {
+          "name": "thickness",
+          "type": "number | undefined",
+          "required": false,
+          "default": "5"
+        },
+        {
+          "name": "tone",
+          "type": "\"success\" | \"warning\" | \"danger\" | \"neutral\" | \"accent\" | undefined",
+          "required": false,
+          "default": "\"accent\""
+        },
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Current value; omit for an indeterminate ring."
+        },
+        {
+          "name": "valueText",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Text shown in the centre; defaults to the percentage. Use the `default` slot for custom content."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgPromptInput",
+      "module": "ai",
+      "import": "import { SgPromptInput } from '@unas-ui/core/ai'",
+      "description": "Prompt composer: auto-growing textarea on glass, Enter to send / Shift+Enter for a new line (IME-safe), a stop control while a response is running, optional character limit, and slots for attachments, tools and a model selector. Provider-agnostic: it only emits `submit` and `stop`.",
+      "props": [
+        {
+          "name": "busy",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "A response is being generated: the send button becomes a stop button."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Enter to send · Shift+Enter for a new line\""
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Message\""
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "maxRows",
+          "type": "number | undefined",
+          "required": false,
+          "default": "8",
+          "description": "Maximum visible rows before scrolling."
+        },
+        {
+          "name": "modelValue",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"\""
+        },
+        {
+          "name": "placeholder",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Ask anything…\""
+        },
+        {
+          "name": "sendLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Send message\""
+        },
+        {
+          "name": "stopLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Stop generating\""
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: string]"
+        },
+        {
+          "name": "submit",
+          "payload": "[value: string]"
+        },
+        {
+          "name": "stop",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "attachments",
+          "type": "{}"
+        },
+        {
+          "name": "tools",
+          "type": "{}"
+        },
+        {
+          "name": "model",
+          "type": "{}"
+        }
+      ],
+      "exposed": [
+        {
+          "name": "focus",
+          "type": "() => void | undefined"
+        }
+      ]
+    },
+    {
+      "name": "SgReveal",
+      "module": "core",
+      "import": "import { SgReveal } from '@unas-ui/core'",
+      "description": "Progressive reveal when the content scrolls into view (pooled IntersectionObserver). Accessibility contract: content is NEVER hidden on the server, without JavaScript, under reduced motion or the static profile. It is only put in its pending state after mount, when motion is allowed, and revealed as soon as it intersects the viewport.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "delay",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0",
+          "description": "Delay in ms (scaled by the motion profile through CSS)."
+        },
+        {
+          "name": "preset",
+          "type": "MotionPreset | undefined",
+          "required": false,
+          "default": "\"rise\""
+        },
+        {
+          "name": "repeat",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Hide again when leaving the viewport, to replay on return."
+        },
+        {
+          "name": "stagger",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Reveal direct children one after another instead of the wrapper as a whole."
+        },
+        {
+          "name": "threshold",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.12",
+          "description": "Fraction of the element that must be visible (0–1)."
+        }
+      ],
+      "events": [
+        {
+          "name": "revealed",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgSectionHeader",
+      "module": "core",
+      "import": "import { SgSectionHeader } from '@unas-ui/core'",
+      "description": "Section header: heading, optional description and inline actions. Use inside cards or page sections.",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "eyebrow",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "level",
+          "type": "2 | 3 | 4 | undefined",
+          "required": false,
+          "default": "2"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "meta",
+          "type": "{}"
+        },
+        {
+          "name": "actions",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgShimmerText",
+      "module": "effects",
+      "import": "import { SgShimmerText } from '@unas-ui/core/effects'",
+      "description": "A slow band of light sweeps across text (titles, \"thinking…\" states, highlights). The text keeps its real colour underneath, so contrast never depends on the animation; static profile / reduced motion: plain text.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"span\""
+        },
+        {
+          "name": "period",
+          "type": "number | undefined",
+          "required": false,
+          "default": "3.2"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgSpaceButton",
+      "module": "core",
+      "import": "import { SgSpaceButton } from '@unas-ui/core'",
+      "description": "Entity selector button: a well-styled button with an initials avatar, name (at most two lines) and detail. Two wirings: - button (default): the application attaches its switch menu (popup PrimeVue Menu); - native control: a `<select>` placed in the default slot covers the button transparently. It carries the role, name and value; the button is only its presentation, hidden from assistive technologies.",
+      "props": [
+        {
+          "name": "detail",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "expanded",
+          "type": "boolean | undefined",
+          "required": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgSparkline",
+      "module": "charts",
+      "import": "import { SgSparkline } from '@unas-ui/core/charts'",
+      "description": "Inline trend line for KPIs and table cells. Exposed to assistive technologies as one image whose name summarises the trend (first → last, min, max) unless a custom `label` is given.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name prefix, e.g. \"Requests, last 24 hours\"."
+        },
+        {
+          "name": "values",
+          "type": "(number | null)[]",
+          "required": true
+        },
+        {
+          "name": "area",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "color",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"var(--chart-1)\""
+        },
+        {
+          "name": "dot",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true",
+          "description": "Highlight the last point."
+        },
+        {
+          "name": "format",
+          "type": "ValueFormat | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "height",
+          "type": "number | undefined",
+          "required": false,
+          "default": "32"
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "smooth",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "width",
+          "type": "number | undefined",
+          "required": false,
+          "default": "120"
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgSplitView",
+      "module": "core",
+      "import": "import { SgSplitView } from '@unas-ui/core'",
+      "description": "Accessible split view / resizable panels. The divider is a focusable WAI-ARIA `separator` with value attributes, keyboard support (arrows, Shift, Home, End, Enter), pointer/touch dragging and double-click reset. Panels keep their own scroll; nothing is positioned absolutely.",
+      "props": [
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | undefined",
+          "required": false,
+          "default": "50",
+          "description": "Value restored by double-click or Enter."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "max",
+          "type": "number | undefined",
+          "required": false,
+          "default": "85",
+          "description": "Maximum percentage for the start panel; raised to `min` when `min > max`."
+        },
+        {
+          "name": "min",
+          "type": "number | undefined",
+          "required": false,
+          "default": "15",
+          "description": "Minimum percentage for the start panel."
+        },
+        {
+          "name": "modelValue",
+          "type": "number | undefined",
+          "required": false,
+          "default": "50",
+          "description": "Percentage of the available space allocated to the start panel (`v-model`)."
+        },
+        {
+          "name": "orientation",
+          "type": "SplitViewOrientation | undefined",
+          "required": false,
+          "default": "\"horizontal\""
+        },
+        {
+          "name": "step",
+          "type": "number | undefined",
+          "required": false,
+          "default": "5",
+          "description": "Keyboard step in percentage points; Shift multiplies it by two."
+        }
+      ],
+      "events": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: number]"
+        },
+        {
+          "name": "resize",
+          "payload": "[value: number]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "start",
+          "type": "{}"
+        },
+        {
+          "name": "handle",
+          "type": "{ value: number; orientation: SplitViewOrientation; }"
+        },
+        {
+          "name": "end",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgSpotlight",
+      "module": "effects",
+      "import": "import { SgSpotlight } from '@unas-ui/core/effects'",
+      "description": "Spotlight: a soft pool of light follows the pointer across a region (sections, bento grids, hero areas). Glass surfaces inside it become visibly lit where the light passes. Pure CSS painting driven by two custom properties; one rAF-coalesced listener on the region, none on touch devices or when static.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "intensity",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.6",
+          "description": "0–1."
+        },
+        {
+          "name": "size",
+          "type": "number | undefined",
+          "required": false,
+          "default": "420",
+          "description": "Light radius in px."
+        },
+        {
+          "name": "tone",
+          "type": "\"sage\" | \"neutral\" | \"sand\" | undefined",
+          "required": false,
+          "default": "\"neutral\"",
+          "description": "Light colour family."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgStagger",
+      "module": "core",
+      "import": "import { SgStagger } from '@unas-ui/core'",
+      "description": "Animated list: entering children cascade in, leaving children fade out, and the rest glide to their new position (FLIP via TransitionGroup move classes and the `gentle` spring). Children need stable `key`s.",
+      "props": [
+        {
+          "name": "appear",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true",
+          "description": "Animate the initial children as well."
+        },
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\"",
+          "description": "Element rendered around the children."
+        },
+        {
+          "name": "preset",
+          "type": "MotionPreset | undefined",
+          "required": false,
+          "default": "\"rise\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgStat",
+      "module": "core",
+      "import": "import { SgStat } from '@unas-ui/core'",
+      "description": "Stat: a labelled metric with unit, optional delta and contextual hint.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "delta",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "deltaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "deltaTone",
+          "type": "DeltaTone | undefined",
+          "required": false,
+          "default": "\"neutral\""
+        },
+        {
+          "name": "hint",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "trend",
+          "type": "\"flat\" | \"up\" | \"down\" | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Direction of the change, independent of whether it is good (`deltaTone`). A latency increase is `trend=\"up\"` with `delta-tone=\"negative\"`. When omitted, the glyph follows `deltaTone` (legacy behaviour)."
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "icon",
+          "type": "{}"
+        },
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgStepper",
+      "module": "core",
+      "import": "import { SgStepper } from '@unas-ui/core'",
+      "description": "Accessible multi-step progress indicator. The container is a labelled <nav> wrapping an ordered list. Steps are indicative by default; in `clickable` mode each step is a <button> with a roving tabindex, arrow-key navigation wrapping across enabled steps and Enter/Space activation. Disabled steps are skipped.",
+      "props": [
+        {
+          "name": "items",
+          "type": "StepperItem[]",
+          "required": true
+        },
+        {
+          "name": "modelValue",
+          "type": "string",
+          "required": true,
+          "description": "Id of the current step (`v-model`)."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "clickable",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Makes every non-disabled step activatable with pointer and keyboard."
+        },
+        {
+          "name": "orientation",
+          "type": "StepperOrientation | undefined",
+          "required": false,
+          "default": "\"horizontal\""
+        }
+      ],
+      "events": [
+        {
+          "name": "select",
+          "payload": "[item: StepperItem]"
+        },
+        {
+          "name": "update:modelValue",
+          "payload": "[id: string]"
+        }
+      ],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgSurface",
+      "module": "core",
+      "import": "import { SgSurface } from '@unas-ui/core'",
+      "description": "Unas Glass surface — the material primitive every panel, card and overlay is built on. Materials: soft (historic Unas glass), frosted, crystal, smoked, solid; plus the legacy names `glass` (= soft), `glass-strong` (= frosted) and `well` (recessed, not glass). Depth expresses the optical hierarchy (0 canvas → 5 floating). `reactive` adds a pointer-following specular light, `liquid` a slowly drifting light, `interactive` hover lift and press feedback.",
+      "props": [
+        {
+          "name": "as",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"div\""
+        },
+        {
+          "name": "depth",
+          "type": "GlassDepth | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Optical depth 0–5. Defaults per material (soft 2, frosted 4, crystal 3, smoked 3, solid 1)."
+        },
+        {
+          "name": "grain",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Fine mineral grain texture."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Hover lift, press settle and focus ring — use with a focusable `as` (button, a)."
+        },
+        {
+          "name": "liquid",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Slow drift of the light direction (paused by the static profile and reduced motion)."
+        },
+        {
+          "name": "material",
+          "type": "\"glass\" | \"soft\" | \"frosted\" | \"crystal\" | \"smoked\" | \"solid\" | \"glass-strong\" | \"well\" | undefined",
+          "required": false,
+          "default": "\"glass\""
+        },
+        {
+          "name": "radius",
+          "type": "\"m\" | \"l\" | \"xl\" | \"s\" | undefined",
+          "required": false,
+          "default": "\"l\""
+        },
+        {
+          "name": "reactive",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false",
+          "description": "Pointer-following specular light and rim catch (fine pointers only, inert when static)."
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgTimeline",
+      "module": "core",
+      "import": "import { SgTimeline } from '@unas-ui/core'",
+      "description": "Timeline: ordered list of dated events with a tone and optional textual status.",
+      "props": [
+        {
+          "name": "items",
+          "type": "TimelineItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgTokenUsage",
+      "module": "ai",
+      "import": "import { SgTokenUsage } from '@unas-ui/core/ai'",
+      "description": "Token / context budget: a segmented meter (input, output, cached…) against a limit, with a tone that warns before the budget is exhausted. Exposed as a `meter` with a complete value text.",
+      "props": [
+        {
+          "name": "limit",
+          "type": "number",
+          "required": true,
+          "description": "Budget / context window."
+        },
+        {
+          "name": "segments",
+          "type": "TokenUsageSegment[]",
+          "required": true
+        },
+        {
+          "name": "dangerAt",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.92",
+          "description": "Fraction from which it is critical."
+        },
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Context window\""
+        },
+        {
+          "name": "locale",
+          "type": "string | undefined",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "unit",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"tokens\""
+        },
+        {
+          "name": "warnAt",
+          "type": "number | undefined",
+          "required": false,
+          "default": "0.75",
+          "description": "Fraction of the limit from which the meter warns (0–1)."
+        }
+      ],
+      "events": [],
+      "slots": [],
+      "exposed": []
+    },
+    {
+      "name": "SgToolbar",
+      "module": "core",
+      "import": "import { SgToolbar } from '@unas-ui/core'",
+      "description": "Accessible WAI-ARIA toolbar: one tab stop shared by its controls (roving tabindex), arrow-key navigation, Home/End, optional wrap-around and RTL-aware horizontal keys. Items remain native controls rendered in the default slot; groups are plain `role=\"group\"` containers.",
+      "props": [
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false
+        },
+        {
+          "name": "loop",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | undefined",
+          "required": false,
+          "default": "\"horizontal\""
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    },
+    {
+      "name": "SgToolCall",
+      "module": "ai",
+      "import": "import { SgToolCall } from '@unas-ui/core/ai'",
+      "description": "A tool / function call made by an agent: name, status, duration, arguments and result. Collapsible through a disclosure button (aria-expanded/aria-controls); status changes are announced politely. Arguments are shown as formatted JSON; the result is a slot so any renderer can be used.",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "args",
+          "type": "unknown",
+          "required": false,
+          "default": "undefined",
+          "description": "Arguments object (JSON-serialisable) or a preformatted string."
+        },
+        {
+          "name": "argsLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Arguments\""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean | undefined",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "duration",
+          "type": "number | undefined",
+          "required": false,
+          "default": "undefined",
+          "description": "Duration in ms."
+        },
+        {
+          "name": "resultLabel",
+          "type": "string | undefined",
+          "required": false,
+          "default": "\"Result\""
+        },
+        {
+          "name": "status",
+          "type": "ToolCallStatus | undefined",
+          "required": false,
+          "default": "\"pending\""
+        },
+        {
+          "name": "statusLabels",
+          "type": "Partial<Record<ToolCallStatus, string>> | undefined",
+          "required": false,
+          "default": "{}"
+        }
+      ],
+      "events": [],
+      "slots": [
+        {
+          "name": "default",
+          "type": "{}"
+        }
+      ],
+      "exposed": []
+    }
+  ]
+}

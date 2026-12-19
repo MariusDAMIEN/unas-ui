@@ -1,53 +1,107 @@
 import { Meta, Canvas } from '@storybook/addon-docs/blocks'
+import { GLASS_MATERIALS, GLASS_DEPTHS } from '@unas-ui/core'
 import * as Stories from './GlassMaterials.stories'
 
 <Meta of={Stories} />
 
 # Glass &amp; Materials
 
-Soft Glass defines four surface materials. Each maps to CSS tokens for background, blur,
-saturation and shadow, so reduced transparency and theme changes propagate automatically.
-
-| Material     | Class / `SgSurface` prop                      | Description                                                           | Usage                          |
-| ------------ | --------------------------------------------- | --------------------------------------------------------------------- | ------------------------------ |
-| Glass        | `sg-glass` / `material="glass"`               | Translucent ivory with 30 px blur and 175% saturation; lifted shadow. | Navigation, tiles, queues.     |
-| Strong glass | `sg-glass-strong` / `material="glass-strong"` | Denser translucent surface with floating shadow.                      | Menus and mobile drawer.       |
-| Solid        | `sg-solid` / `material="solid"`               | Near-opaque reading surface (no backdrop blur); hairline shadow.      | Dense content, tables, forms.  |
-| Well         | `sg-well` / `material="well"`                 | Recessed ink wash without blur.                                       | Inputs, chips, compact blocks. |
-
-## Key material tokens
-
-| Token               | Light                    | Dark                     |
-| ------------------- | ------------------------ | ------------------------ |
-| `--sg-glass`        | `#f8f7f38f`              | `#22282585`              |
-| `--sg-glass-strong` | `#f8f7f3bd`              | `#1e2421bd`              |
-| `--sg-solid`        | `#fcfbf8f5`              | `#1c221ff2`              |
-| `--sg-well`         | `#29342e0e`              | `#ffffff0f`              |
-| `--sg-active`       | `#fffffff0`              | `#ffffff26`              |
-| `--sg-blur`         | `30px`                   | `30px`                   |
-| `--sg-saturate`     | `175%`                   | `175%`                   |
-| `--sg-solid-blur`   | `0px`                    | `0px`                    |
-| `--sg-field`        | `rgba(255,255,255,0.66)` | `rgba(255,255,255,0.07)` |
-
-## Live materials
+Unas Glass is a material system, not a blur utility. Glass is perceived through **what lies behind it**
+(frost diffusing ambient light), **light** (a specular sheen and a 1 px rim that brightens on the side facing a
+global light direction) and **depth** (an optical shadow scale). Every material is one rendering rule fed by
+tokens, so themes, reduced transparency, high contrast and forced colours apply automatically.
 
 <Canvas of={Stories.Live} />
 
-## Performance note: why solid has no blur
+## Materials
 
-`.sg-solid` is used for large reading panels, tables and forms. Backdrop blur on large, nearly
-opaque areas is expensive on mobile GPUs and barely visible. Solid surfaces are therefore
-near-opaque without `backdrop-filter`; glass retains blur because it floats over ambient light.
+The table is generated from `GLASS_MATERIALS` — the same catalogue used by the Glass Lab and the AI metadata.
 
-## Reduced transparency
+<table>
+  <thead>
+    <tr>
+      <th>Material</th>
+      <th>Use</th>
+      <th>Default depth</th>
+      <th>GPU cost</th>
+      <th>Legibility</th>
+    </tr>
+  </thead>
+  <tbody>
+    {GLASS_MATERIALS.map((m) => (
+      <tr key={m.name}>
+        <td>
+          <code>{m.name}</code>
+        </td>
+        <td>{m.use}</td>
+        <td>{m.depth}</td>
+        <td>{m.cost}</td>
+        <td>{m.legibility}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
-When the runtime resolves `reduceTransparency` to true, `sg-reduce-transparency` on `<html>` makes
-every surface, overlay, field and tooltip opaque and removes backdrop filters. The same preference
-applies to PrimeVue overlays.
+```vue
+<SgSurface material="frosted" :depth="4" reactive>…</SgSurface>
+<!-- or, without a component -->
+<div class="sg-mat sg-mat--frosted sg-depth-4">…</div>
+```
 
-## Best practices
+Legacy names keep working: `material="glass"` renders `soft`, `material="glass-strong"` renders `frosted`, and
+`well` stays a recessed (non-glass) area. The `.sg-glass`, `.sg-glass-strong`, `.sg-solid` and `.sg-well`
+utility classes are unchanged.
 
-- Use glass for floating or navigational surfaces over ambient light; use solid for reading.
-- Do not place body text directly on busy backgrounds; place it on a solid surface or well.
-- Avoid nesting glass surfaces; choose the lowest material that satisfies the hierarchy.
-- Test both light/dark themes and reduced transparency when introducing custom surfaces.
+## Optical depth
+
+<ul>
+  {GLASS_DEPTHS.map((d) => (
+    <li key={d.depth}>
+      <code>sg-depth-{d.depth}</code> — {d.role}
+    </li>
+  ))}
+</ul>
+
+## Behaviours
+
+| Prop / class                          | Effect                                                                                             | Cost and preferences                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `reactive` / `sg-mat--reactive`       | Specular highlight and rim catch follow the pointer (`--glass-px`, `--glass-py`, `--glass-hover`). | One passive, rAF-coalesced listener; none on touch or when static.         |
+| `liquid` / `sg-mat--liquid`           | The light direction drifts slowly (registered `--glass-flow` angle).                               | Paused by the static profile and reduced motion.                           |
+| `interactive` / `sg-mat--interactive` | Hover lift (one depth step), press settle, focus ring.                                             | Use on a focusable element.                                                |
+| `grain` / `sg-mat--grain`             | Fine mineral texture.                                                                              | `data:` image: needs `img-src data:` under CSP, silently absent otherwise. |
+
+## Tokens
+
+| Token                                   | Role                                                     |
+| --------------------------------------- | -------------------------------------------------------- |
+| `--glass-light-angle`                   | Global light direction (default `155deg`, top-left).     |
+| `--glass-<material>-tint`               | Surface colour and opacity.                              |
+| `--glass-<material>-blur` / `-saturate` | Backdrop frost.                                          |
+| `--glass-<material>-brightness`         | Backdrop brightness (smoked darkens, crystal brightens). |
+| `--glass-<material>-sheen`              | Strength of the diagonal specular sheen.                 |
+| `--glass-<material>-rim` / `-rim-shade` | Rim light on the lit edge / opposite edge.               |
+| `--glass-<material>-edge`               | Hairline edge colour.                                    |
+| `--depth-0` … `--depth-5`               | Optical shadow scale (light and dark values).            |
+| `--glass-glow`                          | Reactive highlight strength.                             |
+
+Tune them interactively and copy the overrides in the **Glass Lab** (Labs → Glass Lab).
+
+## Honesty about the rendering
+
+The rim and sheen are a **lighting approximation** drawn with gradients; refraction is simulated, not computed.
+There is no ray tracing and no displacement of the backdrop. This keeps every material cheap and CSP-safe.
+
+## Accessibility
+
+- Text on `soft`, `frosted`, `crystal` and `solid` keeps ≥ 4.5:1 over the Unas grounds (tested with the tint
+  composited and blur ignored — the worst case). Over photography use `frosted` or `solid`.
+- `smoked` is a dark island: it adopts the dark text roles automatically, and surfaces nested inside it get
+  their dark material values (regression-tested).
+- Reduced transparency makes every material opaque; high contrast removes decorative light; forced colours
+  replace the layers with a system border.
+
+## Performance
+
+Blur is the main GPU cost. Prefer `solid` for large reading areas, long tables and low-power devices, and avoid
+stacking more than two blurred layers on top of each other.

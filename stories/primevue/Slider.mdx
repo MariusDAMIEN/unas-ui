@@ -25,19 +25,18 @@ const threshold = ref(40)
 ## Examples
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Default} />
 <Canvas of={Stories.Range} />
 <Canvas of={Stories.Disabled} />
 <Controls of={Stories.Default} />
 
 ## Key properties
 
-| Property           | Type    | Description            |
-| ------------------ | ------- | ---------------------- | ------------------------------------- |
-| `modelValue`       | number  | number[]               | Single value or `[start, end]` range. |
-| `min / max / step` | number  | Bounds and increment.  |
-| `range`            | boolean | Two-handle range mode. |
-| `disabled`         | boolean | Disables interaction.  |
+| Property           | Type                 | Description                           |
+| ------------------ | -------------------- | ------------------------------------- |
+| `modelValue`       | `number \| number[]` | Single value or `[start, end]` range. |
+| `min / max / step` | number               | Bounds and increment.                 |
+| `range`            | boolean              | Two-handle range mode.                |
+| `disabled`         | boolean              | Disables interaction.                 |
 
 ## Accessibility and best practices
 

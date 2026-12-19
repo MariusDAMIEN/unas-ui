@@ -139,7 +139,9 @@ describe('Soft Glass runtime', () => {
     expect(Object.keys(seen!).sort()).toEqual([
       'choices',
       'dark',
+      'highContrast',
       'labels',
+      'motionProfile',
       'reduceMotion',
       'reduceTransparency',
     ])
@@ -167,5 +169,25 @@ describe('Soft Glass runtime', () => {
     current.choices.theme = 'dark'
     await nextTick()
     expect(current.dark.value).toBe(true)
+  })
+
+  it('is SSR-safe when root is null and applies contrast preference classes on a DOM root', async () => {
+    const ssrRuntime = createSoftGlass({
+      root: null,
+      storage: null,
+      initial: { theme: 'dark', contrast: 'more' },
+    })
+    expect(ssrRuntime.dark.value).toBe(true)
+    expect(ssrRuntime.highContrast.value).toBe(true)
+    ssrRuntime.dispose()
+
+    const root = document.createElement('div')
+    current = createSoftGlass({ root, storage: null, initial: { contrast: 'more' } })
+    await nextTick()
+    expect(root.classList.contains('sg-high-contrast')).toBe(true)
+    current.choices.contrast = 'normal'
+    await nextTick()
+    expect(root.classList.contains('sg-high-contrast')).toBe(false)
+    expect(root.classList.contains('sg-contrast-normal')).toBe(true)
   })
 })

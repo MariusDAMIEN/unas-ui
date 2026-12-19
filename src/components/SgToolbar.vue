@@ -282,7 +282,7 @@ onBeforeUnmount(() => {
   }
 }
 
-:global(:root.sg-reduce-transparency) .sg-toolbar {
+:root.sg-reduce-transparency .sg-toolbar {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

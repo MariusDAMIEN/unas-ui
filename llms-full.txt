@@ -1,0 +1,991 @@
+# Unas UI — full reference for agents (@unas-ui/core@0.3.0)
+
+Generated from the sources by scripts/generate-metadata.mjs. Do not edit by hand.
+
+
+Instructions for coding agents (Claude Code, Codex, Antigravity…) **using** Unas UI in an application, and for
+agents **contributing** to this repository. Keep context small: read `llms.txt` first (one line per component),
+then only the entries you need in `llms-full.txt` or `metadata/components.json`.
+
+## 1. Setup (once per application)
+
+```ts
+import { createApp } from 'vue'
+import { createSoftGlass } from '@unas-ui/core/host'
+import '@unas-ui/core/style.css'
+
+createApp(App).use(createSoftGlass()).mount('#app')
+```
+
+Entries: `@unas-ui/core` (components, glass, motion), `@unas-ui/core/charts`, `@unas-ui/core/ai`,
+`@unas-ui/core/effects` (opt-in, decorative). PrimeVue controls listed in `@unas-ui/core/catalog` are already
+dressed — import them from `primevue/<name>` and do not restyle them.
+
+## 2. Composition rules
+
+1. **Use a component before writing markup.** Cards → `SgCard`; panels → `SgSurface`; page titles →
+   `SgPageHeader`; KPIs → `SgStat` / `SgAnimatedNumber`; lists of facts → `SgDescriptionList`; empty states →
+   `SgEmptyState`; layout mosaics → `SgBentoGrid`; app shell → `SgAppFrame` + `SgNavRail`; charts →
+   `@unas-ui/core/charts`; conversations → `@unas-ui/core/ai`.
+2. **Never hand-write glass.** No custom `backdrop-filter`, translucent `rgba` backgrounds or shadows. Use
+   `<SgSurface material depth>` or the classes `sg-mat sg-mat--<material> sg-depth-<n>`.
+3. **Choose the material by role:**
+   - `soft` — default for cards, tiles and navigation over ambient light;
+   - `frosted` — menus, popovers, drawers, anything over busy content;
+   - `crystal` — decorative hero accents over calm backgrounds (not long text);
+   - `smoked` — a dark island inside a light UI (media bars, HUDs, command surfaces);
+   - `solid` — tables, forms, long reading, dense data.
+4. **Depth expresses hierarchy, not decoration:** 0 canvas · 1 container · 2 card · 3 panel/navigation ·
+   4 menu/popover · 5 dialog/floating. Do not nest cards in cards; nest at most one material inside another.
+5. **Only tokens.** Colours `var(--ink | --ink-2 | --ink-3 | --now | --success | --attn | --fault | --info)`,
+   spacing `var(--s1…s10)`, radii `var(--r-*)`, type `var(--t-*)`, charts `var(--chart-1…6)`. No hex values in
+   application CSS. Status colours always come with text or an icon.
+6. **Glass needs light behind it.** Put `SgAmbientLight` (app background) or `SgAurora` (section) behind glass,
+   or use `solid` on flat backgrounds.
+
+## 3. Motion rules
+
+- Use `SgPresence` (enter/leave), `SgStagger` (lists), `SgReveal` (on scroll), `SgAnimatedNumber`,
+  `SgAnimatedText`, `useFlip`, `animate()` and the directives `v-magnetic`, `v-tilt`, `v-glass-light`.
+- Never use raw `setInterval`/`requestAnimationFrame` loops or hard-coded durations: use `var(--m-*)` and
+  `var(--spring-<name>)` / `var(--spring-<name>-duration)` so the motion profile and reduced motion apply.
+- Profile: `subtle` for business applications (default), `expressive`/`immersive` for showcases only.
+- Content must never depend on an animation: everything is visible without JavaScript and when static.
+
+## 4. Accessibility rules (WCAG 2.2 AA)
+
+- Every interactive element is a real `button`, `a` or form control with an accessible name.
+- Charts need a `label`; they render their own data table — do not hide it.
+- Do not remove focus outlines; do not put interactive content inside a clickable `SgCard` (use `#actions`).
+- Effects are decorative: never convey information through them.
+- Test both themes; respect `reduce`/`full` preferences exposed by `useSoftGlass()`.
+
+## 5. Performance rules
+
+- Import effects only where they are shown; one `SgParticleField`/`SgAurora` per view is plenty.
+- Prefer `solid` for long tables and low-power targets; blur is the main GPU cost.
+- Charts and effects pause off-screen by themselves — do not add your own observers.
+
+## 6. Recipes
+
+- **Dashboard:** `SgAppFrame` → `SgPageHeader` → `SgBentoGrid` of `SgCard` (KPIs with `SgStat` +
+  `SgSparkline`, one `SgLineChart`) → PrimeVue `DataTable` in a `solid` card.
+- **AI workspace:** `SgChatContainer` with `SgChatMessage`/`SgToolCall` children and `SgPromptInput` in the
+  `#composer` slot; `SgTokenUsage` in a side `SgCard`.
+- **Settings:** `SgPageHeader` + `solid` `SgCard`s with `SgField` + PrimeVue inputs; `SgAlert` for outcomes.
+- **Landing:** `SgAurora` behind a hero with `SgAnimatedText`; `SgReveal` sections; `SgBentoGrid` features.
+
+## 7. Contributing to this repository
+
+- Validate with `npm run format:check && npm run lint && npm run type-check && npm test && npm run build &&
+npm run metadata:check`; visual checks with `npm run test:e2e` and Storybook (`npm run storybook`).
+- After changing a component API, run `npm run metadata` and commit `metadata/`, `llms.txt`, `llms-full.txt`.
+- Scoped CSS: never write `:global(.x) .y` (Vue drops `.y`); write `.x .y`. Use logical properties (RTL guard).
+- Never weaken lint, type or test settings to make a change pass.
+
+## Component API
+
+### SgAlert
+
+`import { SgAlert } from '@unas-ui/core'`
+
+Alert: inline feedback with a semantic tone. Use `live` for messages inserted dynamically.
+
+- Props:
+  - dismissible: `boolean | undefined` = false
+  - live: `boolean | undefined` = false — When true, the alert announces itself (role="alert" for danger/warning, "status" otherwise).
+  - title: `string | undefined`
+  - tone: `AlertTone | undefined` = "info"
+- Events:
+  - dismiss: `[]`
+- Slots:
+  - icon
+  - default
+  - actions
+
+### SgAmbientLight
+
+`import { SgAmbientLight } from '@unas-ui/core'`
+
+Ambient light: two canvases cross-faded (0.7 s), grain overlaid, repainted after resize. Purely decorative: hidden from assistive technologies and print.
+
+- Props:
+  - ambiance: `"dore" | "montagne" | "neutre" | undefined` = "dore"
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgAnimatedNumber
+
+`import { SgAnimatedNumber } from '@unas-ui/core'`
+
+Animated, locale-formatted number. The visible digits tween; assistive technologies only ever read the final value (no chatter mid-animation). Interruptible: a new value continues from the number currently displayed. One requestAnimationFrame loop per instance, only while tweening; cancelled on unmount.
+
+- Props:
+  - value (required): `number`
+  - duration: `number | undefined` = 900 — Tween duration in ms at the `subtle` profile.
+  - format: `Intl.NumberFormatOptions | undefined` = undefined — Intl.NumberFormat options (currency, percent, compact notation, fraction digits…).
+  - from: `number | undefined` = undefined — Starting value for the first animation; defaults to `value` (no initial animation).
+  - locale: `string | undefined` = undefined
+- Events:
+  - settled: `[value: number]`
+- Slots:
+  (none)
+
+### SgAnimatedText
+
+`import { SgAnimatedText } from '@unas-ui/core'`
+
+Text revealed word by word (or character by character) when it enters the viewport. Screen readers get the whole sentence once; the animated pieces are hidden from them. Static profile / reduced motion: plain text.
+
+- Props:
+  - text (required): `string`
+  - as: `string | undefined` = "span"
+  - by: `"word" | "char" | undefined` = "word" — Split unit. `char` suits short display lines only.
+  - delay: `number | undefined` = 0 — Delay before the first piece, ms.
+  - preset: `MotionPreset | undefined` = "blur"
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgAppFrame
+
+`import { SgAppFrame } from '@unas-ui/core'`
+
+Soft Glass application frame: floating navigation on the inline-start side, sticky top bar, main content. Below 1000 px the navigation becomes a modal drawer (APG dialog pattern): closed it is inert; open, the rest of the frame is inert, Tab and Shift+Tab cycle inside the drawer, Escape closes it and focus returns to the button that opened it. Overlays opened from the drawer (teleported menus) stay active.
+
+- Props:
+  - contentId: `string | undefined` = "content"
+  - navLabel: `string | undefined`
+  - navOpen: `boolean | undefined` = false
+  - toggleLabel: `string | undefined`
+- Events:
+  - update:navOpen: `[value: boolean]`
+- Slots:
+  - nav
+  - bar
+  - default
+
+### SgAurora
+
+`import { SgAurora } from '@unas-ui/core/effects'`
+
+Ambient aurora: three pre-blurred mineral light fields drift slowly behind glass. Only `transform` is animated (compositor-only; the blur is rasterised once), the animation pauses off-screen and in hidden tabs, and the scene freezes under the static profile / reduced motion. Purely decorative (aria-hidden), absent in print.
+
+- Props:
+  - intensity: `number | undefined` = 0.8 — 0–1 overall strength.
+  - period: `number | undefined` = 28 — Seconds for one drift cycle at the subtle profile.
+  - position: `"fixed" | "absolute" | undefined` = "absolute" — Cover the viewport (`fixed`) or the nearest positioned ancestor (`absolute`).
+  - tone: `"mineral" | "dawn" | "dusk" | undefined` = "mineral" — Palette of the light fields.
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgBarChart
+
+`import { SgBarChart } from '@unas-ui/core/charts'`
+
+Bar chart for non-negative values: one series, value labels, horizontal scroll on narrow screens, an empty state and a visually hidden data table as the accessible alternative.
+
+- Props:
+  - label (required): `string` — Accessible name describing the metric and period.
+  - points (required): `BarChartPoint[]` — Non-negative finite values. Invalid points are omitted.
+  - emptyLabel: `string | undefined` = "No data available"
+  - unit: `string | undefined` = ""
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgBentoGrid
+
+`import { SgBentoGrid } from '@unas-ui/core'`
+
+Bento grid: a dense, responsive mosaic of tiles. Tiles set their span with SgBentoItem; the grid reflows by its own width (container queries), not the viewport, so it works in sidebars and split views. Below the `stack` width every tile becomes full-width in source order (reading order is never changed visually).
+
+- Props:
+  - as: `string | undefined` = "div"
+  - columns: `2 | 3 | 4 | 6 | undefined` = 4 — Columns at full width.
+  - gap: `"md" | "sm" | "lg" | undefined` = "md"
+  - rowHeight: `string | undefined` = "160px" — Minimum row height.
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgBentoItem
+
+`import { SgBentoItem } from '@unas-ui/core'`
+
+A tile inside SgBentoGrid. Spans are clamped to the available columns as the grid narrows.
+
+- Props:
+  - as: `string | undefined` = "div"
+  - colSpan: `1 | 2 | 3 | 4 | 6 | undefined` = 1
+  - rowSpan: `1 | 2 | 3 | undefined` = 1
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgBrand
+
+`import { SgBrand } from '@unas-ui/core'`
+
+Generic brand mark: a triangular glyph followed by the application's label.
+
+- Props:
+  - label: `string | undefined` = "UNAS"
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgCard
+
+`import { SgCard } from '@unas-ui/core'`
+
+Glass card: a structured SgSurface (media, eyebrow, title, description, actions, body, footer). Navigation cards use `href`: the title becomes the link and its hit area is stretched over the whole card (one tab stop, a real link for assistive technologies), while buttons placed in `#actions` stay independently clickable above it. Never wrap other interactive content in a clickable card.
+
+- Props:
+  - as: `string | undefined` = "article"
+  - depth: `GlassDepth | undefined` = undefined
+  - description: `string | undefined` = undefined
+  - eyebrow: `string | undefined` = undefined
+  - headingLevel: `2 | 3 | 4 | undefined` = 3 — Heading level of the title.
+  - href: `string | undefined` = undefined — Makes the whole card navigate to this URL through its title link.
+  - liquid: `boolean | undefined` = false
+  - material: `GlassMaterial | undefined` = "soft"
+  - padding: `"md" | "sm" | "lg" | "none" | undefined` = "md"
+  - reactive: `boolean | undefined` = undefined — Pointer light. Defaults to `true` for link cards.
+  - tilt: `boolean | undefined` = false — Subtle 3D tilt towards the pointer (fine pointers, not static).
+  - title: `string | undefined` = undefined
+- Events:
+  (none)
+- Slots:
+  - media
+  - header
+  - actions
+  - default
+  - footer
+
+### SgChatContainer
+
+`import { SgChatContainer } from '@unas-ui/core/ai'`
+
+Conversation viewport: a `log` region that keeps the newest message in view while the reader is at the bottom, never yanks them away while they read history, and offers a "jump to latest" control when new content arrives out of view. Scroll position is read on scroll only (passive), new content detected with a MutationObserver + ResizeObserver; both are released on unmount.
+
+- Props:
+  - jumpLabel: `string | undefined` = "Jump to latest"
+  - label: `string | undefined` = "Conversation"
+  - threshold: `number | undefined` = 80 — Distance in px from the bottom still considered "at the bottom".
+- Events:
+  (none)
+- Slots:
+  - default
+  - composer
+- Exposed:
+  - scrollToEnd: `(smooth?: boolean) => void`
+
+### SgChatMessage
+
+`import { SgChatMessage } from '@unas-ui/core/ai'`
+
+One message in a conversation. Content is the default slot: render Markdown, code or rich parts with your own renderer (provider-agnostic). While `streaming`, a caret breathes at the end and the message is `aria-busy` so screen readers wait for the complete text instead of reading every token.
+
+- Props:
+  - role (required): `ChatRole`
+  - author: `string | undefined` = undefined — Visible author name; defaults to the role label.
+  - datetime: `string | undefined` = undefined — Machine-readable timestamp (ISO) shown with `time`.
+  - error: `string | undefined` = undefined
+  - roleLabels: `Partial<Record<ChatRole, string>> | undefined` = {} — Role labels for localisation.
+  - streaming: `boolean | undefined` = false
+  - time: `string | undefined` = undefined — Human-readable time.
+- Events:
+  (none)
+- Slots:
+  - avatar
+  - default
+  - actions
+
+### SgCodeBlock
+
+`import { SgCodeBlock } from '@unas-ui/core'`
+
+Accessible code block: semantic `<pre><code>` content, decorative line numbers hidden from assistive technologies, an accessible copy button with a polite live region and a keyboard focusable scroll region. The code itself is always rendered left-to-right, while the header and actions follow the inherited (possibly RTL) writing direction through logical properties.
+
+- Props:
+  - code (required): `string` — Raw code shown in the block and copied as-is (without line numbers).
+  - ariaLabel: `string | undefined` = undefined — Accessible name of the scrollable code region; defaults to the localized `codeBlock` label.
+  - copyable: `boolean | undefined` = true — Show the copy-to-clipboard button in the header.
+  - filename: `string | undefined` = undefined — File name shown in the header before the language badge.
+  - language: `string | undefined` = undefined — Language name shown as a badge and optionally exposed to the code element.
+  - lineNumbers: `boolean | undefined` = true — Render line numbers (decorative, hidden from assistive technologies).
+  - maxHeight: `string | undefined` = undefined — Maximum block size of the scrollable code area (any CSS length, for example `12rem`).
+  - wrap: `boolean | undefined` = false — Wrap long lines instead of scrolling horizontally.
+- Events:
+  - copy: `[code: string]`
+- Slots:
+  - header
+  - actions
+
+### SgCommandPalette
+
+`import { SgCommandPalette } from '@unas-ui/core'`
+
+Accessible command palette following the WAI-ARIA combobox + listbox pattern. Filtering is case and diacritic insensitive, words combine with a logical AND, and disabled entries are skipped by the keyboard. The dialog is teleported to <body>, makes the rest of the page inert, locks scrolling, traps focus and returns focus to the element that was focused before opening.
+
+- Props:
+  - groups (required): `CommandGroup[]`
+  - open (required): `boolean` — Open state (`v-model:open`).
+  - ariaLabel: `string | undefined`
+  - emptyText: `string | undefined`
+  - placeholder: `string | undefined`
+- Events:
+  - update:open: `[open: boolean]`
+  - select: `[item: CommandItem]`
+- Slots:
+  - empty
+
+### SgContextMenu
+
+`import { SgContextMenu } from '@unas-ui/core'`
+
+Accessible context menu following the WAI-ARIA Menu Button / Context Menu pattern. The trigger slot receives the contextmenu and keyboard listeners (Shift+F10 / ContextMenu), the teleported menu uses roving tabindex with arrow-key navigation, Home/End, type-ahead, Enter/Space activation and Escape. Position is fixed and clamped inside the viewport (flipping horizontally and vertically, mirrored in RTL). Focus only returns to the trigger when it was inside the menu.
+
+- Props:
+  - items (required): `ContextMenuItem[]`
+  - ariaLabel: `string | undefined`
+  - disabled: `boolean | undefined` = false
+  - open: `boolean | undefined` = undefined — Open state (`v-model:open`, optional): uncontrolled when omitted.
+- Events:
+  - update:open: `[open: boolean]`
+  - select: `[id: string, item: ContextMenuItem]`
+- Slots:
+  - item
+- Exposed:
+  - openAt: `(x: number, y: number) => void`
+  - close: `(options?: { restoreFocus?: boolean | undefined; }) => void`
+
+### SgDescriptionList
+
+`import { SgDescriptionList } from '@unas-ui/core'`
+
+Description list: semantic <dl> of term/value pairs, laid out in 1 to 3 responsive columns.
+
+- Props:
+  - items (required): `DescriptionItem[]`
+  - columns: `1 | 2 | 3 | undefined` = 1
+- Events:
+  (none)
+- Slots:
+  - value
+
+### SgDiagram
+
+`import { SgDiagram } from '@unas-ui/core'`
+
+Interactive node diagram: positioned, selectable nodes (v-model = selected id) joined by edges with optional animated flow, keyboard dragging (arrow keys) when `editable`, and zoom controls. Coordinates are percentages.
+
+- Props:
+  - edges (required): `DiagramEdge[]`
+  - label (required): `string`
+  - nodes (required): `DiagramNode[]`
+  - animated: `boolean | undefined` = false
+  - editable: `boolean | undefined` = false
+  - instructions: `string | undefined` = "Use arrow keys to move this node. Hold Shift to move further."
+  - modelValue: `string | null | undefined` = null
+  - resetZoomLabel: `string | undefined` = "Reset zoom"
+  - zoomControls: `boolean | undefined` = false
+  - zoomInLabel: `string | undefined` = "Zoom in"
+  - zoomOutLabel: `string | undefined` = "Zoom out"
+- Events:
+  - select: `[id: string]`
+  - update:modelValue: `[id: string]`
+  - move: `[position: { id: string; x: number; y: number; }]`
+- Slots:
+  - icon
+
+### SgDock
+
+`import { SgDock } from '@unas-ui/core'`
+
+Floating glass dock. Items magnify by their distance to the pointer (one rAF-coalesced pointer handler on the dock, transforms only); keyboard users get a roving tabindex with arrow keys / Home / End (RTL-aware) and the same magnification on focus. Active item: `aria-current="page"`. Labels appear as tooltips on hover and focus. Magnification is disabled on touch devices and under the static profile.
+
+- Props:
+  - items (required): `DockItem[]`
+  - active: `string | undefined` = undefined — Id of the current destination.
+  - label: `string | undefined` = "Dock"
+  - magnification: `number | undefined` = 1.45 — Maximum scale of the item under the pointer.
+  - orientation: `"horizontal" | "vertical" | undefined` = "horizontal"
+  - reach: `number | undefined` = 120 — Pointer distance (px) over which neighbours are magnified.
+- Events:
+  - select: `[item: DockItem, event: MouseEvent | KeyboardEvent]`
+- Slots:
+  (none)
+
+### SgDonutChart
+
+`import { SgDonutChart } from '@unas-ui/core/charts'`
+
+Donut chart: proportional arcs with a centre total, and a legend that doubles as the accessible alternative (every segment's value and share, as a real list). Hovering a legend item isolates its arc. Arcs sweep in on mount when motion is allowed.
+
+- Props:
+  - label (required): `string`
+  - segments (required): `DonutSegment[]`
+  - caption: `string | undefined` = undefined — Centre caption under the total.
+  - emptyLabel: `string | undefined` = "No data available"
+  - format: `ValueFormat | undefined` = undefined
+  - legend: `boolean | undefined` = true
+  - locale: `string | undefined` = undefined
+  - size: `number | undefined` = 180
+  - thickness: `number | undefined` = 18
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgEmptyState
+
+`import { SgEmptyState } from '@unas-ui/core'`
+
+Empty state: icon slot, title, explanation and actions, centered in the available space.
+
+- Props:
+  - title (required): `string`
+  - description: `string | undefined`
+  - level: `2 | 3 | 4 | undefined` = 3
+- Events:
+  (none)
+- Slots:
+  - icon
+  - default
+  - actions
+
+### SgFact
+
+`import { SgFact } from '@unas-ui/core'`
+
+Fact: a value's status is read in its shape (verified: roman; to verify: underline and sand dot; hypothesis: italic, ≈, dotted). Status and source are spoken as hidden text and shown in a tooltip (WCAG 1.4.13): opened on hover, focus or touch; hoverable (no gap between the value and the bubble); closed by Escape without moving focus; a click or Enter closes or reopens it; kept inside the viewport. It is a button: its accessible name is the value, then status and source. Status is required; "verified" without a source displays as "to verify".
+
+- Props:
+  - status (required): `FactStatus`
+  - value (required): `string`
+  - attention: `boolean | undefined`
+  - size: `"m" | "l" | "xl" | undefined` = "m"
+  - source: `string | undefined`
+  - unit: `string | undefined`
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgField
+
+`import { SgField } from '@unas-ui/core'`
+
+Labelled field: binds label, hint and error to the control provided in the default slot. Two wirings: - native control (input, textarea, select): give it `id`; the label targets it with `for`; - composite control (`composite`, e.g. PrimeVue Select whose combobox is a span): give it `aria-labelledby="labelId"` on the element carrying the role; a `for` does not label a span. In both cases, `describedby` and `invalid` go on that same element.
+
+- Props:
+  - label (required): `string`
+  - composite: `boolean | undefined`
+  - error: `string | undefined`
+  - hint: `string | undefined`
+  - required: `boolean | undefined`
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgFlow
+
+`import { SgFlow } from '@unas-ui/core'`
+
+Directional flow: a sequence of selectable steps (pipelines, energy or data flows) with values, statuses and tones, connected by directional links.
+
+- Props:
+  - label (required): `string` — Accessible name of the flow.
+  - steps (required): `FlowStep[]`
+  - modelValue: `string | null | undefined` = null
+- Events:
+  - select: `[id: string]`
+  - update:modelValue: `[id: string]`
+- Slots:
+  (none)
+
+### SgGlowBorder
+
+`import { SgGlowBorder } from '@unas-ui/core/effects'`
+
+Luminous border: a thin band of light travels around the edge (conic gradient masked to the border). The angle is a registered custom property animated by CSS; the animation only runs while the element is on screen (pooled IntersectionObserver), stops under the static profile / reduced motion, and becomes a static rim.
+
+- Props:
+  - as: `string | undefined` = "div"
+  - onHover: `boolean | undefined` = false — Only glow while hovered or focused within.
+  - period: `number | undefined` = 6 — Seconds per revolution at the subtle profile.
+  - thickness: `number | undefined` = 1.5 — Border thickness in px.
+  - tone: `"sage" | "neutral" | "sand" | undefined` = "sage"
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgIconChip
+
+`import { SgIconChip } from '@unas-ui/core'`
+
+Icon chip: modules have no color of their own, only an icon inside a neutral chip. `ink` marks the active element; `attn` a pending decision (always paired with text).
+
+- Props:
+  - round: `boolean | undefined` = false
+  - size: `28 | 30 | 32 | 42 | undefined` = 28
+  - tone: `"neutral" | "strong" | "ink" | "attn" | undefined` = "neutral"
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgKbd
+
+`import { SgKbd } from '@unas-ui/core'`
+
+Keyboard shortcut: `mod` displays ⌘ on Apple platforms and Ctrl elsewhere. The spoken label is given to assistive technologies.
+
+- Props:
+  - keys (required): `string`
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgLineChart
+
+`import { SgLineChart } from '@unas-ui/core/charts'`
+
+Line / area chart: multi-series, gaps for missing values, monotone smoothing that never overshoots the data, nice axis ticks, glass tooltip, keyboard exploration (arrow keys, Home/End) with a polite live summary, and a visually hidden data table as the complete accessible alternative. Lines draw in on first view (profile aware). Zero dependencies; width follows the container (ResizeObserver).
+
+- Props:
+  - label (required): `string` — Accessible name: metric and period.
+  - labels (required): `string[]` — Category labels along the x axis (one per value).
+  - series (required): `ChartSeries[]`
+  - area: `boolean | undefined` = false — Fill the area under each line.
+  - emptyLabel: `string | undefined` = "No data available"
+  - format: `ValueFormat | undefined` = undefined — Intl.NumberFormat options or a formatter function for values.
+  - height: `number | undefined` = 240
+  - legend: `boolean | undefined` = true
+  - locale: `string | undefined` = undefined
+  - smooth: `boolean | undefined` = true — Monotone smoothing (never overshoots).
+  - zero: `boolean | undefined` = undefined — Force the y axis to include 0 (default true for area charts).
+- Events:
+  - select: `[index: number]`
+- Slots:
+  - default
+
+### SgMark
+
+`import { SgMark } from '@unas-ui/core'`
+
+Status mark: an 8 px dot whose shape changes with the state, always followed by a word.
+
+- Props:
+  - kind: `MarkKind | undefined` = "done"
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgNavRail
+
+`import { SgNavRail } from '@unas-ui/core'`
+
+Floating glass side navigation. The active entry carries a raised white pill that slides from one entry to the next. Below 1000 px, the bar becomes a drawer (driven by SgAppFrame) with a close button.
+
+- Props:
+  - groups (required): `NavGroup[]`
+  - brandLabel: `string | undefined` = "UNAS"
+  - collapsed: `boolean | undefined` = false
+  - inline: `boolean | undefined` = false
+  - label: `string | undefined`
+  - modelValue: `string | null | undefined` = null
+- Events:
+  - select: `[item: NavItem, event: MouseEvent]`
+  - close: `[]`
+  - update:modelValue: `[value: string | null]`
+- Slots:
+  - brand
+  - before
+  - footer
+
+### SgPageHeader
+
+`import { SgPageHeader } from '@unas-ui/core'`
+
+Page header: eyebrow, page title, description and right-aligned actions. Heading level defaults to h1.
+
+- Props:
+  - title (required): `string`
+  - description: `string | undefined`
+  - eyebrow: `string | undefined`
+  - level: `1 | 2 | 3 | undefined` = 1
+- Events:
+  (none)
+- Slots:
+  - default
+  - actions
+  - meta
+
+### SgParticleField
+
+`import { SgParticleField } from '@unas-ui/core/effects'`
+
+Constellation / particle field on a 2D canvas: slowly drifting points, linked when close, gently repelled by the pointer. Decorative (aria-hidden). Resource contract: - the requestAnimationFrame loop runs ONLY while the canvas is in the viewport, the tab is visible and motion is allowed; otherwise a single static frame is drawn; - devicePixelRatio is capped (default 2) and the particle count scales with area and motion profile; - all typed arrays are allocated once per resize (no per-frame allocation); - ResizeObserver, IntersectionObserver subscription, listeners and the frame are released on unmount; - colours are read from the theme (`--ink`, `--now`) and refreshed when the theme changes.
+
+- Props:
+  - density: `number | undefined` = 0.9 — Particles per 10 000 px² at the subtle profile.
+  - linkDistance: `number | undefined` = 110 — Link distance in CSS px (0 disables links).
+  - max: `number | undefined` = 140 — Hard cap on particles.
+  - maxDpr: `number | undefined` = 2
+  - pointerRadius: `number | undefined` = 120 — Pointer repulsion radius in CSS px (0 disables).
+  - speed: `number | undefined` = 12 — Drift speed in CSS px per second.
+- Events:
+  (none)
+- Slots:
+  (none)
+- Exposed:
+  - particleCount: `() => number`
+  - isRunning: `() => boolean`
+
+### SgPresence
+
+`import { SgPresence } from '@unas-ui/core'`
+
+Enter/leave transitions for a single element (v-if / v-show / dynamic component), using the shared Unas motion presets. Interruptible (Vue reverses a running transition), profile-aware, and instant when static.
+
+- Props:
+  - appear: `boolean | undefined` = false — Animate on first render too.
+  - mode: `"default" | "in-out" | "out-in" | undefined` = "default" — Transition mode when swapping between two elements.
+  - preset: `MotionPreset | undefined` = "rise" — Motion preset. `glass` condenses the element out of the frost.
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgProgressRing
+
+`import { SgProgressRing } from '@unas-ui/core/charts'`
+
+Circular progress / gauge. Determinate: a real `progressbar` with value bounds; the arc eases to new values. Indeterminate (`value` omitted): a slow rotating arc, frozen under the static profile.
+
+- Props:
+  - label (required): `string` — Accessible name.
+  - max: `number | undefined` = 100
+  - showValue: `boolean | undefined` = true
+  - size: `number | undefined` = 56
+  - thickness: `number | undefined` = 5
+  - tone: `"success" | "warning" | "danger" | "neutral" | "accent" | undefined` = "accent"
+  - value: `number | undefined` = undefined — Current value; omit for an indeterminate ring.
+  - valueText: `string | undefined` = undefined — Text shown in the centre; defaults to the percentage. Use the `default` slot for custom content.
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgPromptInput
+
+`import { SgPromptInput } from '@unas-ui/core/ai'`
+
+Prompt composer: auto-growing textarea on glass, Enter to send / Shift+Enter for a new line (IME-safe), a stop control while a response is running, optional character limit, and slots for attachments, tools and a model selector. Provider-agnostic: it only emits `submit` and `stop`.
+
+- Props:
+  - busy: `boolean | undefined` = false — A response is being generated: the send button becomes a stop button.
+  - disabled: `boolean | undefined` = false
+  - hint: `string | undefined` = "Enter to send · Shift+Enter for a new line"
+  - label: `string | undefined` = "Message"
+  - maxLength: `number | undefined` = undefined
+  - maxRows: `number | undefined` = 8 — Maximum visible rows before scrolling.
+  - modelValue: `string | undefined` = ""
+  - placeholder: `string | undefined` = "Ask anything…"
+  - sendLabel: `string | undefined` = "Send message"
+  - stopLabel: `string | undefined` = "Stop generating"
+- Events:
+  - update:modelValue: `[value: string]`
+  - submit: `[value: string]`
+  - stop: `[]`
+- Slots:
+  - attachments
+  - tools
+  - model
+- Exposed:
+  - focus: `() => void | undefined`
+
+### SgReveal
+
+`import { SgReveal } from '@unas-ui/core'`
+
+Progressive reveal when the content scrolls into view (pooled IntersectionObserver). Accessibility contract: content is NEVER hidden on the server, without JavaScript, under reduced motion or the static profile. It is only put in its pending state after mount, when motion is allowed, and revealed as soon as it intersects the viewport.
+
+- Props:
+  - as: `string | undefined` = "div"
+  - delay: `number | undefined` = 0 — Delay in ms (scaled by the motion profile through CSS).
+  - preset: `MotionPreset | undefined` = "rise"
+  - repeat: `boolean | undefined` = false — Hide again when leaving the viewport, to replay on return.
+  - stagger: `boolean | undefined` = false — Reveal direct children one after another instead of the wrapper as a whole.
+  - threshold: `number | undefined` = 0.12 — Fraction of the element that must be visible (0–1).
+- Events:
+  - revealed: `[]`
+- Slots:
+  - default
+
+### SgSectionHeader
+
+`import { SgSectionHeader } from '@unas-ui/core'`
+
+Section header: heading, optional description and inline actions. Use inside cards or page sections.
+
+- Props:
+  - title (required): `string`
+  - description: `string | undefined`
+  - eyebrow: `string | undefined`
+  - level: `2 | 3 | 4 | undefined` = 2
+- Events:
+  (none)
+- Slots:
+  - meta
+  - actions
+
+### SgShimmerText
+
+`import { SgShimmerText } from '@unas-ui/core/effects'`
+
+A slow band of light sweeps across text (titles, "thinking…" states, highlights). The text keeps its real colour underneath, so contrast never depends on the animation; static profile / reduced motion: plain text.
+
+- Props:
+  - as: `string | undefined` = "span"
+  - period: `number | undefined` = 3.2
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgSpaceButton
+
+`import { SgSpaceButton } from '@unas-ui/core'`
+
+Entity selector button: a well-styled button with an initials avatar, name (at most two lines) and detail. Two wirings: - button (default): the application attaches its switch menu (popup PrimeVue Menu); - native control: a `<select>` placed in the default slot covers the button transparently. It carries the role, name and value; the button is only its presentation, hidden from assistive technologies.
+
+- Props:
+  - detail (required): `string`
+  - initials (required): `string`
+  - name (required): `string`
+  - expanded: `boolean | undefined`
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgSparkline
+
+`import { SgSparkline } from '@unas-ui/core/charts'`
+
+Inline trend line for KPIs and table cells. Exposed to assistive technologies as one image whose name summarises the trend (first → last, min, max) unless a custom `label` is given.
+
+- Props:
+  - label (required): `string` — Accessible name prefix, e.g. "Requests, last 24 hours".
+  - values (required): `(number | null)[]`
+  - area: `boolean | undefined` = true
+  - color: `string | undefined` = "var(--chart-1)"
+  - dot: `boolean | undefined` = true — Highlight the last point.
+  - format: `ValueFormat | undefined` = undefined
+  - height: `number | undefined` = 32
+  - locale: `string | undefined` = undefined
+  - smooth: `boolean | undefined` = true
+  - width: `number | undefined` = 120
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgSplitView
+
+`import { SgSplitView } from '@unas-ui/core'`
+
+Accessible split view / resizable panels. The divider is a focusable WAI-ARIA `separator` with value attributes, keyboard support (arrows, Shift, Home, End, Enter), pointer/touch dragging and double-click reset. Panels keep their own scroll; nothing is positioned absolutely.
+
+- Props:
+  - ariaLabel: `string | undefined`
+  - defaultValue: `number | undefined` = 50 — Value restored by double-click or Enter.
+  - disabled: `boolean | undefined` = false
+  - max: `number | undefined` = 85 — Maximum percentage for the start panel; raised to `min` when `min > max`.
+  - min: `number | undefined` = 15 — Minimum percentage for the start panel.
+  - modelValue: `number | undefined` = 50 — Percentage of the available space allocated to the start panel (`v-model`).
+  - orientation: `SplitViewOrientation | undefined` = "horizontal"
+  - step: `number | undefined` = 5 — Keyboard step in percentage points; Shift multiplies it by two.
+- Events:
+  - update:modelValue: `[value: number]`
+  - resize: `[value: number]`
+- Slots:
+  - start
+  - handle
+  - end
+
+### SgSpotlight
+
+`import { SgSpotlight } from '@unas-ui/core/effects'`
+
+Spotlight: a soft pool of light follows the pointer across a region (sections, bento grids, hero areas). Glass surfaces inside it become visibly lit where the light passes. Pure CSS painting driven by two custom properties; one rAF-coalesced listener on the region, none on touch devices or when static.
+
+- Props:
+  - as: `string | undefined` = "div"
+  - disabled: `boolean | undefined` = false
+  - intensity: `number | undefined` = 0.6 — 0–1.
+  - size: `number | undefined` = 420 — Light radius in px.
+  - tone: `"sage" | "neutral" | "sand" | undefined` = "neutral" — Light colour family.
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgStagger
+
+`import { SgStagger } from '@unas-ui/core'`
+
+Animated list: entering children cascade in, leaving children fade out, and the rest glide to their new position (FLIP via TransitionGroup move classes and the `gentle` spring). Children need stable `key`s.
+
+- Props:
+  - appear: `boolean | undefined` = true — Animate the initial children as well.
+  - as: `string | undefined` = "div" — Element rendered around the children.
+  - preset: `MotionPreset | undefined` = "rise"
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgStat
+
+`import { SgStat } from '@unas-ui/core'`
+
+Stat: a labelled metric with unit, optional delta and contextual hint.
+
+- Props:
+  - label (required): `string`
+  - value (required): `string | number`
+  - delta: `string | undefined`
+  - deltaLabel: `string | undefined`
+  - deltaTone: `DeltaTone | undefined` = "neutral"
+  - hint: `string | undefined`
+  - trend: `"flat" | "up" | "down" | undefined` = undefined — Direction of the change, independent of whether it is good (`deltaTone`). A latency increase is `trend="up"` with `delta-tone="negative"`. When omitted, the glyph follows `deltaTone` (legacy behaviour).
+  - unit: `string | undefined`
+- Events:
+  (none)
+- Slots:
+  - icon
+  - default
+
+### SgStepper
+
+`import { SgStepper } from '@unas-ui/core'`
+
+Accessible multi-step progress indicator. The container is a labelled <nav> wrapping an ordered list. Steps are indicative by default; in `clickable` mode each step is a <button> with a roving tabindex, arrow-key navigation wrapping across enabled steps and Enter/Space activation. Disabled steps are skipped.
+
+- Props:
+  - items (required): `StepperItem[]`
+  - modelValue (required): `string` — Id of the current step (`v-model`).
+  - ariaLabel: `string | undefined`
+  - clickable: `boolean | undefined` = false — Makes every non-disabled step activatable with pointer and keyboard.
+  - orientation: `StepperOrientation | undefined` = "horizontal"
+- Events:
+  - select: `[item: StepperItem]`
+  - update:modelValue: `[id: string]`
+- Slots:
+  (none)
+
+### SgSurface
+
+`import { SgSurface } from '@unas-ui/core'`
+
+Unas Glass surface — the material primitive every panel, card and overlay is built on. Materials: soft (historic Unas glass), frosted, crystal, smoked, solid; plus the legacy names `glass` (= soft), `glass-strong` (= frosted) and `well` (recessed, not glass). Depth expresses the optical hierarchy (0 canvas → 5 floating). `reactive` adds a pointer-following specular light, `liquid` a slowly drifting light, `interactive` hover lift and press feedback.
+
+- Props:
+  - as: `string | undefined` = "div"
+  - depth: `GlassDepth | undefined` = undefined — Optical depth 0–5. Defaults per material (soft 2, frosted 4, crystal 3, smoked 3, solid 1).
+  - grain: `boolean | undefined` = false — Fine mineral grain texture.
+  - interactive: `boolean | undefined` = false — Hover lift, press settle and focus ring — use with a focusable `as` (button, a).
+  - liquid: `boolean | undefined` = false — Slow drift of the light direction (paused by the static profile and reduced motion).
+  - material: `"glass" | "soft" | "frosted" | "crystal" | "smoked" | "solid" | "glass-strong" | "well" | undefined` = "glass"
+  - radius: `"m" | "l" | "xl" | "s" | undefined` = "l"
+  - reactive: `boolean | undefined` = false — Pointer-following specular light and rim catch (fine pointers only, inert when static).
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgTimeline
+
+`import { SgTimeline } from '@unas-ui/core'`
+
+Timeline: ordered list of dated events with a tone and optional textual status.
+
+- Props:
+  - items (required): `TimelineItem[]`
+  - label: `string | undefined`
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgTokenUsage
+
+`import { SgTokenUsage } from '@unas-ui/core/ai'`
+
+Token / context budget: a segmented meter (input, output, cached…) against a limit, with a tone that warns before the budget is exhausted. Exposed as a `meter` with a complete value text.
+
+- Props:
+  - limit (required): `number` — Budget / context window.
+  - segments (required): `TokenUsageSegment[]`
+  - dangerAt: `number | undefined` = 0.92 — Fraction from which it is critical.
+  - label: `string | undefined` = "Context window"
+  - locale: `string | undefined` = undefined
+  - unit: `string | undefined` = "tokens"
+  - warnAt: `number | undefined` = 0.75 — Fraction of the limit from which the meter warns (0–1).
+- Events:
+  (none)
+- Slots:
+  (none)
+
+### SgToolbar
+
+`import { SgToolbar } from '@unas-ui/core'`
+
+Accessible WAI-ARIA toolbar: one tab stop shared by its controls (roving tabindex), arrow-key navigation, Home/End, optional wrap-around and RTL-aware horizontal keys. Items remain native controls rendered in the default slot; groups are plain `role="group"` containers.
+
+- Props:
+  - ariaLabel: `string | undefined`
+  - loop: `boolean | undefined` = true
+  - orientation: `"horizontal" | "vertical" | undefined` = "horizontal"
+- Events:
+  (none)
+- Slots:
+  - default
+
+### SgToolCall
+
+`import { SgToolCall } from '@unas-ui/core/ai'`
+
+A tool / function call made by an agent: name, status, duration, arguments and result. Collapsible through a disclosure button (aria-expanded/aria-controls); status changes are announced politely. Arguments are shown as formatted JSON; the result is a slot so any renderer can be used.
+
+- Props:
+  - name (required): `string`
+  - args: `unknown` = undefined — Arguments object (JSON-serialisable) or a preformatted string.
+  - argsLabel: `string | undefined` = "Arguments"
+  - defaultOpen: `boolean | undefined` = false
+  - duration: `number | undefined` = undefined — Duration in ms.
+  - resultLabel: `string | undefined` = "Result"
+  - status: `ToolCallStatus | undefined` = "pending"
+  - statusLabels: `Partial<Record<ToolCallStatus, string>> | undefined` = {}
+- Events:
+  (none)
+- Slots:
+  - default

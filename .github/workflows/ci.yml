@@ -30,7 +30,9 @@ jobs:
       - run: npm run lint
       - run: npm run type-check
       - run: npm test
+      - run: npm run metadata:check
       - run: npm run build
+      - run: npm run budgets
       - run: npm run smoke
       - run: npm run build-storybook
       - name: Run end-to-end and accessibility tests

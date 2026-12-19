@@ -1,4 +1,7 @@
 import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { UNAS_UI_VERSION } from '@unas-ui/core'
+import { PRIMEVUE_COMPONENTS } from '@unas-ui/core/catalog'
+import catalogue from '../../metadata/components.json'
 
 <Meta title="Getting Started/Introduction" />
 
@@ -13,36 +16,42 @@ motion and accessible defaults.
 
 <Source language="ts" code={`import { UNAS_UI_VERSION } from '@unas-ui/core'
 
-console.log(UNAS_UI_VERSION) // '0.2.1'`} />
+console.log(UNAS_UI_VERSION) // '${UNAS_UI_VERSION}'`} />
+
+Unas UI is **glass-native** (optical materials, light and depth are the foundation), **motion-first** (one
+profile and physical springs drive every animation), **enterprise-ready** (accessible, tested, SSR-safe, CSP-safe)
+and **AI-native** (a generated machine-readable catalogue, `llms.txt` and `AGENTS.md`).
 
 ## What is included
 
-| Layer              | Description                                                                                                                           |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Unas UI components | Eighteen `Sg*` Vue components for frames, navigation, page structure, feedback, metrics, fields, facts, status marks and surfaces.    |
-| Host runtime       | `createSoftGlass()` installs PrimeVue, Toast and Tooltip, manages theme, density and accessibility preferences, and persists choices. |
-| Design tokens      | Primitives, semantic roles and component tokens for colors, materials, elevation, radii, typography, spacing, density and motion.     |
-| Self-hosted fonts  | Geist Variable, Geist Mono Variable and Belleza bundled with the package. No external font service is contacted.                      |
-| PrimeVue preset    | `UnasSoftGlass` dresses a documented catalog of 37 PrimeVue controls with build-time generated CSS.                                   |
-| Utilities          | WCAG contrast helpers, label overrides, token palette module and the public component catalog.                                        |
+Counts below are computed from the generated catalogue (`metadata/components.json`) and the PrimeVue catalogue.
 
-## Component map
+| Layer              | Description                                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unas UI components | <strong>{catalogue.components.length}</strong> `Sg*` components across core, charts, AI and effects entries.                                                                                       |
+| Unas Glass         | <strong>{catalogue.foundations.materials.length}</strong> materials, a 6-level optical depth scale, rim light and reactive light.                                                                  |
+| Unas Motion        | 4 motion profiles, {Object.keys(catalogue.foundations.motion.springs).length} physical springs, {catalogue.foundations.motion.presets.length} presets, WAAPI helpers, FLIP and pointer directives. |
+| Host runtime       | `createSoftGlass()` manages theme, density, contrast, transparency and motion preferences and installs the dressed PrimeVue.                                                                       |
+| PrimeVue preset    | <strong>{PRIMEVUE_COMPONENTS.length}</strong> PrimeVue controls dressed with build-time generated CSS (strict CSP friendly).                                                                       |
+| AI-native          | `llms.txt`, `llms-full.txt`, `metadata/components.json` and `AGENTS.md`, generated from the sources and checked in CI.                                                                             |
 
-- **Layout & structure:** `SgAppFrame`, `SgPageHeader`, `SgSectionHeader`, `SgSurface`, `SgAmbientLight`
-- **Navigation & identity:** `SgNavRail`, `SgBrand`, `SgSpaceButton`
-- **Feedback & status:** `SgAlert`, `SgEmptyState`, `SgMark`, `SgFact`, `SgTimeline`
-- **Data display:** `SgStat`, `SgDescriptionList`, `SgKbd`, `SgIconChip`
-- **Forms:** `SgField` (wired to native or PrimeVue controls)
+## Entry points
 
-Buttons, form controls, overlays, tables, tabs and navigation widgets come from the dressed
-PrimeVue catalog (see **PrimeVue** in the sidebar).
+| Import                  | Contents                                                                 |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `@unas-ui/core`         | Components, glass catalogue, motion API, composables, types.             |
+| `@unas-ui/core/host`    | `createSoftGlass()` runtime and styles (install once).                   |
+| `@unas-ui/core/charts`  | Dependency-free SVG charts.                                              |
+| `@unas-ui/core/ai`      | Provider-agnostic chat, prompt, tool-call and token components.          |
+| `@unas-ui/core/effects` | Opt-in decorative effects (aurora, particles, spotlight, glow, shimmer). |
+
+Start with **Showcases → Home**, then explore **Labs → Glass Lab** and **Labs → Motion Lab**.
 
 ## Status
 
-Version **0.2.1** is the current release (2026-12-15). The API is usable and tested but may evolve
-before 1.0.0; changes are documented in the
-[changelog](https://github.com/MariusDAMIEN/unas-ui/blob/main/CHANGELOG.md) and the in-app
-**Migration Guide**.
+Version **{UNAS_UI_VERSION}**. The latest published release is the v0.2.2 GitHub release tarball; npm publication
+is pending (see Installation). The API is tested but may evolve before 1.0.0; changes are listed in the
+[changelog](https://github.com/MariusDAMIEN/unas-ui/blob/main/CHANGELOG.md) and the **Migration Guide**.
 
 ## Core principles
 

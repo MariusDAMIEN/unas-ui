@@ -1,7 +1,6 @@
 /*
- * Soft Glass runtime: theme (light, dark, system) and accessibility preferences, applied as classes on <html>.
- * The host (application shell or playground) creates and installs a single instance with createSoftGlass();
- * it is released when the application unmounts. No module-level state.
+ * Soft Glass runtime: theme (light, dark, system), density, contrast, and motion/transparency preferences.
+ * Fully SSR-safe: can be created and installed on the server without `document`, `window`, or `localStorage`.
  */
 import {
   computed,
@@ -14,6 +13,7 @@ import {
   type InjectionKey,
 } from 'vue'
 import PrimeVue from 'primevue/config'
+import ConfirmationService from 'primevue/confirmationservice'
 import ToastService from 'primevue/toastservice'
 import Tooltip from 'primevue/tooltip'
 import { prebuiltCoreStyles } from 'virtual:unas-primevue-styles'
@@ -21,46 +21,53 @@ import { prebuiltCoreStyles } from 'virtual:unas-primevue-styles'
 import { mergeLabels, UNAS_LABELS, type UnasLabelOverrides, type UnasLabels } from './labels'
 
 export type ThemeMode = 'light' | 'dark' | 'system'
-/** `system` follows the host preference; `reduce` and `full` force a mode. */
+/** `system` follows the host OS preference; `reduce` and `full` force a mode. */
 export type PreferenceMode = 'system' | 'reduce' | 'full'
-/** Control density. `standard` is the default; compact tightens rows and controls, comfortable enlarges them. */
+/** Control density. `standard` is the default; `compact` tightens rows/controls; `comfortable` enlarges them. */
 export type DensityMode = 'compact' | 'standard' | 'comfortable'
+/** Contrast preference. `system` follows `prefers-contrast: more`; `more` forces high contrast; `normal` keeps standard. */
+export type ContrastMode = 'system' | 'more' | 'normal'
+/**
+ * Animation intensity. `static` disables animation; `subtle` (default) suits daily business use; `expressive`
+ * and `immersive` lengthen and amplify motion for showcases. Reduced motion always resolves to `static`.
+ */
+export type MotionProfile = 'static' | 'subtle' | 'expressive' | 'immersive'
 
 export interface SoftGlassChoices {
   theme: ThemeMode
   motion: PreferenceMode
   transparency: PreferenceMode
   density: DensityMode
+  contrast: ContrastMode
+  motionProfile: MotionProfile
 }
 
-/**
- * Consumer view of the runtime (public entry, `useSoftGlass()`): mutable choices and resolved read-only states.
- * It exposes neither installation nor disposal, which are reserved to the host entry.
- */
 export interface SoftGlassView {
-  /** Theme and preference choices, mutable (they apply to the whole application). */
+  /** Theme and preference choices, mutable (they apply across the application). */
   readonly choices: SoftGlassChoices
   readonly dark: Readonly<{ value: boolean }>
   readonly reduceMotion: Readonly<{ value: boolean }>
   readonly reduceTransparency: Readonly<{ value: boolean }>
+  readonly highContrast: Readonly<{ value: boolean }>
+  /** Effective motion profile: `static` whenever reduced motion applies, otherwise `choices.motionProfile`. */
+  readonly motionProfile: Readonly<{ value: MotionProfile }>
   /** Merged component labels in use. */
   readonly labels: Readonly<UnasLabels>
 }
 
-/** Host runtime (`host` entry): the consumer view plus installation and disposal. */
 export interface SoftGlass extends SoftGlassView {
   install(app: App): void
   dispose(): void
 }
 
 export interface SoftGlassOptions {
-  /** Root element that receives classes; `document.documentElement` by default. */
-  root?: HTMLElement
-  /** Storage for choices (theme and forced preferences); `null` to persist nothing. */
+  /** Root element that receives classes; `document.documentElement` by default when running in a browser. */
+  root?: HTMLElement | null
+  /** Storage for choices; `null` to persist nothing. */
   storage?: Pick<Storage, 'getItem' | 'setItem'> | null
-  /** Prefix of localStorage keys, `unas` by default (`unas.theme`, `unas.motion`, `unas.transparency`). */
+  /** Prefix of localStorage keys, `unas` by default. */
   storagePrefix?: string
-  /** Localized component labels; missing entries keep the English defaults. */
+  /** Localized component labels; missing entries keep English defaults. */
   labels?: UnasLabelOverrides
   initial?: Partial<SoftGlassChoices>
 }
@@ -69,11 +76,20 @@ export const THEME_STORAGE_KEY = 'unas.theme'
 export const MOTION_STORAGE_KEY = 'unas.motion'
 export const TRANSPARENCY_STORAGE_KEY = 'unas.transparency'
 export const DENSITY_STORAGE_KEY = 'unas.density'
+export const CONTRAST_STORAGE_KEY = 'unas.contrast'
+export const MOTION_PROFILE_STORAGE_KEY = 'unas.motionProfile'
 export const SOFT_GLASS: InjectionKey<SoftGlassView> = Symbol('unas-soft-glass')
 
 const THEMES: readonly ThemeMode[] = ['light', 'dark', 'system']
 const PREFERENCES: readonly PreferenceMode[] = ['system', 'reduce', 'full']
 const DENSITIES: readonly DensityMode[] = ['compact', 'standard', 'comfortable']
+const CONTRASTS: readonly ContrastMode[] = ['system', 'more', 'normal']
+export const MOTION_PROFILES: readonly MotionProfile[] = [
+  'static',
+  'subtle',
+  'expressive',
+  'immersive',
+]
 
 function readChoice<T extends string>(
   storage: SoftGlassOptions['storage'],
@@ -99,13 +115,20 @@ function mediaFlag(query: string) {
 }
 
 export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
-  const root = options.root ?? document.documentElement
+  const root =
+    options.root !== undefined
+      ? options.root
+      : typeof document !== 'undefined'
+        ? document.documentElement
+        : null
   const storage = options.storage === undefined ? safeLocalStorage() : options.storage
   const prefix = options.storagePrefix ?? 'unas'
   const themeKey = `${prefix}.theme`
   const motionKey = `${prefix}.motion`
   const transparencyKey = `${prefix}.transparency`
   const densityKey = `${prefix}.density`
+  const contrastKey = `${prefix}.contrast`
+  const motionProfileKey = `${prefix}.motionProfile`
   const labels = mergeLabels(options.labels)
   const choices = reactive<SoftGlassChoices>({
     theme: options.initial?.theme ?? readChoice(storage, themeKey, THEMES) ?? 'system',
@@ -115,6 +138,11 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       readChoice(storage, transparencyKey, PREFERENCES) ??
       'system',
     density: options.initial?.density ?? readChoice(storage, densityKey, DENSITIES) ?? 'standard',
+    contrast: options.initial?.contrast ?? readChoice(storage, contrastKey, CONTRASTS) ?? 'system',
+    motionProfile:
+      options.initial?.motionProfile ??
+      readChoice(storage, motionProfileKey, MOTION_PROFILES) ??
+      'subtle',
   })
 
   const scope = effectScope(true)
@@ -123,11 +151,16 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
     const prefersDark = mediaFlag('(prefers-color-scheme: dark)')
     const prefersLessMotion = mediaFlag('(prefers-reduced-motion: reduce)')
     const prefersLessTransparency = mediaFlag('(prefers-reduced-transparency: reduce)')
-    stops.push(prefersDark.stop, prefersLessMotion.stop, prefersLessTransparency.stop)
+    const prefersMoreContrast = mediaFlag('(prefers-contrast: more)')
+    stops.push(
+      prefersDark.stop,
+      prefersLessMotion.stop,
+      prefersLessTransparency.stop,
+      prefersMoreContrast.stop,
+    )
 
-    // The host may force a theme with the data-theme attribute; it only overrides automatic mode.
-    const hostTheme = ref(root.getAttribute('data-theme'))
-    if (typeof MutationObserver === 'function') {
+    const hostTheme = ref(root?.getAttribute('data-theme') ?? null)
+    if (root && typeof MutationObserver === 'function') {
       const observer = new MutationObserver(
         () => (hostTheme.value = root.getAttribute('data-theme')),
       )
@@ -147,13 +180,25 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
     const reduceTransparency = computed(() =>
       resolve(choices.transparency, prefersLessTransparency.flag.value),
     )
+    const highContrast = computed(() =>
+      choices.contrast === 'system' ? prefersMoreContrast.flag.value : choices.contrast === 'more',
+    )
+    const motionProfile = computed<MotionProfile>(() =>
+      reduceMotion.value ? 'static' : choices.motionProfile,
+    )
 
     watchEffect(() => {
+      if (!root) return
       root.classList.toggle('unas-dark', dark.value)
       root.classList.toggle('sg-reduce-motion', reduceMotion.value)
       root.classList.toggle('sg-reduce-transparency', reduceTransparency.value)
       root.classList.toggle('sg-density-compact', choices.density === 'compact')
       root.classList.toggle('sg-density-comfortable', choices.density === 'comfortable')
+      root.classList.toggle('sg-high-contrast', highContrast.value)
+      root.classList.toggle('sg-contrast-normal', choices.contrast === 'normal')
+      root.classList.toggle('sg-motion-forced', choices.motion === 'full')
+      for (const profile of MOTION_PROFILES)
+        root.classList.toggle(`sg-motion-${profile}`, motionProfile.value === profile)
     })
     watchEffect(() => {
       try {
@@ -161,19 +206,22 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
         storage?.setItem(motionKey, choices.motion)
         storage?.setItem(transparencyKey, choices.transparency)
         storage?.setItem(densityKey, choices.density)
+        storage?.setItem(contrastKey, choices.contrast)
+        storage?.setItem(motionProfileKey, choices.motionProfile)
       } catch {
-        // Storage unavailable (private navigation, quota): choices remain valid for the session.
+        // Storage unavailable (SSR, private navigation, quota): choices remain valid in memory.
       }
     })
-    return { dark, reduceMotion, reduceTransparency }
+    return { dark, reduceMotion, reduceTransparency, highContrast, motionProfile }
   })!
 
-  // Only the consumer view is provided to components: no reference to the lifecycle.
   const view: SoftGlassView = Object.freeze({
     choices,
     dark: state.dark,
     reduceMotion: state.reduceMotion,
     reduceTransparency: state.reduceTransparency,
+    highContrast: state.highContrast,
+    motionProfile: state.motionProfile,
     labels,
   })
   const softGlass: SoftGlass = {
@@ -183,10 +231,6 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
         throw new Error('Soft Glass is already installed in this application.')
       app.provide(SOFT_GLASS, view)
       app.provide(UNAS_LABELS, labels)
-      // PrimeVue's theme and structural CSS are generated at build time from the UnasSoftGlass preset
-      // (build/primevue-css.ts) and served as an application stylesheet: production CSP rejects injected
-      // <style> tags. PrimeVue therefore computes no theme (`none`) and loading of the already served
-      // structural CSS is neutralized.
       app.use(PrimeVue, {
         theme: 'none',
         ripple: false,
@@ -201,18 +245,23 @@ export function createSoftGlass(options: SoftGlassOptions = {}): SoftGlass {
       })
       for (const style of prebuiltCoreStyles) style.loadCSS = () => ({})
       app.use(ToastService)
+      app.use(ConfirmationService)
       app.directive('tooltip', Tooltip)
       app.onUnmount(() => softGlass.dispose())
     },
     dispose() {
       scope.stop()
       stops.splice(0).forEach((stop) => stop())
-      root.classList.remove(
+      root?.classList.remove(
         'unas-dark',
         'sg-reduce-motion',
         'sg-reduce-transparency',
         'sg-density-compact',
         'sg-density-comfortable',
+        'sg-high-contrast',
+        'sg-contrast-normal',
+        'sg-motion-forced',
+        ...MOTION_PROFILES.map((profile) => `sg-motion-${profile}`),
       )
     },
   }
@@ -231,4 +280,9 @@ export function useSoftGlass(): SoftGlassView {
   const softGlass = inject(SOFT_GLASS)
   if (!softGlass) throw new Error('Soft Glass is not installed: call app.use(createSoftGlass()).')
   return softGlass
+}
+
+/** Safe optional injection for components (e.g. SgAmbientLight) that can render outside a full host shell. */
+export function useOptionalSoftGlass(): SoftGlassView | null {
+  return inject(SOFT_GLASS, null)
 }

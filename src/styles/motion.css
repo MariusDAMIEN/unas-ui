@@ -1,0 +1,175 @@
+/*
+ * Unas Motion — presets shared by SgPresence (Transition), SgStagger (TransitionGroup), SgReveal and
+ * SgAnimatedText. Each preset declares only its hidden ("from") state; one rule animates every preset back to
+ * rest. Amplitude follows `--motion-distance`, duration the motion profile; both collapse to 0 when static.
+ *
+ * Presets: fade · rise · sink · scale · blur · glass · slide
+ */
+
+.sg-motion-fade-enter-from,
+.sg-motion-fade-leave-to,
+.sg-reveal[data-state='pending'][data-preset='fade'],
+.sg-reveal--stagger[data-state='pending'][data-preset='fade'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='fade'] {
+  opacity: 0;
+}
+
+.sg-motion-rise-enter-from,
+.sg-motion-rise-leave-to,
+.sg-reveal[data-state='pending'][data-preset='rise'],
+.sg-reveal--stagger[data-state='pending'][data-preset='rise'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='rise'] {
+  opacity: 0;
+  translate: 0 var(--motion-distance);
+}
+
+.sg-motion-sink-enter-from,
+.sg-motion-sink-leave-to,
+.sg-reveal[data-state='pending'][data-preset='sink'],
+.sg-reveal--stagger[data-state='pending'][data-preset='sink'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='sink'] {
+  opacity: 0;
+  translate: 0 calc(var(--motion-distance) * -1);
+}
+
+.sg-motion-scale-enter-from,
+.sg-motion-scale-leave-to,
+.sg-reveal[data-state='pending'][data-preset='scale'],
+.sg-reveal--stagger[data-state='pending'][data-preset='scale'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='scale'] {
+  opacity: 0;
+  scale: calc(1 - 0.04 * var(--motion-distance-scale));
+}
+
+.sg-motion-blur-enter-from,
+.sg-motion-blur-leave-to,
+.sg-reveal[data-state='pending'][data-preset='blur'],
+.sg-reveal--stagger[data-state='pending'][data-preset='blur'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='blur'] {
+  opacity: 0;
+  filter: blur(calc(6px * var(--motion-distance-scale)));
+}
+
+/* Glass: the surface condenses out of the frost — slight scale, blur and rise. */
+.sg-motion-glass-enter-from,
+.sg-motion-glass-leave-to,
+.sg-reveal[data-state='pending'][data-preset='glass'],
+.sg-reveal--stagger[data-state='pending'][data-preset='glass'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='glass'] {
+  opacity: 0;
+  scale: calc(1 - 0.03 * var(--motion-distance-scale));
+  translate: 0 calc(var(--motion-distance) * 0.6);
+  filter: blur(calc(5px * var(--motion-distance-scale)));
+}
+
+.sg-motion-slide-enter-from,
+.sg-motion-slide-leave-to,
+.sg-reveal[data-state='pending'][data-preset='slide'],
+.sg-reveal--stagger[data-state='pending'][data-preset='slide'] > *,
+[data-state='pending'] > .sg-motion-piece[data-preset='slide'] {
+  opacity: 0;
+  translate: calc(var(--motion-distance) * 2 * var(--sg-dir, 1)) 0;
+}
+
+[dir='rtl'] {
+  --sg-dir: -1;
+}
+
+/* Rest state transitions. Translate/scale ride a spring; opacity and blur a smooth ease. */
+.sg-motion-fade-enter-active,
+.sg-motion-rise-enter-active,
+.sg-motion-sink-enter-active,
+.sg-motion-scale-enter-active,
+.sg-motion-blur-enter-active,
+.sg-motion-glass-enter-active,
+.sg-motion-slide-enter-active,
+.sg-reveal,
+.sg-reveal--stagger > *,
+.sg-motion-piece {
+  transition:
+    opacity var(--m-reveal) var(--ease-out),
+    filter var(--m-reveal) var(--ease-out),
+    translate var(--spring-gentle-duration) var(--spring-gentle),
+    scale var(--spring-gentle-duration) var(--spring-gentle);
+}
+
+.sg-motion-fade-leave-active,
+.sg-motion-rise-leave-active,
+.sg-motion-sink-leave-active,
+.sg-motion-scale-leave-active,
+.sg-motion-blur-leave-active,
+.sg-motion-glass-leave-active,
+.sg-motion-slide-leave-active {
+  transition:
+    opacity var(--m-base) var(--ease-in),
+    filter var(--m-base) var(--ease-in),
+    translate var(--m-base) var(--ease-in),
+    scale var(--m-base) var(--ease-in);
+}
+
+/* Stagger: each child waits `--sg-i` steps. */
+.sg-reveal--stagger > *,
+.sg-motion-piece,
+.sg-stagger > * {
+  transition-delay: calc(var(--sg-i, 0) * var(--m-stagger) + var(--sg-delay, 0ms));
+}
+
+.sg-reveal {
+  transition-delay: var(--sg-delay, 0ms);
+}
+
+.sg-reveal--stagger {
+  transition: none;
+}
+
+/* FLIP moves inside SgStagger (TransitionGroup). */
+.sg-motion-fade-move,
+.sg-motion-rise-move,
+.sg-motion-sink-move,
+.sg-motion-scale-move,
+.sg-motion-blur-move,
+.sg-motion-glass-move,
+.sg-motion-slide-move {
+  transition: transform var(--spring-gentle-duration) var(--spring-gentle);
+}
+
+/* Animated text pieces keep words intact and never wrap mid-piece. */
+.sg-motion-piece {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Static profile / reduced motion: no hidden state, content always visible. */
+:root.sg-motion-static .sg-reveal[data-state='pending'],
+:root.sg-motion-static .sg-reveal--stagger[data-state='pending'] > *,
+:root.sg-motion-static [data-state='pending'] > .sg-motion-piece,
+:root.sg-reduce-motion .sg-reveal[data-state='pending'],
+:root.sg-reduce-motion .sg-reveal--stagger[data-state='pending'] > *,
+:root.sg-reduce-motion [data-state='pending'] > .sg-motion-piece {
+  opacity: 1;
+  translate: none;
+  scale: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not(.sg-motion-forced) .sg-reveal[data-state='pending'],
+  :root:not(.sg-motion-forced) .sg-reveal--stagger[data-state='pending'] > *,
+  :root:not(.sg-motion-forced) [data-state='pending'] > .sg-motion-piece {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+  }
+}
+
+@media print {
+  .sg-reveal,
+  .sg-reveal > *,
+  .sg-motion-piece {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
+  }
+}

@@ -556,7 +556,7 @@ defineExpose({ openAt, close: closeMenu })
   }
 }
 
-:global(:root.sg-reduce-transparency) .sg-context-menu {
+:root.sg-reduce-transparency .sg-context-menu {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

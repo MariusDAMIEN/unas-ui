@@ -1,6 +1,5 @@
 /*
- * Soft Glass base: global resets, materials, layout helpers and typographic utilities.
- * Classes are prefixed sg-.
+ * Unas UI — Architectural Soft Glass Base Styles, Materials, Layout & Typographic Utilities.
  */
 
 *,
@@ -25,6 +24,7 @@ body {
     'tnum' 1,
     'cv11' 1;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
@@ -32,6 +32,8 @@ h1,
 h2,
 h3,
 h4,
+h5,
+h6,
 p {
   margin: 0;
 }
@@ -49,15 +51,19 @@ textarea {
   font: inherit;
 }
 
-button {
+button:not(:disabled) {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 a {
   color: inherit;
 }
 
-/* Outline follows the element's own shape: never force a radius here (it would distort pills and circles). */
+/* Focus outline follows the element's own radius without distorting pills or circles. */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -79,12 +85,12 @@ a {
   border: 0;
 }
 
-/* Skip link: visible only on focus, centered so it does not hide the mobile navigation button. */
+/* Skip link: centered on focus so it never obscures mobile navigation buttons. */
 .sg-skip {
   position: fixed;
-  top: var(--s3);
+  inset-block-start: var(--s3);
   left: 50%;
-  z-index: 2000;
+  z-index: var(--z-skip);
   padding: 10px var(--s4);
   border-radius: var(--r-pill);
   background: var(--ink);
@@ -115,7 +121,7 @@ a {
   box-shadow: var(--elevation-floating);
 }
 
-/* Solid is a near-opaque reading surface: no backdrop blur, so large content panels stay cheap to render. */
+/* Solid reading surface: crisp hairline outline, zero GPU blur cost on dense views. */
 .sg-solid {
   background: var(--sg-solid);
   box-shadow: var(--sg-solid-shadow);
@@ -133,7 +139,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--sg-stack-gap, var(--s4));
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .sg-cluster {
@@ -141,11 +147,12 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sg-cluster-gap, var(--s3));
-  min-width: 0;
+  min-inline-size: 0;
 }
 
 .sg-divider {
-  height: 1px;
+  block-size: 1px;
+  inline-size: 100%;
   margin: 0;
   border: 0;
   background: var(--rule);
@@ -179,14 +186,16 @@ a {
 .sg-heading {
   font-size: var(--t-l);
   font-weight: var(--w-semibold);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-tight);
   line-height: var(--lh-ui);
 }
 
 .sg-eyebrow {
-  font-size: var(--t-s);
+  font-size: var(--t-xs);
   font-weight: var(--w-label);
-  color: var(--ink-2);
+  color: var(--ink-3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: var(--lh-ui);
 }
 
@@ -203,10 +212,10 @@ a {
 }
 
 .sg-lead {
-  font-size: var(--t-l);
+  font-size: var(--t-prose);
   color: var(--ink-2);
   line-height: var(--lh-read);
-  max-width: var(--measure);
+  max-inline-size: var(--measure);
 }
 
 .sg-meta {
@@ -226,6 +235,12 @@ a {
   font-feature-settings: 'tnum' 1;
 }
 
+.sg-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .sg-link {
   padding: 0;
   border: 0;
@@ -236,6 +251,7 @@ a {
   text-decoration-thickness: 1px;
   text-decoration-color: var(--rule);
   text-underline-offset: 3px;
+  transition: text-decoration-color var(--m-fast) var(--ease);
 }
 
 .sg-link:hover {
@@ -244,15 +260,15 @@ a {
 
 @media (width <= 640px) {
   .sg-display {
-    font-size: calc(var(--t-3xl) * 0.75);
+    font-size: calc(var(--t-3xl) * 0.76);
   }
 
   .sg-title {
-    font-size: calc(var(--t-title) * 0.75);
+    font-size: calc(var(--t-title) * 0.78);
   }
 }
 
-/* Shared motion */
+/* Shared keyframes */
 
 @keyframes sg-fade {
   from {
@@ -266,7 +282,7 @@ a {
 @keyframes sg-rise {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.985);
+    transform: translateY(4px) scale(0.99);
   }
   to {
     opacity: 1;
@@ -274,8 +290,22 @@ a {
   }
 }
 
-/* Teleported surfaces and overlays follow the host preference, with no residual saturation filter.
-   Opaque colors live in tokens.css; modal masks remain decorative veils. */
+@keyframes sg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sg-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Reduced transparency & reduced motion global enforcement */
 :root.sg-reduce-transparency *,
 :root.sg-reduce-transparency ::before,
 :root.sg-reduce-transparency ::after {
@@ -283,7 +313,6 @@ a {
   backdrop-filter: none !important;
 }
 
-/* Reduce motion: also neutralizes what tokens do not cover (PrimeVue, loops). */
 :root.sg-reduce-motion *,
 :root.sg-reduce-motion ::before,
 :root.sg-reduce-motion ::after {
@@ -291,6 +320,12 @@ a {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) {
+    scroll-behavior: auto;
+  }
 }
 
 @media (forced-colors: active) {
@@ -308,6 +343,6 @@ a {
 
 @media print {
   body {
-    background: #fff;
+    background: #ffffff;
   }
 }

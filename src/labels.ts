@@ -1,5 +1,5 @@
-// Localized strings used by Unas UI components and the PrimeVue runtime. Applications can override any subset
-// through `createSoftGlass({ labels })`; components read the merged labels by injection.
+// Localized strings used by Unas UI components and the PrimeVue runtime.
+// Applications override any subset through `createSoftGlass({ labels })`; components read merged labels via injection.
 import { inject, type InjectionKey } from 'vue'
 import type { CodeBlockLabels } from './types'
 
@@ -20,7 +20,18 @@ export interface UnasLabels extends CodeBlockLabels {
   restrictedAccess: string
   pendingSuffix: string
   required: string
+  optional: string
   dismiss: string
+  close: string
+  loading: string
+  clearSearch: string
+  searchPlaceholder: string
+  breadcrumb: string
+  breadcrumbMore: string
+  pagination: string
+  previousPage: string
+  nextPage: string
+  pageLabel: string
   commandKey: string
   controlKey: string
   commandPalette: string
@@ -37,6 +48,23 @@ export interface UnasLabels extends CodeBlockLabels {
   copy: string
   copied: string
   copyError: string
+  dropzonePrompt: string
+  dropzoneHint: string
+  removeItem: string
+  expand: string
+  collapse: string
+  notifications: string
+  markAllRead: string
+  noNotifications: string
+  addFilter: string
+  clearFilters: string
+  previousStep: string
+  nextStep: string
+  finishStep: string
+  moveUp: string
+  moveDown: string
+  moveSelectedRight: string
+  moveSelectedLeft: string
   factVerified: string
   factToVerify: string
   factHypothesis: string
@@ -55,7 +83,18 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   restrictedAccess: '(restricted access)',
   pendingSuffix: ' pending',
   required: '(required)',
+  optional: 'Optional',
   dismiss: 'Dismiss',
+  close: 'Close',
+  loading: 'Loading…',
+  clearSearch: 'Clear search',
+  searchPlaceholder: 'Search…',
+  breadcrumb: 'Breadcrumb',
+  breadcrumbMore: 'Show hidden path items',
+  pagination: 'Pagination',
+  previousPage: 'Previous page',
+  nextPage: 'Next page',
+  pageLabel: 'Page',
   commandKey: 'Command',
   controlKey: 'Control',
   commandPalette: 'Command palette',
@@ -72,6 +111,23 @@ export const DEFAULT_LABELS: Readonly<UnasLabels> = Object.freeze({
   copy: 'Copy code',
   copied: 'Code copied',
   copyError: 'Unable to copy code',
+  dropzonePrompt: 'Drop files here or click to browse',
+  dropzoneHint: 'Select one or more files from your device',
+  removeItem: 'Remove',
+  expand: 'Expand',
+  collapse: 'Collapse',
+  notifications: 'Notifications',
+  markAllRead: 'Mark all as read',
+  noNotifications: 'You are all caught up',
+  addFilter: 'Add filter',
+  clearFilters: 'Clear filters',
+  previousStep: 'Back',
+  nextStep: 'Continue',
+  finishStep: 'Complete',
+  moveUp: 'Move item up',
+  moveDown: 'Move item down',
+  moveSelectedRight: 'Move selected to assigned',
+  moveSelectedLeft: 'Move selected to available',
   factVerified: 'Verified',
   factToVerify: 'To verify',
   factHypothesis: 'Hypothesis',

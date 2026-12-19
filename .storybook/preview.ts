@@ -77,6 +77,48 @@ const preview: Preview = {
   decorators: [withUnasPreferences],
   parameters: {
     layout: 'padded',
+    options: {
+      // Storybook only honours storySort from the preview (not main.ts). Unlisted entries keep file order.
+      storySort: {
+        order: [
+          'Getting Started',
+          [
+            'Introduction',
+            'Installation',
+            'Quick Start',
+            'Configuration',
+            'Theming',
+            'Design Principles',
+            'AI Agents',
+          ],
+          'Foundations',
+          [
+            'Colors',
+            'Typography',
+            'Spacing',
+            'Borders & Radius',
+            'Elevation & Shadows',
+            'Glass & Materials',
+            'Motion',
+            'Iconography',
+            'Accessibility',
+          ],
+          'Labs',
+          ['Glass Lab', 'Motion Lab', 'Studio'],
+          'Glass',
+          'Motion',
+          'Effects',
+          'Components',
+          'Charts',
+          'AI',
+          'PrimeVue',
+          'Patterns',
+          'Showcases',
+          'Resources',
+          ['Changelog', 'Migration Guide', 'Performance', 'Roadmap'],
+        ],
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
