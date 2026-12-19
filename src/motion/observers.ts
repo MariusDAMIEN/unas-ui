@@ -110,3 +110,16 @@ export function usePageVisible(): Readonly<Ref<boolean>> {
   }
   return visible
 }
+
+/**
+ * Runs `callback` after the current state has been painted (two animation frames). Revealing in the same frame as
+ * the hidden state was applied would skip the CSS transition entirely (the browser never sees the "from" style).
+ * Falls back to a synchronous call where requestAnimationFrame is unavailable (SSR, tests).
+ */
+export function afterPaint(callback: () => void): void {
+  if (typeof requestAnimationFrame !== 'function') {
+    callback()
+    return
+  }
+  requestAnimationFrame(() => requestAnimationFrame(callback))
+}

@@ -11,16 +11,22 @@ import {
   SgMark,
   SgNavRail,
   SgSpaceButton,
+  SgCard,
+  SgReveal,
   SgSurface,
   useSoftGlass,
   type NavGroup,
 } from '@unas-ui/core'
+import { SgLineChart } from '@unas-ui/core/charts'
+import { SgPromptInput } from '@unas-ui/core/ai'
+import { SgAurora } from '@unas-ui/core/effects'
 import { Sparkles } from 'lucide-vue-next'
 
 const { choices, dark } = useSoftGlass()
 const active = ref('overview')
 const name = ref('')
 const navOpen = ref(false)
+const prompt = ref('')
 
 const groups: NavGroup[] = [
   { id: 'main', items: [{ id: 'overview', label: 'Overview', href: '#overview' }] },
@@ -89,6 +95,20 @@ const groups: NavGroup[] = [
           <SgFact value="45" unit="k€" status="hypothesis" source="Estimate" />
         </div>
       </SgSurface>
+
+      <SgReveal id="glass" class="glass-demo">
+        <SgAurora />
+        <SgCard material="frosted" title="Glass, motion, charts and AI" eyebrow="v0.3 entries">
+          <SgLineChart
+            label="Requests per day"
+            :labels="['Mon', 'Tue', 'Wed']"
+            :series="[{ name: 'Requests', values: [12, 18, 15] }]"
+            area
+            :height="160"
+          />
+          <SgPromptInput v-model="prompt" />
+        </SgCard>
+      </SgReveal>
     </section>
   </SgAppFrame>
 </template>
@@ -109,6 +129,13 @@ const groups: NavGroup[] = [
 
 .panel {
   padding: 20px;
+}
+
+.glass-demo {
+  position: relative;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 20px;
 }
 
 .row {

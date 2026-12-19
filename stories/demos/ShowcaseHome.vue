@@ -69,7 +69,7 @@ const docs = (path: string) => `?path=/docs/${path}`
         </SgReveal>
       </div>
 
-      <div class="hero-scene" aria-hidden="true">
+      <div class="hero-scene" aria-hidden="true" inert>
         <SgSurface v-tilt material="crystal" radius="xl" :depth="4" reactive class="float f1">
           <p class="sg-eyebrow">Throughput</p>
           <p class="metric">

@@ -32,6 +32,12 @@ afterEach(() => {
   unobserve.mockClear()
 })
 
+// Reveals wait for two animation frames so the pending state is painted first (otherwise CSS skips the transition).
+const painted = () =>
+  new Promise<void>((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+  )
+
 function intersect(el: Element, isIntersecting = true) {
   ioCallback?.(
     [{ target: el, isIntersecting } as unknown as IntersectionObserverEntry],
@@ -45,6 +51,10 @@ describe('SgReveal', () => {
     await nextTick()
     expect(wrapper.attributes('data-state')).toBe('pending')
     intersect(wrapper.element)
+    await nextTick()
+    // Still pending in the frame where it became visible: the browser must paint the "from" state first.
+    expect(wrapper.attributes('data-state')).toBe('pending')
+    await painted()
     await nextTick()
     expect(wrapper.attributes('data-state')).toBe('shown')
     expect(wrapper.emitted('revealed')).toHaveLength(1)
@@ -83,6 +93,7 @@ describe('SgReveal', () => {
     const wrapper = mount(SgReveal, { props: { repeat: true }, slots: { default: 'x' } })
     await nextTick()
     intersect(wrapper.element)
+    await painted()
     await nextTick()
     intersect(wrapper.element, false)
     await nextTick()

@@ -15,7 +15,7 @@ import {
   type Point,
   type ValueFormat,
 } from '../charts/scale'
-import { observeIntersection } from '../motion/observers'
+import { afterPaint, observeIntersection } from '../motion/observers'
 import { motionAllowed } from '../motion/preferences'
 import type { ChartSeries } from '../types'
 
@@ -184,7 +184,7 @@ onMounted(() => {
     el,
     (entry) => {
       if (!entry.isIntersecting) return
-      draw.value = 'drawn'
+      afterPaint(() => (draw.value = 'drawn'))
       stopView?.()
       stopView = undefined
     },

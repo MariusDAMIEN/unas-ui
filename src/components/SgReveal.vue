@@ -5,7 +5,7 @@
 // static profile. It is only put in its pending state after mount, when motion is allowed, and revealed as soon as
 // it intersects the viewport.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { observeIntersection } from '../motion/observers'
+import { afterPaint, observeIntersection } from '../motion/observers'
 import { motionAllowed } from '../motion/preferences'
 import type { MotionPreset } from '../types'
 
@@ -46,8 +46,11 @@ onMounted(() => {
     (entry) => {
       if (entry.isIntersecting) {
         if (state.value !== 'shown') {
-          state.value = 'shown'
-          emit('revealed')
+          // Wait until the pending state is painted, otherwise the transition is skipped above the fold.
+          afterPaint(() => {
+            state.value = 'shown'
+            emit('revealed')
+          })
         }
         if (!props.repeat) {
           stop?.()

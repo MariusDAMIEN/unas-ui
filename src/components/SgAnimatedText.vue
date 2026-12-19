@@ -2,7 +2,7 @@
 // Text revealed word by word (or character by character) when it enters the viewport. Screen readers get the
 // whole sentence once; the animated pieces are hidden from them. Static profile / reduced motion: plain text.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { observeIntersection } from '../motion/observers'
+import { afterPaint, observeIntersection } from '../motion/observers'
 import { motionAllowed } from '../motion/preferences'
 import type { MotionPreset } from '../types'
 
@@ -37,7 +37,7 @@ onMounted(() => {
     root.value,
     (entry) => {
       if (!entry.isIntersecting) return
-      state.value = 'shown'
+      afterPaint(() => (state.value = 'shown'))
       stop?.()
       stop = undefined
     },

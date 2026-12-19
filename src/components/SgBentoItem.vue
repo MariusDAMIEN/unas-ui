@@ -22,6 +22,8 @@ withDefaults(
   grid-row: span var(--_r);
   min-width: 0;
   display: grid;
+  /* An implicit `auto` track would grow to its content's min-content width (e.g. a chart SVG). */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .sg-bento-item > :slotted(*) {

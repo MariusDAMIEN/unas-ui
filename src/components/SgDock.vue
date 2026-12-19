@@ -128,7 +128,6 @@ onBeforeUnmount(reset)
           :tabindex="index === focusIndex ? 0 : -1"
           :aria-current="item.id === active ? 'page' : undefined"
           :aria-disabled="item.disabled || undefined"
-          :aria-label="item.label"
           @click="onActivate(item, $event)"
           @keydown="onKeydown($event, index)"
           @focus="((focusIndex = index), focusScale(index))"
@@ -136,10 +135,11 @@ onBeforeUnmount(reset)
         >
           <component :is="item.icon" v-if="item.icon" :size="20" aria-hidden="true" />
           <span v-else class="initial" aria-hidden="true">{{ item.label.charAt(0) }}</span>
-          <span v-if="item.badge !== undefined" class="badge" aria-hidden="true">{{
-            item.badge
-          }}</span>
-          <span class="tip" aria-hidden="true">{{ item.label }}</span>
+          <!-- The tooltip text is the accessible name, so name and visible label always match. -->
+          <span class="tip">{{ item.label }}</span>
+          <span v-if="item.badge !== undefined" class="badge"
+            ><span class="sg-visually-hidden">, </span>{{ item.badge }}</span
+          >
         </component>
       </li>
     </ul>
@@ -169,7 +169,7 @@ onBeforeUnmount(reset)
 }
 
 .slot {
-  --_size: 44px;
+  --_size: clamp(36px, 11vw, 44px);
   position: relative;
   width: calc(var(--_size) * var(--_s));
   height: calc(var(--_size) * var(--_s));
