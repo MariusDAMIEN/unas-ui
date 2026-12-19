@@ -38,66 +38,93 @@ Each item lists its acceptance criteria. ✅ = delivered on this branch, ◐ = p
 
 ### Phase A — Unas Glass (material system)
 
-- **A1 Material tokens** — `soft`, `frosted`, `crystal`, `smoked`, `solid` (+ legacy `glass`, `glass-strong`,
+- ✅ **A1 Material tokens** — `soft`, `frosted`, `crystal`, `smoked`, `solid` (+ legacy `glass`, `glass-strong`,
   `well` kept). _AC:_ each material defines tint, blur, saturation, rim, sheen, shadow and grain tokens in light,
   dark, reduced-transparency and high-contrast; legacy class names unchanged.
-- **A2 Optical depth scale** — `--depth-0…5` (canvas → floating) mapping to shadow + blur + rim strength. _AC:_
+- ✅ **A2 Optical depth scale** — `--depth-0…5` (canvas → floating) mapping to shadow + blur + rim strength. _AC:_
   documented table of which surface uses which depth; menus/dialogs consume it.
-- **A3 Light model** — global light direction (`--glass-light-x/y`) and per-surface pointer light
+- ✅ **A3 Light model** — global light direction (`--glass-light-x/y`) and per-surface pointer light
   (`--glass-px/py`). _AC:_ one passive, rAF-coalesced listener per reactive surface, no listener when not reactive,
   inert under reduced motion and on coarse pointers.
-- **A4 `SgSurface` v2 / `SgCard`** — new `material`, `depth`, `reactive`, `interactive` props, fully backward
+- ✅ **A4 `SgSurface` v2 / `SgCard`** — new `material`, `depth`, `reactive`, `interactive` props, fully backward
   compatible. _AC:_ old props render byte-identical classes; tests for each material.
-- **A5 Honesty** — refraction is a _simulated_ edge-lensing highlight, documented as such; no claim of physical
+- ✅ **A5 Honesty** — refraction is a _simulated_ edge-lensing highlight, documented as such; no claim of physical
   simulation.
 
 ### Phase B — Unas Motion
 
-- **B1 Motion profiles** — `static | subtle | expressive | immersive` in the runtime (persisted, SSR-safe), with
+- ✅ **B1 Motion profiles** — `static | subtle | expressive | immersive` in the runtime (persisted, SSR-safe), with
   `--motion-scale` and `--motion-distance` tokens. _AC:_ reduced motion forces `static`; tests for resolution order.
-- **B2 Springs** — analytic damped-spring solver → CSS `linear()` easing + duration; token presets with cubic
+- ✅ **B2 Springs** — analytic damped-spring solver → CSS `linear()` easing + duration; token presets with cubic
   fallback behind `@supports`. _AC:_ unit tests on settle time and overshoot; generated tokens match the solver.
-- **B3 Primitives** — `SgPresence`, `SgStagger`, `SgReveal`, `SgAnimatedNumber`, `useFlip`, `useReducedMotion`,
+- ✅ **B3 Primitives** — `SgPresence`, `SgStagger`, `SgReveal`, `SgAnimatedNumber`, `useFlip`, `useReducedMotion`,
   `useMotionProfile`, `animate()`. _AC:_ all respect reduced motion, cancel on unmount, shared
   `IntersectionObserver`, SSR-safe.
-- **B4 Directives** — `vMagnetic`, `vTilt`, `vGlassLight`. _AC:_ cleanup on unmount, no-op on coarse pointer and
+- ✅ **B4 Directives** — `vMagnetic`, `vTilt`, `vGlassLight`. _AC:_ cleanup on unmount, no-op on coarse pointer and
   reduced motion.
 
 ### Phase C — Unas Effects (`@unas-ui/core/effects`, opt-in entry)
 
-- **C1** `SgSpotlight`, `SgGlowBorder`, `SgAurora`, `SgParticleField`, `SgShimmerText`. _AC:_ pause off-screen and in
+- ✅ **C1** `SgSpotlight`, `SgGlowBorder`, `SgAurora`, `SgParticleField`, `SgShimmerText`. _AC:_ pause off-screen and in
   hidden tabs, static frame under reduced motion, DPR-capped canvas, individually disableable, theme-aware.
 
 ### Phase D — Unas Charts (`@unas-ui/core/charts`)
 
-- **D1** `SgLineChart` (line/area, multi-series, gaps, keyboard-navigable tooltip, draw-in), `SgSparkline`,
+- ✅ **D1** `SgLineChart` (line/area, multi-series, gaps, keyboard-navigable tooltip, draw-in), `SgSparkline`,
   `SgDonutChart`, `SgProgressRing`; `SgBarChart` gains entrance animation. _AC:_ zero dependencies, visually-hidden
   data table, empty state, formatter prop, reduced-motion aware.
 
 ### Phase E — Catalog extension
 
-- **E1 AI** — `SgChatMessage`, `SgPromptInput`, `SgToolCall`, `SgTokenUsage`. Provider-agnostic.
-- **E2 Layout/navigation** — `SgBentoGrid`, `SgDock`.
-- **E3 Developer** — `SgLogViewer`.
+- ✅ **E1 AI** — `SgChatMessage`, `SgPromptInput`, `SgToolCall`, `SgTokenUsage`. Provider-agnostic.
+- ✅ **E2 Layout/navigation** — `SgBentoGrid`, `SgDock`.
+- ☐ **E3 Developer** — `SgLogViewer`.
 
 ### Phase F — Labs and showcase
 
-- **F1 Glass Lab** — movable light source, materials over several backdrops, static vs reactive comparison.
-- **F2 Motion Lab** — spring/curve visualiser, play/replay/slow-motion, parameters, copyable code.
-- **F3 Showcase** — Storybook landing experience composed only from public components.
+- ✅ **F1 Glass Lab** — movable light source, materials over several backdrops, static vs reactive comparison.
+- ✅ **F2 Motion Lab** — spring/curve visualiser, play/replay/slow-motion, parameters, copyable code.
+- ✅ **F3 Showcase** — Storybook landing experience composed only from public components.
 
 ### Phase G — AI-native metadata
 
-- **G1** `scripts/generate-metadata.mjs` derives `dist/components.json`, `llms.txt`, `llms-full.txt` from the
+- ✅ **G1** `scripts/generate-metadata.mjs` derives `dist/components.json`, `llms.txt`, `llms-full.txt` from the
   sources (`vue-component-meta`); test fails if an exported component lacks metadata. `AGENTS.md` with rules.
 
 ### Phase H — Quality and release
 
-- **H1** Tests for every new unit; Playwright visual checks of labs; bundle budgets enforced by a test.
-- **H2** CHANGELOG, migration notes, README, before/after screenshots, PR (not merged, not published).
+- ◐ **H1** Tests for every new unit; Playwright visual checks of labs; bundle budgets enforced by a test.
+- ◐ **H2** CHANGELOG, migration notes, README, before/after screenshots, PR (not merged, not published).
 
 ## 4. Explicitly out of scope for this pass
 
 Recorded so nothing is silently claimed: Gantt, Kanban, calendar, file manager, code editor, network topology,
 globe, WebGL effects, Unas Studio export pipeline beyond CSS/JSON tokens, separate npm packages, an MCP server.
 They remain on the roadmap with their own acceptance criteria.
+
+## 5. Outcome (2026-12-19)
+
+| Item              | State                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A–D, E1, E2, F, G | Delivered with unit tests, stories and browser verification.                                                                                                                                                                                                                                                                                                                                                                                              |
+| E3 `SgLogViewer`  | ☐ Not started — moved to the roadmap with the other developer tools.                                                                                                                                                                                                                                                                                                                                                                                      |
+| H1 Tests          | ◐ 482 unit tests; 135 E2E tests (axe light/dark, overflow, real-browser motion/glass) — last full run 134 passed / 1 failed (transient dock overflow during resize, fixed; the affected tests then passed 12/12 with `--repeat-each=3`, the full suite was not re-run after that fix), consumer smoke, size budgets, SSR without DOM. Stored visual-regression baselines in CI are not set up. FPS / CPU / memory on reference devices were not measured. |
+| H2 Release        | ◐ Changelog, migration guide, README, docs and PR prepared; no tag, no npm publication (the package is not on npm; publication requires the `@unas-ui` scope and an `NPM_TOKEN`).                                                                                                                                                                                                                                                                         |
+
+### Defects found and fixed during this pass
+
+1. Scoped preference rules (`:global(.x) .y`) applied to `<html>` in five components (pre-existing).
+2. Dark-scope material leak: solid surfaces nested in smoked glass / scoped dark containers rendered light-on-light.
+3. Smoked glass secondary text 3.86:1 (< AA).
+4. Entrance animations skipped above the fold (reveal applied before the hidden state was painted).
+5. `SgBentoItem` min-content overflow at 320 px; dock overflow and name/label mismatch (axe); showcase
+   `aria-hidden` region containing focusable elements (axe).
+6. `useMotionProfile` ignored root profile classes without the runtime; flat chart series without a tick at
+   their value; `SgChatContainer` crash without `Element.scrollTo`.
+7. Stale docs (Glass/Motion token tables, component counts, SSR claim without a test — now backed by one).
+
+### Before / after
+
+Baseline captures (`0557b8c`) are in [`screenshots/glass-motion-before/`](screenshots/glass-motion-before) and the
+same stories after this pass, plus the new labs and showcases, in
+[`screenshots/glass-motion-after/`](screenshots/glass-motion-after) (light and dark).

@@ -42,6 +42,13 @@ const focusIndex = ref(
 const scales = ref<number[]>([])
 const { dir } = useDirection(root)
 let frame = 0
+// Size transitions only while magnifying (and briefly after, to settle back): never on viewport resize.
+const magnifying = ref(false)
+let settleTimer: ReturnType<typeof setTimeout> | undefined
+function startMagnifying() {
+  clearTimeout(settleTimer)
+  magnifying.value = true
+}
 let pending: PointerEvent | null = null
 
 function apply() {
@@ -61,6 +68,7 @@ function apply() {
 
 function onPointerMove(event: PointerEvent) {
   if (event.pointerType === 'touch' || !finePointer() || !motionAllowed()) return
+  startMagnifying()
   pending = event
   if (!frame) frame = requestAnimationFrame(apply)
 }
@@ -70,6 +78,8 @@ function reset() {
   frame = 0
   pending = null
   scales.value = []
+  clearTimeout(settleTimer)
+  settleTimer = setTimeout(() => (magnifying.value = false), 450)
 }
 
 function onKeydown(event: KeyboardEvent, index: number) {
@@ -86,6 +96,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
 
 function focusScale(index: number) {
   if (!motionAllowed()) return
+  startMagnifying()
   scales.value = props.items.map((_, i) =>
     i === index ? props.magnification * 0.9 : Math.abs(i - index) === 1 ? 1.12 : 1,
   )
@@ -99,7 +110,10 @@ function onActivate(item: DockItem, event: MouseEvent | KeyboardEvent) {
   emit('select', item, event)
 }
 
-onBeforeUnmount(reset)
+onBeforeUnmount(() => {
+  reset()
+  clearTimeout(settleTimer)
+})
 </script>
 
 <template>
@@ -107,6 +121,7 @@ onBeforeUnmount(reset)
     <ul
       class="sg-dock sg-mat sg-mat--frosted sg-depth-4"
       :data-orientation="orientation"
+      :data-magnifying="magnifying || undefined"
       @pointermove="onPointerMove"
       @pointerleave="reset"
     >
@@ -173,6 +188,9 @@ onBeforeUnmount(reset)
   position: relative;
   width: calc(var(--_size) * var(--_s));
   height: calc(var(--_size) * var(--_s));
+}
+
+[data-magnifying] .slot {
   transition:
     width var(--spring-snappy-duration) var(--spring-snappy),
     height var(--spring-snappy-duration) var(--spring-snappy);
@@ -252,6 +270,10 @@ onBeforeUnmount(reset)
 .tip {
   position: absolute;
   bottom: calc(100% + 10px);
+  /* Centred over the item (logical, RTL-safe) so hidden tips never overflow the viewport edge. */
+  inset-inline: -64px;
+  width: max-content;
+  margin-inline: auto;
   padding: 3px 8px;
   border-radius: var(--r-s);
   background: var(--sg-tooltip-background);
@@ -269,6 +291,8 @@ onBeforeUnmount(reset)
 
 [data-orientation='vertical'] .tip {
   bottom: auto;
+  inset-inline: auto;
+  margin-inline: 0;
   inset-inline-start: calc(100% + 10px);
   translate: 0 0;
 }
